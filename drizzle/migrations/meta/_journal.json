@@ -5,36 +5,15 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1797041939558,
-      "tag": "0000_seed_school_catalog",
+      "when": 1797351562377,
+      "tag": "0000_restrict_area_catalog_reads",
       "breakpoints": true
     },
     {
       "idx": 1,
       "version": "7",
-      "when": 1797042111880,
-      "tag": "0001_school_contact_messages",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1797042278902,
-      "tag": "0002_optimize_contact_access",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1797122818230,
-      "tag": "0003_restrict_course_catalog_reads",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "7",
-      "when": 1797178792474,
-      "tag": "0004_course_launch_offer_and_interest",
+      "when": 1797351595192,
+      "tag": "0001_verify_area_read_access",
       "breakpoints": true
     }
   ]
