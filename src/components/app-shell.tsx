@@ -108,10 +108,13 @@ export function AppShell({ children }: { children: ReactNode }) {
             <strong>Mi espacio de aprendizaje</strong>
           </div>
           <div className="min-w-0">
-            <span className="max-w-40 truncate font-semibold">
-              {auth.profile?.full_name || "Mi cuenta"}
-            </span>
-            <Button variant="ghost" size="icon" onClick={signOut} aria-label="Cerrar sesión">
+            <div className="flex items-center gap-2">
+              <span className="max-w-40 truncate font-semibold">
+                {auth.profile?.full_name || auth.profile?.email || auth.session?.user.email || "Mi cuenta"}
+              </span>
+              {auth.isAdmin && <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">Administrador</span>}
+            </div>
+            <Button variant="ghost" size="icon" onClick={signOut} aria-label="Cerrar sesión" title="Cerrar sesión">
               <LogOut />
             </Button>
           </div>

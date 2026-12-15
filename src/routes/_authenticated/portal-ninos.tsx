@@ -188,7 +188,7 @@ function KidsPortalPage() {
                       <p className="text-xs font-extrabold uppercase tracking-wider text-primary">{line.speaker}</p>
                       <p className="mt-1 text-lg leading-7">{line.text}</p>
                     </div>
-                    <Button variant="ghost" size="icon" className="shrink-0 rounded-full bg-secondary text-primary" onClick={() => speakPortuguese(line.text)} aria-label={`Escuchar a ${line.speaker}`}><Volume2 /></Button>
+                    <Button variant="ghost" size="icon" className="shrink-0 rounded-full bg-secondary text-primary" onClick={() => speakPortuguese(line.text)} aria-label={`Escuchar a ${line.speaker}`} title="Reproducir pronunciación"><Volume2 /></Button>
                   </div>
                 ))}
               </div>
@@ -220,7 +220,7 @@ function KidsPortalPage() {
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 {week.phrases.map((phrase) => (
                   <div key={phrase.pt} className="flex items-center gap-3 rounded-2xl bg-secondary/50 p-4">
-                    <Button variant="ghost" size="icon" className="shrink-0 rounded-full bg-card text-primary" onClick={() => speakPortuguese(phrase.pt)} aria-label={`Escuchar ${phrase.pt}`}><Volume2 /></Button>
+                    <Button variant="ghost" size="icon" className="shrink-0 rounded-full bg-card text-primary" onClick={() => speakPortuguese(phrase.pt)} aria-label={`Escuchar ${phrase.pt}`} title="Reproducir pronunciación"><Volume2 /></Button>
                     <div className="min-w-0">
                       <p className="font-bold text-primary">{phrase.pt}</p>
                       {phrase.es && <p className="text-sm text-muted-foreground">{phrase.es}</p>}
@@ -237,7 +237,7 @@ function KidsPortalPage() {
               <div className="mt-5 space-y-2">
                 {week.song.lyrics.map((line, index) => (
                   <div key={index} className="flex items-center gap-3 rounded-2xl bg-card/70 px-4 py-3">
-                    <Button variant="ghost" size="icon" className="shrink-0 rounded-full bg-secondary text-primary" onClick={() => speakPortuguese(line)} aria-label={`Cantar: ${line}`}><Volume2 /></Button>
+                    <Button variant="ghost" size="icon" className="shrink-0 rounded-full bg-secondary text-primary" onClick={() => speakPortuguese(line)} aria-label={`Cantar: ${line}`} title="Reproducir pronunciación"><Volume2 /></Button>
                     <p className="font-display text-lg leading-8">{line}</p>
                   </div>
                 ))}

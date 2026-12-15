@@ -66,7 +66,7 @@ export function ExerciseRunner({ exercise, contentKey, saved, canSubmit, kids = 
 }
 
 function Question({ n, prompt, audio, children }: { n: number; prompt: string; audio?: string | undefined; children: React.ReactNode }) {
-  return <div><div className="mb-3 flex items-start gap-3"><span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{n}</span><p className="flex-1 whitespace-pre-line pt-0.5 leading-6">{prompt}</p>{audio && <Button type="button" variant="outline" size="icon" onClick={() => speakPortuguese(audio)} aria-label="Escuchar en portugués"><Volume2 /></Button>}</div><div className="pl-9">{children}</div></div>;
+  return <div><div className="mb-3 flex items-start gap-3"><span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{n}</span><p className="flex-1 whitespace-pre-line pt-0.5 leading-6">{prompt}</p>{audio && <Button type="button" variant="outline" size="icon" onClick={() => speakPortuguese(audio)} aria-label="Escuchar en portugués" title="Escuchar en portugués"><Volume2 /></Button>}</div><div className="pl-9">{children}</div></div>;
 }
 
 function ChoiceGrid({ options, value, onChange, kids = false }: { options: string[]; value: number | undefined; onChange: (value: number) => void; kids?: boolean }) {
