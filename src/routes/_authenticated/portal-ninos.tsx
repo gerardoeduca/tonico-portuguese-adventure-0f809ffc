@@ -188,7 +188,7 @@ function KidsPortalPage() {
                       <p className="text-xs font-extrabold uppercase tracking-wider text-primary">{line.speaker}</p>
                       <p className="mt-1 text-lg leading-7">{line.text}</p>
                     </div>
-                    <Button variant="ghost" size="icon" className="shrink-0 rounded-full bg-secondary text-primary" onClick={() => speakPortuguese(line.text)} aria-label={`Escuchar a ${line.speaker}`} title="Reproducir pronunciación"><Volume2 /></Button>
+                    <Button variant="ghost" size="icon" className="shrink-0 rounded-full bg-secondary text-primary" onClick={() => speakPortuguese(line.text, line.speaker)} aria-label={`Escuchar a ${line.speaker}`} title="Reproducir pronunciación"><Volume2 /></Button>
                   </div>
                 ))}
               </div>

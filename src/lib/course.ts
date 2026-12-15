@@ -27,7 +27,12 @@ export type ClassroomData = {
   } | null;
   group: { id: string; name: string; schedule: string; meeting_url: string } | null;
   weeks: (AdultWeek | KidsWeek)[];
-  final: { examDescription: string; exam: Exercise[]; oralDescription: string; oralRubric: Rubric } | null;
+  final: {
+    examDescription: string;
+    exam: Exercise[];
+    oralDescription: string;
+    oralRubric: Rubric;
+  } | null;
   progress: ProgressRecord[];
   submissions: {
     id: string;
@@ -43,13 +48,78 @@ export type ClassroomData = {
   announcements: { id: string; title: string; body: string; created_at: string }[];
 };
 
-export function speakPortuguese(text: string) {
+const MALE_SPEAKERS = new Set([
+  "Sergio",
+  "Camilo",
+  "Andrés",
+  "Paulo",
+  "Tonico",
+  "Davi",
+  "Léo",
+  "Garçom",
+  "Senhor",
+  "Feirante",
+]);
+const FEMALE_SPEAKERS = new Set([
+  "Laura",
+  "Beatriz",
+  "Lucía",
+  "Mariana",
+  "Daniela",
+  "Lia",
+  "Professora",
+  "Vovó Rosa",
+  "Recepcionista",
+]);
+const MALE_VOICE_PATTERN = /antonio|felipe|daniel|male|homem/i;
+const FEMALE_VOICE_PATTERN = /francisca|luciana|leticia|maria|female|mulher/i;
+
+export function selectPortugueseVoice(voices: readonly SpeechSynthesisVoice[], speaker?: string) {
+  const portugueseVoices = voices.filter((voice) => voice.lang.toLowerCase().startsWith("pt"));
+  if (speaker && MALE_SPEAKERS.has(speaker)) {
+    return portugueseVoices.find((voice) => MALE_VOICE_PATTERN.test(voice.name));
+  }
+  if (speaker && FEMALE_SPEAKERS.has(speaker)) {
+    return portugueseVoices.find((voice) => FEMALE_VOICE_PATTERN.test(voice.name));
+  }
+  return undefined;
+}
+
+let pendingVoiceLoad: (() => void) | null = null;
+
+export function speakPortuguese(text: string, speaker?: string) {
   if (!("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
+  const synthesis = window.speechSynthesis;
+  if (pendingVoiceLoad) {
+    synthesis.onvoiceschanged = null;
+    pendingVoiceLoad = null;
+  }
+  synthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text.replaceAll("*", ""));
   utterance.lang = "pt-BR";
   utterance.rate = 0.82;
-  window.speechSynthesis.speak(utterance);
+
+  const isMale = speaker ? MALE_SPEAKERS.has(speaker) : false;
+  const isFemale = speaker ? FEMALE_SPEAKERS.has(speaker) : false;
+  if (isMale) utterance.pitch = 0.88;
+  if (isFemale) utterance.pitch = 1.12;
+
+  const speak = () => {
+    const voice = selectPortugueseVoice(synthesis.getVoices(), speaker);
+    if (voice) utterance.voice = voice;
+    synthesis.speak(utterance);
+  };
+
+  if ((isMale || isFemale) && synthesis.getVoices().length === 0) {
+    pendingVoiceLoad = speak;
+    synthesis.onvoiceschanged = () => {
+      synthesis.onvoiceschanged = null;
+      pendingVoiceLoad = null;
+      speak();
+    };
+    return;
+  }
+  speak();
 }
 
 export function activityCount(exercises: Exercise[]) {
