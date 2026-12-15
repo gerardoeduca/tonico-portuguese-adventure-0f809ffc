@@ -690,6 +690,7 @@ export type Database = {
         Returns: boolean
       }
       is_guardian_of: { Args: { _student: string }; Returns: boolean }
+      my_group_area_ids: { Args: Record<PropertyKey, never>; Returns: string[] }
       my_group_ids: { Args: Record<PropertyKey, never>; Returns: string[] }
       teaches_group: { Args: { _group: string }; Returns: boolean }
       teaches_student: { Args: { _student: string }; Returns: boolean }
