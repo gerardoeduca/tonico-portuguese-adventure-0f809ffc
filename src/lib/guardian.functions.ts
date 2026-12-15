@@ -14,12 +14,11 @@ export const getGuardianData = createServerFn({ method: "GET" })
       .eq("user_id", userId);
     if (roleError) throw new Error("No pudimos verificar tus permisos de acudiente.");
     const accountRoles = (roles ?? []).map(({ role }) => role);
-    if (!canAccessGuardianPanel(accountRoles)) throw new Error("Esta sección es para acudientes y administradores.");
+    if (!canAccessGuardianPanel(accountRoles))
+      throw new Error("Esta sección es para acudientes y administradores.");
     const isAdmin = accountRoles.includes("admin");
 
-    const linksQuery = supabase
-      .from("guardian_links")
-      .select("student_id");
+    const linksQuery = supabase.from("guardian_links").select("student_id");
     const { data: links, error: linksError } = isAdmin
       ? await linksQuery
       : await linksQuery.eq("guardian_id", userId);
