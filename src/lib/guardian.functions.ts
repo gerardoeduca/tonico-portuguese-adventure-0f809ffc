@@ -2,24 +2,27 @@ import { createServerFn } from "@tanstack/react-start";
 import { kidsWeeks } from "@/content/introductorio";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { calculateStudentGradeReport } from "@/lib/grade-report.server";
+import { canAccessGuardianPanel } from "./guardian-access";
 
 export const getGuardianData = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { supabase, userId } = context;
-    const { data: role, error: roleError } = await supabase
+    const { data: roles, error: roleError } = await supabase
       .from("user_roles")
       .select("role")
-      .eq("user_id", userId)
-      .eq("role", "guardian")
-      .maybeSingle();
+      .eq("user_id", userId);
     if (roleError) throw new Error("No pudimos verificar tus permisos de acudiente.");
-    if (!role) throw new Error("Esta sección es para acudientes.");
+    const accountRoles = (roles ?? []).map(({ role }) => role);
+    if (!canAccessGuardianPanel(accountRoles)) throw new Error("Esta sección es para acudientes y administradores.");
+    const isAdmin = accountRoles.includes("admin");
 
-    const { data: links, error: linksError } = await supabase
+    const linksQuery = supabase
       .from("guardian_links")
-      .select("student_id")
-      .eq("guardian_id", userId);
+      .select("student_id");
+    const { data: links, error: linksError } = isAdmin
+      ? await linksQuery
+      : await linksQuery.eq("guardian_id", userId);
     if (linksError) throw new Error("No pudimos cargar los estudiantes vinculados a tu cuenta.");
     const studentIds = [...new Set((links ?? []).map(({ student_id }) => student_id))];
     const familyTasks = kidsWeeks.map(({ n, mission }) => ({

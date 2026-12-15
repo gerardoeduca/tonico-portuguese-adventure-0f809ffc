@@ -14,6 +14,7 @@ import { useState, type ReactNode } from "react";
 import { Brand } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
+import { canAccessGuardianPanel } from "@/lib/guardian-access";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const auth = useAuth();
@@ -39,7 +40,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       icon: Users,
       show: auth.isAdmin || auth.isTeacher,
     },
-    { to: "/acudiente" as const, label: "Panel de acudiente", icon: Users, show: auth.isGuardian },
+    { to: "/acudiente" as const, label: "Panel de acudiente", icon: Users, show: canAccessGuardianPanel(auth.roles) },
     { to: "/admin" as const, label: "Administración", icon: Settings, show: auth.isAdmin },
   ].filter((link) => link.show);
   const signOut = async () => {

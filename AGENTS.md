@@ -43,3 +43,5 @@ use the editor.
 
 - The initial classrooms read only `src/content/introductorio.ts`; keep the extended syllabus separate so introductory reads and submissions remain limited to the first cycle.
 - Tonico uses a bounded conversation and server-only Gateway SDK calls with public live offer data; the current children/adults offer overrides the older assistant brief to avoid false prices or certificates.
+- Owner signup uses app-owned auth lifecycle triggers; grant the configured owner role only after email verification to prevent claiming an unverified owner email.
+- Guardian navigation and server authorization share `guardian-access.ts`; admins can inspect all guardian links, while guardians remain scoped to their own links and RLS.
