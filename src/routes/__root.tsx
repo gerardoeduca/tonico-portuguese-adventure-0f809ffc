@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#fff9ec" },
-      { name: "apple-mobile-web-app-title", content: "Português" },
+      { name: "apple-mobile-web-app-title", content: "Escuela virtual" },
       { title: "Gerardo Leyton · Educación para el Futuro" },
       { name: "description", content: "Escuela virtual de portugués para niños y adultos." },
       { name: "author", content: "Gerardo Leyton" },
