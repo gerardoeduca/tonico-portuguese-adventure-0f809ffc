@@ -46,4 +46,5 @@ use the editor.
 - Owner signup uses app-owned auth lifecycle triggers; grant the configured owner role only after email verification to prevent claiming an unverified owner email.
 - Guardian navigation and server authorization share `guardian-access.ts`; admins can inspect all guardian links, while guardians remain scoped to their own links and RLS.
 - Phone installation uses a static manifest and local public icons without a service worker, so authenticated pages remain online-only and are not cached.
+- Provide a separate opaque maskable mascot icon with the face inside the central safe circle, so Android can crop it without adding a white inset.
 - Keep the Tonico widget above the publishing badge and size its dialog to the remaining viewport so both controls stay reachable on phones.
