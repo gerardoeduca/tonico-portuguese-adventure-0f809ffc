@@ -45,3 +45,4 @@ use the editor.
 - Tonico uses a bounded conversation and server-only Gateway SDK calls with public live offer data; the current children/adults offer overrides the older assistant brief to avoid false prices or certificates.
 - Owner signup uses app-owned auth lifecycle triggers; grant the configured owner role only after email verification to prevent claiming an unverified owner email.
 - Guardian navigation and server authorization share `guardian-access.ts`; admins can inspect all guardian links, while guardians remain scoped to their own links and RLS.
+- Phone installation uses a static manifest and local public icons without a service worker, so authenticated pages remain online-only and are not cached.

@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Escola de Português · Gerardo Leyton",
+  "short_name": "Português",
+  "description": "Escuela virtual de portugués de Brasil para niños y adultos.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff9ec",
+  "theme_color": "#fff9ec",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
