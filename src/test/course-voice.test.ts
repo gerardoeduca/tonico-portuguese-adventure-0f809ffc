@@ -20,7 +20,14 @@ describe("Portuguese dialogue voices", () => {
     expect(selectPortugueseVoice(voices, "Laura")?.name).toBe("Francisca");
   });
 
-  it("does not guess a voice for an unknown speaker", () => {
-    expect(selectPortugueseVoice([voice("Francisca", "pt-BR")], "Narrador")).toBeUndefined();
+  it("uses a Brazilian Portuguese fallback if the voice name does not identify a gender", () => {
+    const voices = [voice("Luciana", "pt-PT"), voice("Google português do Brasil", "pt-BR")];
+
+    expect(selectPortugueseVoice(voices, "Narrador")?.name).toBe("Google português do Brasil");
+    expect(selectPortugueseVoice(voices, "Paulo")?.name).toBe("Google português do Brasil");
+  });
+
+  it("returns no voice when the browser has no Portuguese voices", () => {
+    expect(selectPortugueseVoice([voice("Samantha", "en-US")], "Laura")).toBeUndefined();
   });
 });

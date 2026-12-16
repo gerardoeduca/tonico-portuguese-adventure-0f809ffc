@@ -75,14 +75,24 @@ const MALE_VOICE_PATTERN = /antonio|felipe|daniel|male|homem/i;
 const FEMALE_VOICE_PATTERN = /francisca|luciana|leticia|maria|female|mulher/i;
 
 export function selectPortugueseVoice(voices: readonly SpeechSynthesisVoice[], speaker?: string) {
-  const portugueseVoices = voices.filter((voice) => voice.lang.toLowerCase().startsWith("pt"));
+  const portugueseVoices = voices
+    .filter((voice) => voice.lang.toLowerCase().startsWith("pt"))
+    .sort((first, second) => {
+      const firstIsBrazilian = first.lang.toLowerCase().startsWith("pt-br");
+      const secondIsBrazilian = second.lang.toLowerCase().startsWith("pt-br");
+      return Number(secondIsBrazilian) - Number(firstIsBrazilian);
+    });
   if (speaker && MALE_SPEAKERS.has(speaker)) {
-    return portugueseVoices.find((voice) => MALE_VOICE_PATTERN.test(voice.name));
+    return (
+      portugueseVoices.find((voice) => MALE_VOICE_PATTERN.test(voice.name)) ?? portugueseVoices[0]
+    );
   }
   if (speaker && FEMALE_SPEAKERS.has(speaker)) {
-    return portugueseVoices.find((voice) => FEMALE_VOICE_PATTERN.test(voice.name));
+    return (
+      portugueseVoices.find((voice) => FEMALE_VOICE_PATTERN.test(voice.name)) ?? portugueseVoices[0]
+    );
   }
-  return undefined;
+  return portugueseVoices[0];
 }
 
 let pendingVoiceLoad: (() => void) | null = null;
@@ -97,12 +107,19 @@ export function speakPortuguese(text: string, speaker?: string) {
   synthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text.replaceAll("*", ""));
   utterance.lang = "pt-BR";
-  utterance.rate = 0.82;
 
   const isMale = speaker ? MALE_SPEAKERS.has(speaker) : false;
   const isFemale = speaker ? FEMALE_SPEAKERS.has(speaker) : false;
-  if (isMale) utterance.pitch = 0.88;
-  if (isFemale) utterance.pitch = 1.12;
+  if (isMale) {
+    utterance.pitch = 0.78;
+    utterance.rate = 0.8;
+  } else if (isFemale) {
+    utterance.pitch = 1.22;
+    utterance.rate = 0.86;
+  } else {
+    utterance.pitch = 1;
+    utterance.rate = 0.82;
+  }
 
   const speak = () => {
     const voice = selectPortugueseVoice(synthesis.getVoices(), speaker);
