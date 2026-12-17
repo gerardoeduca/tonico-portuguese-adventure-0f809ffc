@@ -35,6 +35,12 @@ export function AppShell({ children }: { children: ReactNode }) {
       show: auth.isAdmin || auth.isTeacher || auth.profile?.audience === "kids",
     },
     {
+      to: "/aula-ingles" as const,
+      label: "English Guide",
+      icon: BookOpen,
+      show: auth.isAdmin || auth.isTeacher || auth.profile?.audience === "adults",
+    },
+    {
       to: "/teacher" as const,
       label: "Panel docente",
       icon: Users,

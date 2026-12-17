@@ -20,7 +20,7 @@ import poseThumb from "@/assets/tonico-pose-6.png.asset.json";
 type Answers = Record<string, unknown>;
 const labels: Record<Exercise["type"], string> = { mc: "Elige", fill: "Completa", order: "Ordena", match: "Empareja", classify: "Clasifica", tf: "Verdadero o falso", clock: "¿Qué hora es?", dialogue_choice: "Conversación", memory: "Memoria", listen: "Escucha", record: "Tu voz", activity: "Actividad" };
 
-export function ExerciseRunner({ exercise, contentKey, saved, canSubmit, kids = false }: { exercise: Exercise; contentKey: "adultos" | "ninos"; saved?: ProgressRecord | undefined; canSubmit: boolean; kids?: boolean }) {
+export function ExerciseRunner({ exercise, contentKey, saved, canSubmit, kids = false }: { exercise: Exercise; contentKey: "adultos" | "ninos" | "ingles"; saved?: ProgressRecord | undefined; canSubmit: boolean; kids?: boolean }) {
   const queryClient = useQueryClient();
   const runSubmit = useServerFn(submitExercise);
   const [answers, setAnswers] = useState<Answers>(saved?.data ?? {});

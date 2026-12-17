@@ -6,7 +6,7 @@ import { scoreExercise } from "@/lib/exercise-scoring";
 import { findExercise, getClassroomData } from "@/lib/classroom.server";
 import { submissionFilePathSchema } from "@/lib/submission-file-path";
 
-const contentSchema = z.enum(["adultos", "ninos"]);
+const contentSchema = z.enum(["adultos", "ninos", "ingles"]);
 
 export const getClassroom = createServerFn({ method: "GET" })
   .inputValidator((data) => contentSchema.parse(data))

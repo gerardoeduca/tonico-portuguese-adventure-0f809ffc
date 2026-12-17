@@ -3,6 +3,7 @@ import { adultFinal, adultWeeks, kidsWeeks } from "@/content/introductorio";
 import type { AdultWeek, Exercise, KidsWeek } from "@/content/types";
 import type { Database } from "@/integrations/supabase/types";
 import type { ClassroomData } from "@/lib/course";
+import { englishModules } from "@/content/ingles";
 
 type Client = SupabaseClient<Database>;
 
@@ -53,7 +54,56 @@ function sanitizeKidsWeek(week: KidsWeek, staff: boolean): KidsWeek {
   };
 }
 
+function sanitizeEnglishModules() {
+  return englishModules.map((module) => ({
+    id: module.id,
+    slug: module.slug,
+    short: module.short,
+    title: module.title,
+    summary: module.summary,
+    sections: module.sections,
+    exercises: module.exercises.map((exercise, index) => ({
+      id: `english-${module.slug}-${index + 1}`,
+      ...(exercise.type === "mc"
+        ? { type: "mc" as const, prompt: exercise.prompt, options: exercise.options }
+        : {
+            type: "text" as const,
+            prompt: exercise.prompt,
+            ...(exercise.placeholder ? { placeholder: exercise.placeholder } : {}),
+          }),
+    })),
+  }));
+}
+
 export function findExercise(contentKey: string, activityKey: string) {
+  if (contentKey === "ingles") {
+    for (const module of englishModules) {
+      for (let index = 0; index < module.exercises.length; index += 1) {
+        if (`english-${module.slug}-${index + 1}` !== activityKey) continue;
+        const exercise = module.exercises[index]!;
+        if (exercise.type === "mc") {
+          const answer = typeof exercise.answer === "string"
+            ? exercise.options.indexOf(exercise.answer)
+            : exercise.answer;
+          return {
+            id: `english-${module.slug}-${index + 1}`,
+            type: "mc",
+            title: module.short,
+            instructions: exercise.rule,
+            items: [{ prompt: exercise.prompt, options: exercise.options, answer }],
+          } satisfies Exercise;
+        }
+        return {
+          id: `english-${module.slug}-${index + 1}`,
+          type: "fill",
+          title: module.short,
+          instructions: exercise.rule,
+          items: [{ prompt: exercise.prompt, answers: exercise.answer }],
+        } satisfies Exercise;
+      }
+    }
+    return null;
+  }
   if (contentKey === "adultos") {
     for (const week of adultWeeks) {
       const found = [...week.practice, ...week.quiz].find((exercise) => exercise.id === activityKey);
@@ -77,7 +127,7 @@ export function findExercise(contentKey: string, activityKey: string) {
 export async function getClassroomData(
   supabase: Client,
   userId: string,
-  contentKey: "adultos" | "ninos",
+  contentKey: "adultos" | "ninos" | "ingles",
 ): Promise<ClassroomData> {
   const { data: course, error: courseError } = await supabase
     .from("courses")
@@ -116,6 +166,7 @@ export async function getClassroomData(
       submissions: [],
       attendance: [],
       announcements: [],
+      englishModules: [],
     };
   }
 
@@ -144,7 +195,10 @@ export async function getClassroomData(
     group: group ? { id: group.id, name: group.name, schedule: group.schedule, meeting_url: group.meeting_url } : null,
     weeks: contentKey === "adultos"
       ? adultWeeks.map((week) => sanitizeAdultWeek(week, staff))
-      : kidsWeeks.map((week) => sanitizeKidsWeek(week, staff)),
+      : contentKey === "ninos"
+        ? kidsWeeks.map((week) => sanitizeKidsWeek(week, staff))
+        : [],
+    englishModules: contentKey === "ingles" ? sanitizeEnglishModules() : [],
     final: contentKey === "adultos"
       ? { ...adultFinal, exam: adultFinal.exam.map(sanitizeExercise) }
       : null,

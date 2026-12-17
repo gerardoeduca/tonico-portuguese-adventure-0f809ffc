@@ -46,6 +46,25 @@ export type ClassroomData = {
   }[];
   attendance: { week: number; status: string }[];
   announcements: { id: string; title: string; body: string; created_at: string }[];
+  englishModules: {
+    id: number;
+    slug: string;
+    short: string;
+    title: string;
+    summary: string;
+    sections: {
+      title: string;
+      body?: string;
+      formula?: string[];
+      table?: { head: string[]; rows: string[][] };
+      examples?: { aff: string[][]; neg: string[][]; int: string[][] };
+      alert?: string;
+    }[];
+    exercises: (
+      | { id: string; type: "mc"; prompt: string; options: string[] }
+      | { id: string; type: "text"; prompt: string; placeholder?: string }
+    )[];
+  }[];
 };
 
 const MALE_SPEAKERS = new Set([

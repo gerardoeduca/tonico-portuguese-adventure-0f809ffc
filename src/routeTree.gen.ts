@@ -12,10 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as InglesRouteImport } from './routes/ingles'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAcudienteRouteImport } from './routes/_authenticated/acudiente'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAulaAdultosRouteImport } from './routes/_authenticated/aula-adultos'
+import { Route as AuthenticatedAulaInglesRouteImport } from './routes/_authenticated/aula-ingles'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedPortalNinosRouteImport } from './routes/_authenticated/portal-ninos'
 import { Route as AuthenticatedTeacherRouteImport } from './routes/_authenticated/teacher'
@@ -32,6 +34,11 @@ const AuthenticatedRoute = AuthenticatedRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InglesRoute = InglesRouteImport.update({
+  id: '/ingles',
+  path: '/ingles',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -55,6 +62,11 @@ const AuthenticatedAulaAdultosRoute =
     path: '/aula-adultos',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedAulaInglesRoute = AuthenticatedAulaInglesRouteImport.update({
+  id: '/aula-ingles',
+  path: '/aula-ingles',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -75,10 +87,12 @@ const AuthenticatedTeacherRoute = AuthenticatedTeacherRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/ingles': typeof InglesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/acudiente': typeof AuthenticatedAcudienteRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/aula-adultos': typeof AuthenticatedAulaAdultosRoute
+  '/aula-ingles': typeof AuthenticatedAulaInglesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/portal-ninos': typeof AuthenticatedPortalNinosRoute
   '/teacher': typeof AuthenticatedTeacherRoute
@@ -86,10 +100,12 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/ingles': typeof InglesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/acudiente': typeof AuthenticatedAcudienteRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/aula-adultos': typeof AuthenticatedAulaAdultosRoute
+  '/aula-ingles': typeof AuthenticatedAulaInglesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/portal-ninos': typeof AuthenticatedPortalNinosRoute
   '/teacher': typeof AuthenticatedTeacherRoute
@@ -99,10 +115,12 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/auth': typeof AuthRoute
+  '/ingles': typeof InglesRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/acudiente': typeof AuthenticatedAcudienteRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/aula-adultos': typeof AuthenticatedAulaAdultosRoute
+  '/_authenticated/aula-ingles': typeof AuthenticatedAulaInglesRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/portal-ninos': typeof AuthenticatedPortalNinosRoute
   '/_authenticated/teacher': typeof AuthenticatedTeacherRoute
@@ -112,10 +130,12 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/ingles'
     | '/reset-password'
     | '/acudiente'
     | '/admin'
     | '/aula-adultos'
+    | '/aula-ingles'
     | '/dashboard'
     | '/portal-ninos'
     | '/teacher'
@@ -123,10 +143,12 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/ingles'
     | '/reset-password'
     | '/acudiente'
     | '/admin'
     | '/aula-adultos'
+    | '/aula-ingles'
     | '/dashboard'
     | '/portal-ninos'
     | '/teacher'
@@ -135,10 +157,12 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/ingles'
     | '/reset-password'
     | '/_authenticated/acudiente'
     | '/_authenticated/admin'
     | '/_authenticated/aula-adultos'
+    | '/_authenticated/aula-ingles'
     | '/_authenticated/dashboard'
     | '/_authenticated/portal-ninos'
     | '/_authenticated/teacher'
@@ -148,6 +172,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   AuthRoute: typeof AuthRoute
+  InglesRoute: typeof InglesRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
@@ -172,6 +197,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ingles': {
+      id: '/ingles'
+      path: '/ingles'
+      fullPath: '/ingles'
+      preLoaderRoute: typeof InglesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -202,6 +234,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAulaAdultosRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/aula-ingles': {
+      id: '/_authenticated/aula-ingles'
+      path: '/aula-ingles'
+      fullPath: '/aula-ingles'
+      preLoaderRoute: typeof AuthenticatedAulaInglesRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
@@ -230,6 +269,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedAcudienteRoute: typeof AuthenticatedAcudienteRoute
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedAulaAdultosRoute: typeof AuthenticatedAulaAdultosRoute
+  AuthenticatedAulaInglesRoute: typeof AuthenticatedAulaInglesRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedPortalNinosRoute: typeof AuthenticatedPortalNinosRoute
   AuthenticatedTeacherRoute: typeof AuthenticatedTeacherRoute
@@ -239,6 +279,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAcudienteRoute: AuthenticatedAcudienteRoute,
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedAulaAdultosRoute: AuthenticatedAulaAdultosRoute,
+  AuthenticatedAulaInglesRoute: AuthenticatedAulaInglesRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedPortalNinosRoute: AuthenticatedPortalNinosRoute,
   AuthenticatedTeacherRoute: AuthenticatedTeacherRoute,
@@ -252,6 +293,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   AuthRoute: AuthRoute,
+  InglesRoute: InglesRoute,
   ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
