@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { introWeekSchema } from "./intro";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireActiveSupabaseAuth } from "./active-account.middleware";
 import { scoreExercise } from "@/lib/exercise-scoring";
 import { findExercise, getClassroomData } from "@/lib/classroom.server";
 import { submissionFilePathSchema } from "@/lib/submission-file-path";
@@ -10,7 +10,7 @@ const contentSchema = z.enum(["adultos", "ninos", "ingles"]);
 
 export const getClassroom = createServerFn({ method: "GET" })
   .inputValidator((data) => contentSchema.parse(data))
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context, data }) => getClassroomData(context.supabase, context.userId, data));
 
 export const submitExercise = createServerFn({ method: "POST" })
@@ -23,7 +23,7 @@ export const submitExercise = createServerFn({ method: "POST" })
       })
       .parse(data),
   )
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context, data }) => {
     const { data: role } = await context.supabase
       .from("user_roles")
@@ -88,7 +88,7 @@ export const submitHomework = createServerFn({ method: "POST" })
       })
       .parse(data),
   )
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context, data }) => {
     const targetId = data.studentId ?? context.userId;
     if (targetId !== context.userId) {
@@ -152,7 +152,7 @@ export const submitHomework = createServerFn({ method: "POST" })
 
 export const getSubmissionFile = createServerFn({ method: "GET" })
   .inputValidator((data) => z.object({ path: submissionFilePathSchema }).parse(data))
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context, data }) => {
     const [owner] = data.path.split("/");
     const { data: submission, error: submissionError } = await context.supabase

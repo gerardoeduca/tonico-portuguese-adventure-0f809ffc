@@ -7,6 +7,18 @@ export const Route = createFileRoute("/_authenticated")({
   beforeLoad: async () => {
     const { data } = await supabase.auth.getSession();
     if (!data.session) throw redirect({ to: "/auth" });
+
+    const { data: profile, error } = await supabase
+      .from("profiles")
+      .select("active")
+      .eq("id", data.session.user.id)
+      .maybeSingle();
+    if (error) throw new Error("No pudimos verificar el estado de tu cuenta.");
+    if (!profile?.active) {
+      await supabase.auth.signOut({ scope: "local" });
+      throw redirect({ to: "/auth" });
+    }
+
     return { user: data.session.user };
   },
   component: AuthenticatedLayout,

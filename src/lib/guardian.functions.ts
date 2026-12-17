@@ -1,11 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { kidsWeeks } from "@/content/introductorio";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireActiveSupabaseAuth } from "./active-account.middleware";
 import { calculateStudentGradeReport } from "@/lib/grade-report.server";
 import { canAccessGuardianPanel } from "./guardian-access";
 
 export const getGuardianData = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context }) => {
     const { supabase, userId } = context;
     const { data: roles, error: roleError } = await supabase

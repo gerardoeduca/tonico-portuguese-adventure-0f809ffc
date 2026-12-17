@@ -1,8 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireActiveSupabaseAuth } from "./active-account.middleware";
 
 export const getPortalData = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context }) => {
     const { supabase, userId } = context;
     const [profileResult, rolesResult, groupsResult, coursesResult, enrollmentsResult, progressResult, submissionsResult] = await Promise.all([

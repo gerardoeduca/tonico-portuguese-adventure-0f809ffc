@@ -24,6 +24,7 @@ Por ahora existen dos cursos introductorios de 8 semanas, 2 horas semanales, del
 - Estudiantes y profesores se marcan como **niño** o **adulto**.
 - **No hay registro público: el administrador crea todas las cuentas** e invita por correo. También vincula cada niño con su acudiente y matricula manualmente a estudiantes en grupos y asigna profesores.
 - Administrador principal: gerardoleytoneduca@gmail.com. Respaldo: geraleyt@gmail.com.
+- Los enlaces de invitación y recuperación regresan a `/reset-password`. Configura `PUBLIC_APP_URL` con el origen público de la app y permite `${PUBLIC_APP_URL}/reset-password` en la lista de URLs de redirección de Supabase Auth. Si no se configura, se usa `https://brasil-portuguese-learning-path.lovable.app`.
 
 ### Aula del estudiante adulto (inspirada en la estructura de una app de estudio)
 - Barra lateral con las 8 semanas y una barra de progreso; contenido de cada semana en pestañas: **Teoría · Vocabulario · Diálogo · Práctica · Tarea · Mini-evaluación**.

@@ -22,10 +22,14 @@ function ResetPasswordPage() {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    const checkHash = () => setValidLink(window.location.hash.includes("type=recovery"));
+    const hasPasswordLink = () => {
+      const linkType = new URLSearchParams(window.location.hash.slice(1)).get("type");
+      return linkType === "recovery" || linkType === "signup" || linkType === "invite";
+    };
+    const checkHash = () => setValidLink(hasPasswordLink());
     checkHash();
     const { data } = supabase.auth.onAuthStateChange((event) => {
-      if (event === "PASSWORD_RECOVERY") setValidLink(true);
+      if (event === "PASSWORD_RECOVERY" || (event === "SIGNED_IN" && hasPasswordLink())) setValidLink(true);
     });
     return () => data.subscription.unsubscribe();
   }, []);

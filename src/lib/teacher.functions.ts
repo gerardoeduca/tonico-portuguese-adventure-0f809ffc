@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { introWeekSchema } from "./intro";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireActiveSupabaseAuth } from "./active-account.middleware";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { calculateStudentGradeReport } from "@/lib/grade-report.server";
@@ -80,7 +80,7 @@ async function assertCanAccessStudentCourse(
 }
 
 export const getTeacherData = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context }) => {
     const { supabase, userId } = context;
     const isAdmin = await assertStaff(supabase, userId);
@@ -259,7 +259,7 @@ export const gradeSubmission = createServerFn({ method: "POST" })
       })
       .parse(data),
   )
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context, data }) => {
     const { data: submission, error: submissionError } = await context.supabase
       .from("submissions")
@@ -297,7 +297,7 @@ export const saveAttendance = createServerFn({ method: "POST" })
       })
       .parse(data),
   )
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context, data }) => {
     await assertCanAccessGroup(context.supabase, context.userId, data.groupId);
     const { data: enrollment, error: enrollmentError } = await context.supabase
@@ -329,7 +329,7 @@ export const postAnnouncement = createServerFn({ method: "POST" })
       })
       .parse(data),
   )
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context, data }) => {
     await assertCanAccessGroup(context.supabase, context.userId, data.groupId);
     const { error } = await context.supabase.from("announcements").insert({
@@ -353,7 +353,7 @@ export const gradeFinal = createServerFn({ method: "POST" })
       })
       .parse(data),
   )
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context, data }) => {
     await assertCanAccessStudentCourse(
       context.supabase,

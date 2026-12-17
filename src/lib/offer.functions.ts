@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireActiveSupabaseAuth } from "./active-account.middleware";
 import { interestSchema, offerSchema } from "./offer";
 
 export const getCourseOffer = createServerFn({ method: "GET" }).handler(async () => {
@@ -9,7 +9,7 @@ export const getCourseOffer = createServerFn({ method: "GET" }).handler(async ()
 
 export const saveCourseOffer = createServerFn({ method: "POST" })
   .inputValidator((data) => offerSchema.parse(data))
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context, data }) => {
     const { data: admin } = await context.supabase.rpc("has_role", { _role: "admin", _user_id: context.userId });
     if (!admin) throw new Error("Solo el administrador puede editar la oferta.");

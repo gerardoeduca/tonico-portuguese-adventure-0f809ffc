@@ -1,10 +1,17 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireActiveSupabaseAuth } from "./active-account.middleware";
+import {
+  assertAdminRole,
+  assertCanSetManagedUserActive,
+  createManagedUserSchema,
+  sendPasswordRecoverySchema,
+  setManagedUserActiveSchema,
+} from "./managed-users";
 import { parseCourseWeights } from "./course-weights";
 
 export const getAdminData = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context }) => {
     const { supabase, userId } = context;
     const { data: admin } = await supabase.rpc("has_role", { _role: "admin", _user_id: userId });
@@ -22,6 +29,7 @@ export const getAdminData = createServerFn({ method: "GET" })
       supabase.from("contact_submissions").select("id,name,email,audience,message,created_at").order("created_at", { ascending: false }).limit(100),
       supabase.from("course_interest_responses").select("id,country,audience,days,time_windows,created_at").order("created_at", { ascending: false }).limit(1000),
     ]);
+    if (profiles.error || roles.error) throw new Error("No pudimos cargar las personas y sus roles.");
     if (contacts.error) throw new Error("No pudimos cargar las consultas.");
     if (interests.error) throw new Error("No pudimos cargar la disponibilidad.");
     return {
@@ -30,6 +38,7 @@ export const getAdminData = createServerFn({ method: "GET" })
       profiles: profiles.data ?? [], roles: roles.data ?? [], courses: courses.data ?? [],
       groups: groups.data ?? [], teachers: teachers.data ?? [], enrollments: enrollments.data ?? [],
       guardians: guardians.data ?? [], submissions: submissions.data ?? [], attendance: attendance.data ?? [],
+      currentUserId: userId,
     };
   });
 
@@ -38,7 +47,7 @@ export const saveGroup = createServerFn({ method: "POST" })
     id: z.string().uuid().optional(), courseId: z.string().uuid(), name: z.string().trim().min(3).max(120),
     schedule: z.string().trim().max(300), meetingUrl: z.union([z.string().url(), z.literal("")]),
   }).parse(data))
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context, data }) => {
     const { data: admin } = await context.supabase.rpc("has_role", { _role: "admin", _user_id: context.userId });
     if (!admin) throw new Error("Solo el administrador puede gestionar grupos.");
@@ -52,7 +61,7 @@ export const saveGroup = createServerFn({ method: "POST" })
 
 export const enrollStudent = createServerFn({ method: "POST" })
   .inputValidator((data) => z.object({ groupId: z.string().uuid(), studentId: z.string().uuid() }).parse(data))
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context, data }) => {
     const { data: admin } = await context.supabase.rpc("has_role", { _role: "admin", _user_id: context.userId });
     if (!admin) throw new Error("Solo el administrador puede matricular estudiantes.");
@@ -70,7 +79,7 @@ export const enrollStudent = createServerFn({ method: "POST" })
 
 export const assignTeacher = createServerFn({ method: "POST" })
   .inputValidator((data) => z.object({ groupId: z.string().uuid(), teacherId: z.string().uuid() }).parse(data))
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context, data }) => {
     const { data: admin } = await context.supabase.rpc("has_role", { _role: "admin", _user_id: context.userId });
     if (!admin) throw new Error("Solo el administrador puede asignar profesores.");
@@ -81,7 +90,7 @@ export const assignTeacher = createServerFn({ method: "POST" })
 
 export const assignRole = createServerFn({ method: "POST" })
   .inputValidator((data) => z.object({ userId: z.string().uuid(), role: z.enum(["admin", "teacher", "student", "guardian"]) }).parse(data))
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context, data }) => {
     const { data: admin } = await context.supabase.rpc("has_role", { _role: "admin", _user_id: context.userId });
     if (!admin) throw new Error("Solo el administrador puede asignar roles.");
@@ -93,14 +102,187 @@ export const assignRole = createServerFn({ method: "POST" })
 export const updateProfile = createServerFn({ method: "POST" })
   .inputValidator((data) => z.object({
     userId: z.string().uuid(), fullName: z.string().trim().min(2).max(120),
-    audience: z.enum(["kids", "adults"]).nullable(), active: z.boolean(),
+    audience: z.enum(["kids", "adults"]).nullable(),
   }).parse(data))
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context, data }) => {
     const { data: admin } = await context.supabase.rpc("has_role", { _role: "admin", _user_id: context.userId });
     if (!admin) throw new Error("Solo el administrador puede editar perfiles.");
-    const { error } = await context.supabase.from("profiles").update({ full_name: data.fullName, audience: data.audience, active: data.active }).eq("id", data.userId);
+    const { error } = await context.supabase.from("profiles").update({ full_name: data.fullName, audience: data.audience }).eq("id", data.userId);
     if (error) throw new Error("No pudimos actualizar el perfil.");
+    return { ok: true };
+  });
+
+export const createManagedUser = createServerFn({ method: "POST" })
+  .inputValidator((data) => createManagedUserSchema.parse(data))
+  .middleware([requireActiveSupabaseAuth])
+  .handler(async ({ context, data }) => {
+    const { data: isAdmin, error: permissionError } = await context.supabase.rpc("has_role", {
+      _role: "admin",
+      _user_id: context.userId,
+    });
+    if (permissionError) throw new Error("No pudimos verificar tus permisos.");
+    assertAdminRole(isAdmin);
+
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const email = data.email.trim().toLowerCase();
+    const { data: created, error: createError } = await supabaseAdmin.auth.admin.inviteUserByEmail(email, {
+      data: { full_name: data.fullName },
+      redirectTo: getPasswordRedirectUrl(),
+    });
+
+    if (createError || !created.user) {
+      if (createError?.code === "email_exists" || createError?.code === "user_already_exists") {
+        throw new Error("Ya existe una cuenta con este correo.");
+      }
+      throw new Error("No pudimos crear la cuenta ni enviar su invitación.");
+    }
+
+    const { error: passwordError } = await supabaseAdmin.auth.admin.updateUserById(created.user.id, {
+      password: data.password ?? `${crypto.randomUUID()}Aa1!`,
+    });
+    if (passwordError) {
+      const { error: cleanupError } = await supabaseAdmin.auth.admin.deleteUser(created.user.id);
+      if (cleanupError) {
+        console.error("[admin] Could not clean up an invited user after password setup failed", {
+          userId: created.user.id,
+          code: cleanupError.code,
+        });
+        throw new Error("No pudimos preparar la contraseña y tampoco limpiar la cuenta incompleta. Solicita revisión técnica.");
+      }
+      throw new Error("No pudimos preparar la contraseña de la cuenta.");
+    }
+
+    const { data: profile, error: profileError } = await supabaseAdmin
+      .from("profiles")
+      .update({ full_name: data.fullName, audience: data.audience, active: true })
+      .eq("id", created.user.id)
+      .select("id")
+      .maybeSingle();
+
+    if (profileError || !profile) {
+      const { error: cleanupError } = await supabaseAdmin.auth.admin.deleteUser(created.user.id);
+      if (cleanupError) {
+        console.error("[admin] Could not clean up an incomplete managed user", {
+          userId: created.user.id,
+          code: cleanupError.code,
+        });
+        throw new Error("No pudimos guardar el perfil y tampoco limpiar la cuenta incompleta. Solicita revisión técnica.");
+      }
+      throw new Error("No pudimos completar el perfil de la cuenta.");
+    }
+
+    const { error: roleError } = await supabaseAdmin
+      .from("user_roles")
+      .upsert({ user_id: created.user.id, role: data.role }, { onConflict: "user_id,role" });
+
+    if (roleError) {
+      const { error: cleanupError } = await supabaseAdmin.auth.admin.deleteUser(created.user.id);
+      if (cleanupError) {
+        console.error("[admin] Could not clean up a managed user after role assignment failed", {
+          userId: created.user.id,
+          code: cleanupError.code,
+        });
+        throw new Error("No pudimos asignar el rol y tampoco limpiar la cuenta incompleta. Solicita revisión técnica.");
+      }
+      throw new Error("No pudimos asignar el rol a la cuenta.");
+    }
+
+    return { ok: true, userId: created.user.id };
+  });
+
+export const setManagedUserActive = createServerFn({ method: "POST" })
+  .inputValidator((data) => setManagedUserActiveSchema.parse(data))
+  .middleware([requireActiveSupabaseAuth])
+  .handler(async ({ context, data }) => {
+    const { data: isAdmin, error: permissionError } = await context.supabase.rpc("has_role", {
+      _role: "admin",
+      _user_id: context.userId,
+    });
+    if (permissionError) throw new Error("No pudimos verificar tus permisos.");
+    assertAdminRole(isAdmin);
+    assertCanSetManagedUserActive(data.userId, context.userId, data.active);
+
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: profile, error: lookupError } = await supabaseAdmin
+      .from("profiles")
+      .select("active")
+      .eq("id", data.userId)
+      .maybeSingle();
+    if (lookupError || !profile) throw new Error("No pudimos actualizar el estado de la cuenta.");
+
+    const { data: updated, error: updateError } = await supabaseAdmin
+      .from("profiles")
+      .update({ active: data.active })
+      .eq("id", data.userId)
+      .select("id")
+      .maybeSingle();
+    if (updateError || !updated) throw new Error("No pudimos actualizar el estado de la cuenta.");
+
+    const { error: authError } = await supabaseAdmin.auth.admin.updateUserById(data.userId, {
+      ban_duration: data.active ? "none" : "876000h",
+    });
+    if (authError) {
+      const { error: rollbackError } = await supabaseAdmin
+        .from("profiles")
+        .update({ active: profile.active })
+        .eq("id", data.userId)
+        .select("id")
+        .single();
+      if (rollbackError) {
+        console.error("[admin] Could not roll back a managed user status change", {
+          userId: data.userId,
+          code: rollbackError.code,
+        });
+        throw new Error("No pudimos actualizar ni revertir el estado de la cuenta. Solicita revisión técnica.");
+      }
+      throw new Error("No pudimos actualizar el estado de la cuenta.");
+    }
+
+    return { ok: true };
+  });
+
+export const sendManagedPasswordRecovery = createServerFn({ method: "POST" })
+  .inputValidator((data) => sendPasswordRecoverySchema.parse(data))
+  .middleware([requireActiveSupabaseAuth])
+  .handler(async ({ context, data }) => {
+    const { data: isAdmin, error: permissionError } = await context.supabase.rpc("has_role", {
+      _role: "admin",
+      _user_id: context.userId,
+    });
+    if (permissionError) throw new Error("No pudimos verificar tus permisos.");
+    assertAdminRole(isAdmin);
+
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const email = data.email.trim().toLowerCase();
+    const { data: profile, error: profileError } = await supabaseAdmin
+      .from("profiles")
+      .select("id")
+      .eq("email", email)
+      .maybeSingle();
+    if (profileError) throw new Error("No pudimos procesar la solicitud de recuperación.");
+    if (!profile) return { ok: true };
+
+    const { data: authUser, error: authUserError } = await supabaseAdmin.auth.admin.getUserById(profile.id);
+    if (authUserError) throw new Error("No pudimos procesar la solicitud de recuperación.");
+    if (!authUser.user) return { ok: true };
+
+    const result = authUser.user.email_confirmed_at
+      ? await supabaseAdmin.auth.resetPasswordForEmail(email, { redirectTo: getPasswordRedirectUrl() })
+      : await supabaseAdmin.auth.resend({
+          type: "signup",
+          email,
+          options: { emailRedirectTo: getPasswordRedirectUrl() },
+        });
+
+    if (result.error) {
+      console.error("[admin] Password recovery email could not be sent", {
+        code: result.error.code,
+        status: result.error.status,
+      });
+      throw new Error("No pudimos enviar el correo de recuperación. Inténtalo de nuevo.");
+    }
+
     return { ok: true };
   });
 
@@ -109,7 +291,7 @@ export const saveCourseWeights = createServerFn({ method: "POST" })
     courseId: z.string().uuid(),
     weights: z.record(z.string(), z.number().int().min(0).max(100)),
   }).parse(data))
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context, data }) => {
     const { data: admin } = await context.supabase.rpc("has_role", { _role: "admin", _user_id: context.userId });
     if (!admin) throw new Error("Solo el administrador puede editar las ponderaciones.");
@@ -134,7 +316,7 @@ export const saveCourseWeights = createServerFn({ method: "POST" })
 
 export const linkGuardian = createServerFn({ method: "POST" })
   .inputValidator((data) => z.object({ guardianId: z.string().uuid(), studentId: z.string().uuid() }).parse(data))
-  .middleware([requireSupabaseAuth])
+  .middleware([requireActiveSupabaseAuth])
   .handler(async ({ context, data }) => {
     const { data: admin } = await context.supabase.rpc("has_role", { _role: "admin", _user_id: context.userId });
     if (!admin) throw new Error("Solo el administrador puede vincular acudientes.");
@@ -143,3 +325,12 @@ export const linkGuardian = createServerFn({ method: "POST" })
     if (error) throw new Error("No pudimos crear el vínculo.");
     return { ok: true };
   });
+
+function getPasswordRedirectUrl() {
+  const appUrl = process.env["PUBLIC_APP_URL"] ?? "https://brasil-portuguese-learning-path.lovable.app";
+  const url = new URL(appUrl);
+  if (url.protocol !== "https:" && url.hostname !== "localhost" && url.hostname !== "127.0.0.1") {
+    throw new Error("La URL pública de la aplicación debe usar HTTPS.");
+  }
+  return new URL("/reset-password", url).toString();
+}

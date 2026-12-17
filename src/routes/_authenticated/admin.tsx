@@ -3,7 +3,9 @@ import { queryOptions, useMutation, useQueryClient, useSuspenseQuery } from "@ta
 import { useServerFn } from "@tanstack/react-start";
 import { BookOpen, CheckCircle2, CircleUserRound, Link2, Plus, Settings, ShieldCheck, UserPlus, Users } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { toast } from "sonner";
 import { RouteError } from "@/components/route-error";
+import { CreateManagedUserCard, ManagedUserStatus, type CreateManagedUserInput } from "@/components/admin-user-management";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,7 +13,18 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { supabase } from "@/integrations/supabase/client";
-import { assignRole, assignTeacher, enrollStudent, getAdminData, linkGuardian, saveGroup, updateProfile } from "@/lib/admin.functions";
+import {
+  assignRole,
+  assignTeacher,
+  createManagedUser,
+  enrollStudent,
+  getAdminData,
+  linkGuardian,
+  saveGroup,
+  sendManagedPasswordRecovery,
+  setManagedUserActive,
+  updateProfile,
+} from "@/lib/admin.functions";
 import { getCourseOffer } from "@/lib/offer.functions";
 import { OfferEditor } from "@/components/course-offer";
 import { CourseWeightEditor } from "@/components/course-weight-editor";
@@ -44,6 +57,9 @@ function AdminPage() {
   const teacherFn = useServerFn(assignTeacher);
   const roleFn = useServerFn(assignRole);
   const guardianFn = useServerFn(linkGuardian);
+  const createUserFn = useServerFn(createManagedUser);
+  const setUserActiveFn = useServerFn(setManagedUserActive);
+  const passwordRecoveryFn = useServerFn(sendManagedPasswordRecovery);
   const [courseId, setCourseId] = useState(data.courses[0]?.id ?? "");
   const [groupName, setGroupName] = useState("");
   const [schedule, setSchedule] = useState("");
@@ -56,15 +72,25 @@ function AdminPage() {
   const [role, setRole] = useState<"admin" | "teacher" | "student" | "guardian">("student");
   const [guardianId, setGuardianId] = useState("");
   const [childId, setChildId] = useState("");
+  const [createUserResetKey, setCreateUserResetKey] = useState(0);
   const invalidate = () => { void queryClient.invalidateQueries({ queryKey: ["admin"] }); void queryClient.invalidateQueries({ queryKey: ["portal"] }); };
   const groupMutation = useMutation({ mutationFn: () => saveGroupFn({ data: { courseId, name: groupName, schedule, meetingUrl } }), onSuccess: () => { setGroupName(""); setSchedule(""); setMeetingUrl(""); invalidate(); } });
   const enrollMutation = useMutation({ mutationFn: () => enrollFn({ data: { groupId, studentId } }), onSuccess: invalidate });
   const teacherMutation = useMutation({ mutationFn: () => teacherFn({ data: { groupId: teacherGroupId, teacherId } }), onSuccess: invalidate });
   const roleMutation = useMutation({ mutationFn: () => roleFn({ data: { userId: roleUserId, role } }), onSuccess: invalidate });
   const guardianMutation = useMutation({ mutationFn: () => guardianFn({ data: { guardianId, studentId: childId } }), onSuccess: invalidate });
-  const students = data.profiles.filter((profile) => data.roles.some((item) => item.user_id === profile.id && item.role === "student"));
-  const teachers = data.profiles.filter((profile) => data.roles.some((item) => item.user_id === profile.id && item.role === "teacher"));
-  const guardians = data.profiles.filter((profile) => data.roles.some((item) => item.user_id === profile.id && item.role === "guardian"));
+  const createUserMutation = useMutation({
+    mutationFn: (userData: CreateManagedUserInput) => createUserFn({ data: userData }),
+    onSuccess: () => {
+      setCreateUserResetKey((current) => current + 1);
+      invalidate();
+      toast.success("La cuenta fue creada correctamente.");
+    },
+    onError: () => { void queryClient.invalidateQueries({ queryKey: ["admin"] }); },
+  });
+  const students = data.profiles.filter((profile) => profile.active && data.roles.some((item) => item.user_id === profile.id && item.role === "student"));
+  const teachers = data.profiles.filter((profile) => profile.active && data.roles.some((item) => item.user_id === profile.id && item.role === "teacher"));
+  const guardians = data.profiles.filter((profile) => profile.active && data.roles.some((item) => item.user_id === profile.id && item.role === "guardian"));
   const children = students.filter((profile) => profile.audience === "kids");
   const pending = data.submissions.filter((submission) => submission.grade === null).length;
   const attendanceRate = data.attendance.length ? Math.round((data.attendance.filter((row) => row.status !== "absent").length / data.attendance.length) * 100) : 0;
@@ -92,7 +118,30 @@ function AdminPage() {
           <ActionCard title="Vincular acudiente" description="Permite al acudiente ver el avance y entregar misiones familiares." icon={Link2} error={guardianMutation.error?.message} success={guardianMutation.isSuccess}><div className="space-y-4"><PersonSelect label="Acudiente" value={guardianId} onChange={setGuardianId} options={guardians.map((profile) => ({ id: profile.id, name: profile.full_name || profile.email }))} /><PersonSelect label="Niño o niña" value={childId} onChange={setChildId} options={children.map((profile) => ({ id: profile.id, name: profile.full_name || profile.email }))} /><Button disabled={guardianMutation.isPending || !guardianId || !childId} onClick={() => guardianMutation.mutate()}>Crear vínculo</Button></div></ActionCard>
           <ActionCard title="Asignar un rol" description="Una misma persona puede tener más de un rol." icon={ShieldCheck} error={roleMutation.error?.message} success={roleMutation.isSuccess}><div className="space-y-4"><PersonSelect label="Persona" value={roleUserId} onChange={setRoleUserId} options={data.profiles.map((profile) => ({ id: profile.id, name: profile.full_name || profile.email }))} /><div className="space-y-2"><Label>Rol</Label><Select value={role} onValueChange={(value) => setRole(value as typeof role)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{Object.entries(roleNames).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}</SelectContent></Select></div><Button disabled={roleMutation.isPending || !roleUserId} onClick={() => roleMutation.mutate()}>Asignar rol</Button></div></ActionCard>
         </TabsContent>
-        <TabsContent value="people" className="mt-6"><section className="overflow-hidden rounded-3xl border bg-card"><div className="border-b p-6"><h2 className="font-display text-2xl font-semibold">Personas</h2><p className="mt-1 text-sm text-muted-foreground">Las cuentas nuevas se crean o invitan desde Lovable Cloud → Users. Después aparecen aquí.</p></div>{data.profiles.length ? <div className="divide-y">{data.profiles.map((profile) => <ProfileEditor key={profile.id} profile={profile} roles={data.roles.filter((role) => role.user_id === profile.id).map((role) => role.role)} onSaved={invalidate} />)}</div> : <div className="p-10 text-center"><CircleUserRound className="mx-auto size-9 text-primary" /><p className="mt-3 font-bold">Todavía no hay cuentas</p><p className="mt-1 text-sm text-muted-foreground">Invita al primer administrador desde la sección Users de Lovable Cloud.</p></div>}</section></TabsContent>
+        <TabsContent value="people" className="mt-6 space-y-6">
+          <CreateManagedUserCard
+            isPending={createUserMutation.isPending}
+            error={createUserMutation.error?.message}
+            resetKey={createUserResetKey}
+            onCreate={(userData) => createUserMutation.mutate(userData)}
+          />
+          <section className="overflow-hidden rounded-3xl border bg-card">
+            <div className="border-b p-6">
+              <h2 className="font-display text-2xl font-semibold">Personas</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Administra perfiles, estados y accesos de recuperación.</p>
+            </div>
+            {data.profiles.length ? <div className="divide-y">{data.profiles.map((profile) => <ProfileEditor key={profile.id} profile={profile} roles={data.roles.filter((role) => role.user_id === profile.id).map((role) => role.role)} isCurrentUser={profile.id === data.currentUserId} onSaved={invalidate} setUserActiveFn={setUserActiveFn} passwordRecoveryFn={passwordRecoveryFn} />)}</div> : <div className="p-10 text-center"><CircleUserRound className="mx-auto size-9 text-primary" /><p className="mt-3 font-bold">Todavía no hay cuentas</p><p className="mt-1 text-sm text-muted-foreground">Crea la primera cuenta con el formulario anterior.</p></div>}
+          </section>
+          <section className="rounded-3xl border bg-card p-6">
+            <h2 className="font-display text-xl font-semibold">Flujo recomendado</h2>
+            <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-muted-foreground">
+              <li>Crea la cuenta y asigna su rol inicial.</li>
+              <li>Si es estudiante, selecciona el grupo y completa la matrícula en “Matrículas y equipo”.</li>
+              <li>Si es profesor, asígnalo a un grupo en “Matrículas y equipo”.</li>
+              <li>Si es acudiente, vincúlalo con el estudiante correspondiente.</li>
+            </ol>
+          </section>
+        </TabsContent>
         <TabsContent value="courses" className="mt-6 grid gap-5 lg:grid-cols-2">
           {data.courses.map((course) => (
             <CourseWeightEditor
@@ -115,10 +164,82 @@ function ActionCard({ title, description, icon: Icon, children, error, success }
   return <section className="rounded-3xl border bg-card p-6"><div className="flex gap-3"><span className="rounded-xl bg-secondary p-3 text-primary"><Icon className="size-5" /></span><div><h2 className="font-display text-2xl font-semibold">{title}</h2><p className="mt-1 text-sm text-muted-foreground">{description}</p></div></div><div className="mt-6">{children}</div>{error && <p role="alert" className="mt-3 text-sm text-destructive">{error}</p>}{success && <p className="mt-3 text-sm font-bold text-primary">Cambio guardado correctamente.</p>}</section>;
 }
 
-function ProfileEditor({ profile, roles, onSaved }: { profile: { id: string; full_name: string; email: string; audience: "kids" | "adults" | null; active: boolean }; roles: string[]; onSaved: () => void }) {
+function ProfileEditor({
+  profile,
+  roles,
+  isCurrentUser,
+  onSaved,
+  setUserActiveFn,
+  passwordRecoveryFn,
+}: {
+  profile: { id: string; full_name: string; email: string; audience: "kids" | "adults" | null; active: boolean };
+  roles: string[];
+  isCurrentUser: boolean;
+  onSaved: () => void;
+  setUserActiveFn: ReturnType<typeof useServerFn<typeof setManagedUserActive>>;
+  passwordRecoveryFn: ReturnType<typeof useServerFn<typeof sendManagedPasswordRecovery>>;
+}) {
   const updateFn = useServerFn(updateProfile);
   const [name, setName] = useState(profile.full_name);
   const [audience, setAudience] = useState<string>(profile.audience ?? "none");
-  const mutation = useMutation({ mutationFn: () => updateFn({ data: { userId: profile.id, fullName: name, audience: audience === "none" ? null : audience as "kids" | "adults", active: profile.active } }), onSuccess: onSaved });
-  return <div className="grid gap-4 p-5 lg:grid-cols-[1.2fr_1fr_auto] lg:items-end"><div><Label htmlFor={`name-${profile.id}`}>Nombre</Label><Input id={`name-${profile.id}`} className="mt-2" value={name} onChange={(event) => setName(event.target.value)} /><p className="mt-2 text-xs text-muted-foreground">{profile.email}</p><div className="mt-2 flex flex-wrap gap-1">{roles.map((role) => <Badge key={role} variant="secondary">{roleNames[role as keyof typeof roleNames]}</Badge>)}</div></div><div><Label>Categoría</Label><Select value={audience} onValueChange={setAudience}><SelectTrigger className="mt-2"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="none">Sin definir</SelectItem><SelectItem value="adults">Adulto</SelectItem><SelectItem value="kids">Niño</SelectItem></SelectContent></Select></div><Button variant="outline" disabled={mutation.isPending || name.trim().length < 2} onClick={() => mutation.mutate()}>{mutation.isPending ? "Guardando…" : "Guardar"}</Button>{mutation.isError && <p className="text-sm text-destructive lg:col-span-3">{mutation.error.message}</p>}</div>;
+  const mutation = useMutation({ mutationFn: () => updateFn({ data: { userId: profile.id, fullName: name, audience: audience === "none" ? null : audience as "kids" | "adults" } }), onSuccess: onSaved });
+  const activeMutation = useMutation({
+    mutationFn: (active: boolean) => setUserActiveFn({ data: { userId: profile.id, active } }),
+    onSuccess: (_result, active) => {
+      onSaved();
+      toast.success(active ? "La cuenta fue reactivada." : "La cuenta fue desactivada.");
+    },
+  });
+  const recoveryMutation = useMutation({
+    mutationFn: () => passwordRecoveryFn({ data: { email: profile.email } }),
+    onSuccess: () => toast.success("Si existe una cuenta con ese correo, recibirá un enlace para restablecer su contraseña."),
+  });
+  const toggleActive = () => {
+    if (profile.active && !window.confirm("¿Desactivar esta cuenta? La persona no podrá usar la plataforma, pero se conservarán sus matrículas, notas y registros.")) return;
+    activeMutation.mutate(!profile.active);
+  };
+  const sendRecovery = () => {
+    if (window.confirm("¿Enviar un correo para restablecer la contraseña a esta persona?")) recoveryMutation.mutate();
+  };
+
+  return (
+    <div className="grid gap-4 p-5 lg:grid-cols-[1.2fr_1fr_auto] lg:items-end">
+      <div>
+        <Label htmlFor={`name-${profile.id}`}>Nombre</Label>
+        <Input id={`name-${profile.id}`} className="mt-2" value={name} onChange={(event) => setName(event.target.value)} />
+        <p className="mt-2 text-xs text-muted-foreground">{profile.email}</p>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          {roles.map((role) => <Badge key={role} variant="secondary">{roleNames[role as keyof typeof roleNames]}</Badge>)}
+          <ManagedUserStatus active={profile.active} />
+        </div>
+      </div>
+      <div>
+        <Label>Categoría</Label>
+        <Select value={audience} onValueChange={setAudience}>
+          <SelectTrigger className="mt-2"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="none">Sin definir</SelectItem>
+            <SelectItem value="adults">Adulto</SelectItem>
+            <SelectItem value="kids">Niño</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+      <div className="flex flex-wrap gap-2 lg:justify-end">
+        <Button variant="outline" disabled={mutation.isPending || name.trim().length < 2} onClick={() => mutation.mutate()}>
+          {mutation.isPending ? "Guardando…" : "Guardar"}
+        </Button>
+        {!isCurrentUser && <Button variant="outline" disabled={activeMutation.isPending} onClick={toggleActive}>
+          {activeMutation.isPending ? "Actualizando…" : profile.active ? "Desactivar" : "Reactivar"}
+        </Button>}
+        <Button variant="ghost" disabled={recoveryMutation.isPending} onClick={sendRecovery}>
+          {recoveryMutation.isPending ? "Enviando…" : "Enviar recuperación"}
+        </Button>
+      </div>
+      {(mutation.isError || activeMutation.isError || recoveryMutation.isError) && (
+        <p role="alert" className="text-sm text-destructive lg:col-span-3">
+          {mutation.error?.message || activeMutation.error?.message || recoveryMutation.error?.message}
+        </p>
+      )}
+    </div>
+  );
 }
