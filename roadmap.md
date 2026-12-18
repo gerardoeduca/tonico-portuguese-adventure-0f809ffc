@@ -1,7 +1,8 @@
 # Trabajo actual
 
-- [ ] Bloquear cuentas inactivas en Lovable Cloud: espera reparación por la plataforma del historial gestionado de migraciones (colisión de snapshots; el intento no ejecutó SQL).
-- [ ] Después de reparar el historial y aplicar las políticas, probar administrador, profesor, estudiante y acudiente, incluidas sesiones previas y archivos de tareas.
+- [ ] Bloquear cuentas inactivas en Lovable Cloud: espera reparación por la plataforma del historial gestionado. Inspección del 2026-12-18: tres entradas aplicadas; cadena rota en `0002_restore_verified_owner_signup`; cinco SQL y dos snapshots sin entrada en el diario. La herramienta no devuelve un plan de reparación porque no hay una revisión histórica única y algunos objetos de los SQL no listados ya existen. No borrar archivos ni reejecutar esos SQL sin reconciliar su estado real.
+- [ ] La plataforma debe reconciliar los cinco SQL no listados con los objetos y efectos existentes, conservar las tres entradas aplicadas y sus hashes, y reparar la cadena de snapshots mediante el mecanismo administrado. Confirmar inspección sin inconsistencias antes de aplicar nueva RLS.
+- [ ] Después de reparar el historial y aplicar las políticas, probar administrador, profesor, estudiante y acudiente, incluidas sesiones nuevas y previas, lectura/escritura directa, reactivación y archivos privados. Verificación del 2026-12-18: `is_active_account` no existe; `has_role`, `can_see_student` y `my_group_ids` no exigen perfil activo. El bucket `submissions` es privado, pero sus políticas de lectura, subida y modificación no comprueban explícitamente `profiles.active`. Revisar también enlaces firmados ya emitidos antes de declarar bloqueo completo.
 - [x] Confirmar que la URL publicada y las previews permiten /reset-password; los correos básicos usan el remitente predeterminado.
 - [ ] Confirmar envío y apertura real de invitación/recuperación: no hay eventos visibles de envío ni enlace de prueba; no se enviaron correos a usuarios reales.
 
