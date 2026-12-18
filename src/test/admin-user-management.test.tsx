@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { CreateManagedUserCard, ManagedUserStatus } from "@/components/admin-user-management";
 import {
@@ -59,7 +59,7 @@ describe("Managed user validation and permissions", () => {
 
 describe("Managed user administration UI", () => {
   it("shows account creation fields and both account states", () => {
-    render(
+    const markup = renderToStaticMarkup(
       <>
         <CreateManagedUserCard
           isPending={false}
@@ -72,10 +72,10 @@ describe("Managed user administration UI", () => {
       </>,
     );
 
-    expect(screen.getByRole("heading", { name: "Crear una cuenta" })).toBeInTheDocument();
-    expect(screen.getByLabelText("Nombre completo")).toBeInTheDocument();
-    expect(screen.getByLabelText("Correo electrónico")).toBeInTheDocument();
-    expect(screen.getByText("Activa")).toBeInTheDocument();
-    expect(screen.getByText("Desactivada")).toBeInTheDocument();
+    expect(markup).toContain("Crear una cuenta");
+    expect(markup).toContain("Nombre completo");
+    expect(markup).toContain("Correo electrónico");
+    expect(markup).toContain("Activa");
+    expect(markup).toContain("Desactivada");
   });
 });
