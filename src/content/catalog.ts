@@ -12,7 +12,7 @@ export interface CourseCatalogItem {
   highlights: string[];
   syllabusOverview: { module: string; summary: string }[];
   targetAudience: string;
-  classroomRoute?: string;
+  classroomRoute?: "/portal-ninos" | "/aula-adultos" | "/aula-ingles";
   pricing: { cop: number; crc: number; usd: number };
 }
 

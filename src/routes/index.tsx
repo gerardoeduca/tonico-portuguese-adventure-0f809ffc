@@ -1,6 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, CalendarDays, ChevronRight, GraduationCap, LayoutDashboard, MessageCircle, ShieldCheck, Sparkles, Volume2 } from "lucide-react";
-import tonicoAsset from "@/assets/tonico-saludo.png.asset.json";
+import {
+  ArrowRight,
+  BookOpen,
+  CalendarDays,
+  ChevronRight,
+  Code2,
+  GraduationCap,
+  Languages,
+  LayoutDashboard,
+  MessageCircle,
+  Sparkles,
+} from "lucide-react";
 import { Brand } from "@/components/brand";
 import { ContactForm, WhatsAppButtons } from "@/components/contact-form";
 import { Button } from "@/components/ui/button";
@@ -21,14 +31,24 @@ export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(offerQuery),
   errorComponent: RouteError,
   notFoundComponent: () => <p className="p-10">Página no encontrada.</p>,
-  head: () => ({ meta: [
-    { title: "Mi escuela · Gerardo Leyton" },
-    { name: "description", content: "Portugués desde cero para adultos y niños: cursos independientes de 4 semanas y 8 horas en vivo. Consulta la oferta y comparte tu disponibilidad." },
-    { property: "og:title", content: "Mi escuela · Gerardo Leyton" },
-    { property: "og:description", content: "Dos cursos iniciales de 4 semanas y 8 horas en vivo, para adultos y niños. Sin certificación oficial; horarios por definir." },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-  ] }),
+  head: () => ({
+    meta: [
+      { title: "Escuela Virtual de Idiomas y Tecnología · Gerardo Leyton" },
+      {
+        name: "description",
+        content:
+          "Explora programas de idiomas y tecnología, consulta sus temarios y solicita información sobre matrícula, precios y disponibilidad.",
+      },
+      { property: "og:title", content: "Escuela Virtual de Idiomas y Tecnología · Gerardo Leyton" },
+      {
+        property: "og:description",
+        content:
+          "Explora el catálogo académico y consulta la oferta vigente y la disponibilidad de los cursos.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: HomePage,
 });
 
@@ -38,24 +58,201 @@ function formatCatalogPrice(value: number, currency: "COP" | "CRC" | "USD") {
   return `$${value.toLocaleString("es-CO")} COP`;
 }
 
-function CourseCatalog() {
+function ProgramExplorer({
+  selectedSlug,
+  onSelectCourse,
+}: {
+  selectedSlug: string;
+  onSelectCourse: (slug: string) => void;
+}) {
+  const [activeArea, setActiveArea] = useState<CourseCatalogItem["area"]>("idiomas");
+  const courses = ACADEMIC_CATALOG.filter((course) => course.area === activeArea);
+  const selectedCourse = courses.find((course) => course.slug === selectedSlug) ?? courses[0];
+
+  useEffect(() => {
+    const selectedCourse = ACADEMIC_CATALOG.find((course) => course.slug === selectedSlug);
+    if (selectedCourse && selectedCourse.area !== activeArea) {
+      setActiveArea(selectedCourse.area);
+    }
+  }, [activeArea, selectedSlug]);
+
+  function changeArea(value: string) {
+    if (value !== "idiomas" && value !== "tecnologia") return;
+    setActiveArea(value);
+    const firstCourse = ACADEMIC_CATALOG.find((course) => course.area === value);
+    if (firstCourse) onSelectCourse(firstCourse.slug);
+  }
+
   return (
     <section id="catalogo" className="mt-10 scroll-mt-24" aria-label="Catálogo académico">
       <div className="section-heading">
-        <h2>Explora nuestros programas</h2>
-        <span>Catálogo completo</span>
+        <h2>Explora la oferta académica</h2>
+        <span>Temarios y valores de referencia</span>
       </div>
-      <Tabs defaultValue="idiomas" className="mt-5">
+      <Tabs value={activeArea} onValueChange={changeArea} className="mt-5">
         <TabsList className="grid h-auto w-full grid-cols-2 rounded-2xl">
-          <TabsTrigger value="idiomas" className="py-3">Idiomas</TabsTrigger>
-          <TabsTrigger value="tecnologia" className="py-3">Tecnología</TabsTrigger>
+          <TabsTrigger value="idiomas" className="py-3">
+            Idiomas
+          </TabsTrigger>
+          <TabsTrigger value="tecnologia" className="py-3">
+            Tecnología
+          </TabsTrigger>
         </TabsList>
         {(["idiomas", "tecnologia"] as const).map((area) => (
           <TabsContent key={area} value={area} className="mt-5">
-            <div className="grid gap-5 lg:grid-cols-2">
-              {ACADEMIC_CATALOG.filter((course) => course.area === area).map((course) => (
-                <CatalogCard key={course.id} course={course} />
-              ))}
+            <div className="grid gap-5 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+              <div className="space-y-2" aria-label={`Programas de ${area}`}>
+                {ACADEMIC_CATALOG.filter((course) => course.area === area).map((course) => (
+                  <button
+                    key={course.id}
+                    type="button"
+                    aria-pressed={selectedCourse?.slug === course.slug}
+                    onClick={() => onSelectCourse(course.slug)}
+                    className={`w-full rounded-2xl border p-4 text-left transition-colors ${
+                      selectedCourse?.slug === course.slug
+                        ? "border-primary bg-primary/5"
+                        : "bg-card hover:bg-muted/60"
+                    }`}
+                  >
+                    <span className="flex items-start justify-between gap-3">
+                      <span>
+                        <span className="block font-bold">{course.title}</span>
+                        <span className="mt-1 block text-sm text-muted-foreground">
+                          {course.subtitle}
+                        </span>
+                      </span>
+                      <span className="shrink-0 rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold">
+                        {course.badge}
+                      </span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              {selectedCourse ? (
+                <article className="rounded-3xl border bg-card p-5 sm:p-7">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <span className="rounded-full bg-secondary px-3 py-1.5 text-xs font-bold text-primary">
+                        {selectedCourse.badge}
+                      </span>
+                      <h3 className="mt-4 font-display text-2xl font-semibold">
+                        {selectedCourse.title}
+                      </h3>
+                      <p className="mt-1 font-semibold text-primary">{selectedCourse.subtitle}</p>
+                    </div>
+                    <span className="text-right text-sm font-semibold text-muted-foreground">
+                      {selectedCourse.sessions} sesiones
+                    </span>
+                  </div>
+
+                  <p className="mt-4 text-sm leading-6 text-muted-foreground">
+                    {selectedCourse.description}
+                  </p>
+                  <p className="mt-3 text-sm font-bold">{selectedCourse.hours}</p>
+
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {selectedCourse.highlights.map((highlight) => (
+                      <span key={highlight} className="rounded-full border px-3 py-1 text-xs">
+                        {highlight}
+                      </span>
+                    ))}
+                  </div>
+
+                  <h4 className="mt-6 font-bold">Temario general</h4>
+                  <ul className="mt-3 space-y-3">
+                    {selectedCourse.syllabusOverview.map((item) => (
+                      <li key={item.module} className="rounded-xl bg-muted/50 p-3 text-sm">
+                        <strong className="block">{item.module}</strong>
+                        <span className="mt-1 block text-muted-foreground">{item.summary}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p className="mt-4 text-xs leading-5 text-muted-foreground">
+                    <strong className="text-foreground">Dirigido a: </strong>
+                    {selectedCourse.targetAudience}
+                  </p>
+
+                  <div className="mt-5 rounded-2xl border bg-muted/40 p-4">
+                    {selectedCourse.contentKey === "ninos" ||
+                    selectedCourse.contentKey === "adultos" ? (
+                      <>
+                        <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                          Oferta dinámica de Portugués
+                        </p>
+                        <p className="mt-2 text-sm leading-5 text-muted-foreground">
+                          Consulta las tarifas y fechas de pago vigentes para los cursos
+                          introductorios de adultos y niños.
+                        </p>
+                        <a
+                          className="mt-2 inline-block text-sm font-bold text-primary underline"
+                          href="#oferta-portugues"
+                        >
+                          Ver oferta de Portugués
+                        </a>
+                      </>
+                    ) : (
+                      <>
+                        <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                          Valores de referencia del catálogo
+                        </p>
+                        <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+                          <div>
+                            <p className="text-xs text-muted-foreground">Colombia</p>
+                            <p className="mt-1 text-sm font-bold">
+                              {formatCatalogPrice(selectedCourse.pricing.cop, "COP")}
+                            </p>
+                          </div>
+                          <div>
+                            <p className="text-xs text-muted-foreground">Costa Rica</p>
+                            <p className="mt-1 text-sm font-bold">
+                              {formatCatalogPrice(selectedCourse.pricing.crc, "CRC")}
+                            </p>
+                          </div>
+                          <div>
+                            <p className="text-xs text-muted-foreground">Internacional</p>
+                            <p className="mt-1 text-sm font-bold">
+                              {formatCatalogPrice(selectedCourse.pricing.usd, "USD")}
+                            </p>
+                          </div>
+                        </div>
+                        <p className="mt-3 text-xs leading-5 text-muted-foreground">
+                          Son valores de referencia; confirma la oferta y condiciones con la escuela
+                          antes de pagar.
+                        </p>
+                      </>
+                    )}
+                  </div>
+
+                  <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+                    <Button
+                      className="flex-1 rounded-xl"
+                      onClick={() => {
+                        onSelectCourse(selectedCourse.slug);
+                        document
+                          .querySelector("#matricula")
+                          ?.scrollIntoView({ behavior: "smooth" });
+                      }}
+                    >
+                      Solicitar información
+                      <ArrowRight />
+                    </Button>
+                    {selectedCourse.classroomRoute && (
+                      <Button variant="outline" asChild className="rounded-xl">
+                        <Link to={selectedCourse.classroomRoute}>
+                          Explorar el aula
+                          <ArrowRight />
+                        </Link>
+                      </Button>
+                    )}
+                  </div>
+                </article>
+              ) : (
+                <p className="rounded-2xl border border-dashed p-6 text-sm text-muted-foreground">
+                  No hay programas disponibles en esta categoría.
+                </p>
+              )}
             </div>
           </TabsContent>
         ))}
@@ -64,122 +261,215 @@ function CourseCatalog() {
   );
 }
 
-function CatalogCard({ course }: { course: CourseCatalogItem }) {
-  return (
-    <article className="rounded-3xl border bg-card p-6">
-      <div className="flex items-start justify-between gap-3">
-        <span className="rounded-full bg-secondary px-3 py-1.5 text-xs font-bold text-primary">
-          {course.badge}
-        </span>
-        <span className="text-right text-xs font-semibold text-muted-foreground">
-          {course.sessions} sesiones
-        </span>
-      </div>
-      <h3 className="mt-5 font-display text-2xl font-semibold">{course.title}</h3>
-      <p className="mt-1 font-semibold text-primary">{course.subtitle}</p>
-      <p className="mt-3 text-sm leading-6 text-muted-foreground">{course.description}</p>
-      <p className="mt-4 text-sm font-bold">{course.hours}</p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {course.highlights.map((highlight) => (
-          <span key={highlight} className="rounded-full border px-3 py-1 text-xs">
-            {highlight}
-          </span>
-        ))}
-      </div>
-      <div className="mt-5 grid grid-cols-3 gap-2 rounded-2xl bg-muted/50 p-3 text-center">
-        <div><p className="text-xs text-muted-foreground">COP</p><p className="mt-1 font-bold">{formatCatalogPrice(course.pricing.cop, "COP")}</p></div>
-        <div><p className="text-xs text-muted-foreground">CRC</p><p className="mt-1 font-bold">{formatCatalogPrice(course.pricing.crc, "CRC")}</p></div>
-        <div><p className="text-xs text-muted-foreground">USD</p><p className="mt-1 font-bold">{formatCatalogPrice(course.pricing.usd, "USD")}</p></div>
-      </div>
-      <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-        {course.classroomRoute && (
-          <Button variant="secondary" asChild className="rounded-xl">
-            <Link to={course.classroomRoute as "/portal-ninos" | "/aula-adultos" | "/ingles"}>
-              Explorar el aula
-              <ArrowRight />
-            </Link>
-          </Button>
-        )}
-        <Button
-          className="rounded-xl"
-          onClick={() => {
-            document.querySelector("#matricula")?.scrollIntoView({ behavior: "smooth" });
-            window.dispatchEvent(new CustomEvent("academic-course-selected", { detail: course.slug }));
-          }}
-        >
-          Inscribirme
-          <ArrowRight />
-        </Button>
-      </div>
-    </article>
-  );
-}
-
-function EnrollmentSection() {
-  const [courseSlug, setCourseSlug] = useState(ACADEMIC_CATALOG[0]?.slug ?? "");
+function EnrollmentSection({
+  selectedSlug,
+  onSelectCourse,
+}: {
+  selectedSlug: string;
+  onSelectCourse: (slug: string) => void;
+}) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [country, setCountry] = useState("CO");
-
-  useEffect(() => {
-    const handler = (event: Event) => {
-      const slug = (event as CustomEvent<string>).detail;
-      if (slug) setCourseSlug(slug);
-    };
-    window.addEventListener("academic-course-selected", handler);
-    return () => window.removeEventListener("academic-course-selected", handler);
-  }, []);
-
-  const selectedCourse = ACADEMIC_CATALOG.find((course) => course.slug === courseSlug);
+  const [otherCountry, setOtherCountry] = useState("");
+  const [schedule, setSchedule] = useState("flexible");
+  const [formError, setFormError] = useState("");
+  const selectedCourse = ACADEMIC_CATALOG.find((course) => course.slug === selectedSlug);
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (!selectedCourse) return;
+    if (
+      !selectedCourse ||
+      !name.trim() ||
+      !email.trim() ||
+      !phone.trim() ||
+      (country === "OTHER" && !otherCountry.trim())
+    ) {
+      setFormError("Completa tus datos y selecciona un programa para continuar.");
+      return;
+    }
+    const countryLabel =
+      country === "CO" ? "Colombia" : country === "CR" ? "Costa Rica" : otherCountry.trim();
+    const scheduleLabel =
+      schedule === "flexible"
+        ? "Flexible / a convenir"
+        : schedule === "morning"
+          ? "Mañanas (8:00 a. m. a 12:00 m.)"
+          : schedule === "afternoon"
+            ? "Tardes (2:00 p. m. a 6:00 p. m.)"
+            : schedule === "evening"
+              ? "Noches (6:00 p. m. a 9:00 p. m.)"
+              : "Fines de semana";
     const message = [
       "Hola, Gerardo Leyton · Educación para el Futuro.",
-      `Quiero inscribirme en: ${selectedCourse.title}.`,
-      `Nombre: ${name}`,
-      `Correo: ${email}`,
-      `WhatsApp: ${phone}`,
-      `País: ${country === "CO" ? "Colombia" : "Costa Rica"}`,
-      `Precio de referencia: COP ${selectedCourse.pricing.cop.toLocaleString("es-CO")} · CRC ${selectedCourse.pricing.crc.toLocaleString("es-CO")} · USD ${selectedCourse.pricing.usd}`,
+      `Quiero recibir información para inscribirme en: ${selectedCourse.title}.`,
+      `Nombre: ${name.trim()}`,
+      `Correo: ${email.trim()}`,
+      `WhatsApp: ${phone.trim()}`,
+      `País: ${countryLabel}`,
+      `Horario preferido (no confirmado): ${scheduleLabel}`,
+      ...(selectedCourse.contentKey === "ninos" || selectedCourse.contentKey === "adultos"
+        ? ["Precio: consultar la oferta dinámica de los cursos introductorios de Portugués."]
+        : [
+            `Precio de referencia: COP ${selectedCourse.pricing.cop.toLocaleString("es-CO")} · CRC ${selectedCourse.pricing.crc.toLocaleString("es-CO")} · USD ${selectedCourse.pricing.usd}`,
+          ]),
+      "Entiendo que esta solicitud no confirma pago ni reserva de cupo.",
     ].join("\n");
-    window.open(`https://wa.me/573208775543?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    setFormError("");
+    window.open(
+      `https://wa.me/573208775543?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
   };
 
   return (
     <section id="matricula" className="mt-10 scroll-mt-24 rounded-3xl border bg-card p-6 sm:p-8">
-      <p className="eyebrow">MATRÍCULA</p>
-      <h2 className="mt-2 text-3xl font-bold">Reserva tu lugar</h2>
+      <p className="eyebrow">SOLICITUD DE INSCRIPCIÓN</p>
+      <h2 className="mt-2 text-3xl font-bold">Conversemos sobre tu próximo curso</h2>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">
-        Completa tus datos y envía la solicitud por WhatsApp. La matrícula y el cupo se confirman después del pago y su revisión.
+        Envía tus datos por WhatsApp para consultar disponibilidad, horarios y condiciones. La
+        solicitud no reserva cupo ni confirma una matrícula.
       </p>
       <form className="mt-6 grid gap-5 lg:grid-cols-[1fr_.75fr]" onSubmit={submit}>
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="course">Curso</Label>
-            <select id="course" required value={courseSlug} onChange={(event) => setCourseSlug(event.target.value)} className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm">
-              {ACADEMIC_CATALOG.map((course) => <option key={course.slug} value={course.slug}>{course.title}</option>)}
+            <Label htmlFor="course">Programa de interés</Label>
+            <select
+              id="course"
+              required
+              value={selectedSlug}
+              onChange={(event) => onSelectCourse(event.target.value)}
+              className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm"
+            >
+              <optgroup label="Idiomas">
+                {ACADEMIC_CATALOG.filter((course) => course.area === "idiomas").map((course) => (
+                  <option key={course.slug} value={course.slug}>
+                    {course.title}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Tecnología">
+                {ACADEMIC_CATALOG.filter((course) => course.area === "tecnologia").map((course) => (
+                  <option key={course.slug} value={course.slug}>
+                    {course.title}
+                  </option>
+                ))}
+              </optgroup>
             </select>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2"><Label htmlFor="name">Nombre</Label><Input id="name" required minLength={2} maxLength={120} value={name} onChange={(event) => setName(event.target.value)} /></div>
-            <div className="space-y-2"><Label htmlFor="email">Correo electrónico</Label><Input id="email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} /></div>
+            <div className="space-y-2">
+              <Label htmlFor="name">Nombre</Label>
+              <Input
+                id="name"
+                required
+                minLength={2}
+                maxLength={120}
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="email">Correo electrónico</Label>
+              <Input
+                id="email"
+                type="email"
+                required
+                maxLength={254}
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+              />
+            </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2"><Label htmlFor="phone">Teléfono / WhatsApp</Label><Input id="phone" required value={phone} onChange={(event) => setPhone(event.target.value)} /></div>
-            <div className="space-y-2"><Label htmlFor="country">País</Label><select id="country" value={country} onChange={(event) => setCountry(event.target.value)} className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm"><option value="CO">Colombia</option><option value="CR">Costa Rica</option></select></div>
+            <div className="space-y-2">
+              <Label htmlFor="phone">Teléfono / WhatsApp</Label>
+              <Input
+                id="phone"
+                required
+                maxLength={40}
+                value={phone}
+                onChange={(event) => setPhone(event.target.value)}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="country">País</Label>
+              <select
+                id="country"
+                value={country}
+                onChange={(event) => {
+                  setCountry(event.target.value);
+                  if (event.target.value !== "OTHER") setOtherCountry("");
+                }}
+                className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm"
+              >
+                <option value="CO">Colombia</option>
+                <option value="CR">Costa Rica</option>
+                <option value="OTHER">Otro país</option>
+              </select>
+            </div>
           </div>
-          <Button type="submit" className="rounded-xl">Confirmar por WhatsApp<ArrowRight /></Button>
+          {country === "OTHER" && (
+            <div className="space-y-2">
+              <Label htmlFor="other-country">¿Cuál país?</Label>
+              <Input
+                id="other-country"
+                required
+                maxLength={80}
+                value={otherCountry}
+                onChange={(event) => setOtherCountry(event.target.value)}
+              />
+            </div>
+          )}
+          <div className="space-y-2">
+            <Label htmlFor="schedule">Horario de preferencia (orientativo)</Label>
+            <select
+              id="schedule"
+              value={schedule}
+              onChange={(event) => setSchedule(event.target.value)}
+              className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm"
+            >
+              <option value="morning">Mañanas (8:00 a. m. a 12:00 m.)</option>
+              <option value="afternoon">Tardes (2:00 p. m. a 6:00 p. m.)</option>
+              <option value="evening">Noches (6:00 p. m. a 9:00 p. m.)</option>
+              <option value="weekends">Fines de semana</option>
+              <option value="flexible">Flexible / a convenir</option>
+            </select>
+            <p className="text-xs text-muted-foreground">
+              La disponibilidad y el horario definitivo se confirman con la escuela.
+            </p>
+          </div>
+          {formError && (
+            <p role="alert" className="text-sm text-destructive">
+              {formError}
+            </p>
+          )}
+          <Button type="submit" className="rounded-xl">
+            Enviar solicitud por WhatsApp
+            <ArrowRight />
+          </Button>
         </div>
         <aside className="rounded-2xl bg-secondary/50 p-5">
           <h3 className="font-bold">Medios de pago</h3>
           <ul className="mt-3 space-y-2 text-sm leading-6">
-            <li><strong>Nequi / Daviplata:</strong> 3208775543</li>
-            <li><strong>Llaves:</strong> @GLR928</li>
-            <li><strong>PayPal:</strong> gerardoleytoneduca@gmail.com</li>
-            <li><strong>Costa Rica:</strong> SINPE Móvil acordado por WhatsApp.</li>
+            <li>
+              <strong>Colombia · Nequi / Daviplata:</strong> 320 877 5543
+            </li>
+            <li>
+              <strong>Colombia · Llaves:</strong> @GLR928
+            </li>
+            <li>
+              <strong>Internacional · PayPal:</strong> gerardleython@gmail.com
+            </li>
+            <li>
+              <strong>Costa Rica · SINPE Móvil:</strong> datos acordados por WhatsApp.
+            </li>
           </ul>
+          <p className="mt-4 text-xs leading-5 text-muted-foreground">
+            No envíes pagos hasta confirmar por WhatsApp el curso, su disponibilidad y las
+            instrucciones correspondientes.
+          </p>
         </aside>
       </form>
     </section>
@@ -189,43 +479,196 @@ function EnrollmentSection() {
 function HomePage() {
   const auth = useAuth();
   const { data: offer } = useSuspenseQuery(offerQuery);
-  return <div className="school-layout">
-    <aside className="school-sidebar">
-      <Brand className="school-brand" />
-      <p className="sidebar-caption">ESCUELA VIRTUAL</p>
-      <nav aria-label="Navegación de la escuela" className="school-nav">
-        <Link to="/" className="is-active"><LayoutDashboard />Mi escuela</Link>
-        <Link to="/portal-ninos"><Sparkles />Espacio de niños<ChevronRight /></Link>
-        <Link to="/aula-adultos"><BookOpen />Espacio de adultos<ChevronRight /></Link>
-        <a href="#catalogo"><GraduationCap />Catálogo académico</a>
-        <a href="#matricula"><CalendarDays />Inscribirme</a>
-        <a href="#encuesta"><CalendarDays />Interés y disponibilidad</a>
-        <a href="#contacto"><MessageCircle />Ayuda y contacto</a>
-      </nav>
-      <div className="sidebar-bottom"><GraduationCap /><p>Aprender hoy.<br /><strong>Transformar el mañana.</strong></p><span>Gerardo Leyton</span></div>
-    </aside>
-    <div className="school-workspace">
-      <header className="school-topbar"><div><span className="hidden sm:inline">Escuela virtual</span><ChevronRight className="hidden size-4 sm:block" /><strong>Mi escuela</strong></div><Button asChild className="h-11 rounded-xl"><Link to={auth.isAuthenticated ? "/dashboard" : "/auth"}>{auth.isAuthenticated ? "Mi aula" : "Entrar a mi aula"}<ArrowRight /></Link></Button></header>
-      <main className="school-content">
-        <div className="welcome-heading"><div><p className="eyebrow">PORTUGUÉS DE BRASIL</p><h1>Tu lugar para aprender.</h1><p>Elige tu espacio. Cada edad, una forma de descubrir el portugués.</p></div><span className="school-label"><span />Escuela Gerardo Leyton</span></div>
-        <section className="school-welcome" aria-label="Acceso a tu aprendizaje"><div className="welcome-icon"><GraduationCap /></div><div><h2>¡Bem-vindo a tu escuela!</h2><p>Entra para retomar tus lecciones, practicar y ver tus avances.</p></div><Button asChild variant="secondary" className="h-11 rounded-xl"><Link to={auth.isAuthenticated ? "/dashboard" : "/auth"}>Continuar mi aprendizaje<ArrowRight /></Link></Button></section>
-        <div className="section-heading"><h2>Tres espacios. Un mismo propósito.</h2><span>Aprende desde cero</span></div>
-        <section className="learning-spaces" aria-label="Espacios de aprendizaje">
-          <article className="kids-space">
-            <div className="course-copy"><span className="course-tag"><Sparkles className="size-4" />PARA NIÑOS</span><h2>Olá, Brasil! con Tonico</h2><p><strong>4 semanas · 8 horas en vivo</strong><br />Una clase de 2 horas por semana.</p><p>Tonico guía el primer contacto con el portugués: saludos, palabras y situaciones sencillas mediante juegos, canciones e historias, con movimiento y pausas.</p><div className="course-tools"><span>🎵 Canciones</span><span>🎮 Juegos</span><span>⭐ Historias</span></div><Button asChild className="h-12 rounded-2xl"><Link to="/portal-ninos">Entrar con Tonico<ArrowRight /></Link></Button></div>
-            <div className="tonico-stage"><span className="tonico-greeting">Oi! ¡Vamos a jugar!</span><img src={tonicoAsset.url} alt="Tonico de cuerpo completo, mascota del espacio de niños" width={777} height={1117} fetchPriority="high" /><span className="tonico-name">Tu compañero Tonico</span></div>
-          </article>
-          <article className="adults-space"><div className="adult-decoration" aria-hidden="true">Aa<span>Oi.</span></div><div className="course-copy"><span className="course-tag"><BookOpen className="size-4" />PARA ADULTOS</span><h2>Portugués desde cero: primer contacto</h2><p><strong>4 semanas · 8 horas en vivo</strong><br />Una clase de 2 horas por semana.</p><p>Saludos, presentaciones, pronunciación básica y situaciones cotidianas. Un curso inicial corto para probar el idioma; no equivale a completar A1 ni otorga certificación oficial.</p><div className="course-tools"><span><BookOpen />Lecciones</span><span><Volume2 />Conversación</span><span><ShieldCheck />Práctica</span></div><Button asChild variant="secondary" className="h-12 rounded-xl"><Link to="/aula-adultos">Entrar al aula de adultos<ArrowRight /></Link></Button></div></article>
-          <article className="adults-space"><div className="adult-decoration" aria-hidden="true">Aa<span>Do.</span></div><div className="course-copy"><span className="course-tag"><BookOpen className="size-4" />PARA ADULTOS</span><h2>English Guide</h2><p><strong>13 módulos · Práctica calificada</strong><br />Tiempos, pronunciación, condicionales y modales.</p><p>Estudia teoría completa, practica con calificación inmediata y completa el simulacro final de 40 preguntas con 100 verbos frecuentes.</p><div className="course-tools"><span><BookOpen />Teoría</span><span><Volume2 />Ejemplos</span><span><ShieldCheck />Examen</span></div><Button asChild variant="secondary" className="h-12 rounded-xl"><Link to="/ingles">Explorar inglés<ArrowRight /></Link></Button></div></article>
-        </section>
-        <CourseCatalog />
-        <EnrollmentSection />
-        <LaunchPrices offer={offer} />
-        <InterestSurvey googleFormsUrl={offer.google_forms_url} />
-        <section className="study-guide" aria-label="Cómo funciona tu escuela"><div><span>01</span><p><strong>Abre tu semana</strong>Todo el material, en orden.</p></div><div><span>02</span><p><strong>Escucha y practica</strong>Usa el portugués desde hoy.</p></div><div><span>03</span><p><strong>Revisa tus avances</strong>Retoma donde lo dejaste.</p></div></section>
-        <section id="contacto" className="school-contact"><div className="contact-info"><p className="eyebrow">ESTAMOS PARA ACOMPAÑARTE</p><h2>¿Necesitas una mano?</h2><p>Consulta sobre tu acceso o sobre los cursos. Escríbenos por WhatsApp o deja tu mensaje aquí.</p><WhatsAppButtons /><div className="course-date"><CalendarDays /><span>Cursos iniciales de 4 semanas · 8 horas<br /><strong>Inicio y horarios por definir con las respuestas</strong></span></div></div><div className="contact-panel"><h3>Escribe a la escuela</h3><ContactForm /></div></section>
-        <footer className="school-footer"><span>© 2026 Gerardo Leyton · Educación para el Futuro</span><span>Tu aprendizaje empieza aquí.</span></footer>
-      </main>
+  const [selectedSlug, setSelectedSlug] = useState(ACADEMIC_CATALOG[0]?.slug ?? "");
+  const languageCount = ACADEMIC_CATALOG.filter((course) => course.area === "idiomas").length;
+  const technologyCount = ACADEMIC_CATALOG.filter((course) => course.area === "tecnologia").length;
+  const classroomCount = ACADEMIC_CATALOG.filter((course) => course.classroomRoute).length;
+
+  return (
+    <div className="school-layout">
+      <aside className="school-sidebar">
+        <Brand className="school-brand" />
+        <p className="sidebar-caption">ESCUELA VIRTUAL</p>
+        <nav aria-label="Navegación de la escuela" className="school-nav">
+          <Link to="/" className="is-active">
+            <LayoutDashboard />
+            Mi escuela
+          </Link>
+          <Link to="/portal-ninos">
+            <Sparkles />
+            Espacio de niños
+            <ChevronRight />
+          </Link>
+          <Link to="/aula-adultos">
+            <BookOpen />
+            Espacio de adultos
+            <ChevronRight />
+          </Link>
+          <a href="#catalogo">
+            <GraduationCap />
+            Catálogo académico
+          </a>
+          <a href="#matricula">
+            <CalendarDays />
+            Solicitar información
+          </a>
+          <a href="#oferta-portugues">
+            <CalendarDays />
+            Oferta de Portugués
+          </a>
+          <a href="#encuesta">
+            <CalendarDays />
+            Disponibilidad de portugués
+          </a>
+          <a href="#contacto">
+            <MessageCircle />
+            Ayuda y contacto
+          </a>
+        </nav>
+        <div className="sidebar-bottom">
+          <GraduationCap />
+          <p>
+            Aprender hoy.
+            <br />
+            <strong>Transformar el mañana.</strong>
+          </p>
+          <span>Gerardo Leyton</span>
+        </div>
+      </aside>
+      <div className="school-workspace">
+        <header className="school-topbar">
+          <div>
+            <span className="hidden sm:inline">Escuela virtual</span>
+            <ChevronRight className="hidden size-4 sm:block" />
+            <strong>Idiomas y tecnología</strong>
+          </div>
+          <Button asChild className="h-11 rounded-xl">
+            <Link to={auth.isAuthenticated ? "/dashboard" : "/auth"}>
+              {auth.isAuthenticated ? "Mi aprendizaje" : "Entrar a mi aula"}
+              <ArrowRight />
+            </Link>
+          </Button>
+        </header>
+        <main className="school-content">
+          <div className="welcome-heading">
+            <div>
+              <p className="eyebrow">ESCUELA VIRTUAL · IDIOMAS Y TECNOLOGÍA</p>
+              <h1>Aprende nuevas habilidades para tu futuro.</h1>
+              <p>
+                Explora los programas, revisa sus temarios y consulta con la escuela sobre
+                disponibilidad y condiciones.
+              </p>
+            </div>
+            <span className="school-label">
+              <span />
+              Escuela Gerardo Leyton
+            </span>
+          </div>
+
+          <section className="school-welcome" aria-label="Acceso a tu aprendizaje">
+            <div className="welcome-icon">
+              <GraduationCap />
+            </div>
+            <div>
+              <h2>Continúa tu aprendizaje</h2>
+              <p>
+                Accede a tus cursos, actividades y aulas interactivas desde tu espacio personal.
+              </p>
+            </div>
+            <Button asChild variant="secondary" className="h-11 rounded-xl">
+              <Link to={auth.isAuthenticated ? "/dashboard" : "/auth"}>
+                {auth.isAuthenticated ? "Ir a mi aprendizaje" : "Iniciar sesión"}
+                <ArrowRight />
+              </Link>
+            </Button>
+          </section>
+
+          <section className="mt-8 grid gap-4 sm:grid-cols-3" aria-label="Resumen del catálogo">
+            <div className="rounded-2xl border bg-card p-5">
+              <Languages className="size-6 text-primary" />
+              <p className="mt-3 font-display text-2xl font-bold">
+                {languageCount} programas de idiomas
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Portugués, inglés, francés e italiano.
+              </p>
+            </div>
+            <div className="rounded-2xl border bg-card p-5">
+              <Code2 className="size-6 text-primary" />
+              <p className="mt-3 font-display text-2xl font-bold">
+                {technologyCount} programas de tecnología
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Programación, productividad e inteligencia artificial.
+              </p>
+            </div>
+            <div className="rounded-2xl border bg-card p-5">
+              <BookOpen className="size-6 text-primary" />
+              <p className="mt-3 font-display text-2xl font-bold">
+                {classroomCount} aulas interactivas
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Contenido disponible para Portugués e English Guide.
+              </p>
+            </div>
+          </section>
+
+          <ProgramExplorer selectedSlug={selectedSlug} onSelectCourse={setSelectedSlug} />
+          <EnrollmentSection selectedSlug={selectedSlug} onSelectCourse={setSelectedSlug} />
+          <LaunchPrices offer={offer} />
+          <InterestSurvey googleFormsUrl={offer.google_forms_url} />
+
+          <section className="study-guide" aria-label="Cómo elegir tu programa">
+            <div>
+              <span>01</span>
+              <p>
+                <strong>Explora el catálogo</strong>Compara programas y temarios.
+              </p>
+            </div>
+            <div>
+              <span>02</span>
+              <p>
+                <strong>Consulta tus opciones</strong>Indica país y horario preferido.
+              </p>
+            </div>
+            <div>
+              <span>03</span>
+              <p>
+                <strong>Confirma con la escuela</strong>Verifica disponibilidad y condiciones antes
+                de pagar.
+              </p>
+            </div>
+          </section>
+
+          <section id="contacto" className="school-contact">
+            <div className="contact-info">
+              <p className="eyebrow">ESTAMOS PARA ACOMPAÑARTE</p>
+              <h2>¿Tienes dudas sobre los programas?</h2>
+              <p>
+                Consulta sobre contenidos, disponibilidad, formas de pago o acceso. Escríbenos por
+                WhatsApp o deja tu mensaje aquí.
+              </p>
+              <WhatsAppButtons />
+              <div className="course-date">
+                <CalendarDays />
+                <span>
+                  Orientación personalizada
+                  <br />
+                  <strong>Fechas y horarios se confirman con la escuela</strong>
+                </span>
+              </div>
+            </div>
+            <div className="contact-panel">
+              <h3>Escribe a la escuela</h3>
+              <ContactForm />
+            </div>
+          </section>
+          <footer className="school-footer">
+            <span>© 2026 Gerardo Leyton · Educación para el Futuro</span>
+            <span>Tu aprendizaje empieza aquí.</span>
+          </footer>
+        </main>
+      </div>
     </div>
-  </div>;
+  );
 }
