@@ -1,5 +1,9 @@
 # Trabajo actual
 
+- [ ] Mejorar lectura del asistente, contactos compactos y tamaño de la marca.
+- [ ] Añadir edición de grupos y retirada de matrículas conservando historial.
+- [ ] Añadir eliminación de cuentas erróneas con protecciones y verificar las acciones.
+
 - [x] Crear los seis grupos iniciales faltantes sin duplicar los existentes; conservar horarios y enlaces pendientes de información real.
 - [x] Probar una matrícula temporal en Python e Inglés desde el espacio del estudiante y retirar sus matrículas y rol: el navegador mostró solo los dos grupos matriculados, botones de clase pendientes deshabilitados y acceso al aula de Inglés. Cuenta temporal gestionada por la herramienta de pruebas.
 - [x] Asignar el enlace real https://meet.google.com/azu-jxao-qjm a Python e Inglés y comprobar ambos botones con un estudiante temporal. El clic abre una nueva pestaña al destino correcto; respuesta externa simulada, sin comprobar disponibilidad ni admisión de la sala. Matrículas y rol temporales retirados.

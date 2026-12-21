@@ -30,6 +30,7 @@ export const getAdminData = createServerFn({ method: "GET" })
       supabase.from("course_interest_responses").select("id,country,audience,days,time_windows,created_at").order("created_at", { ascending: false }).limit(1000),
     ]);
     if (profiles.error || roles.error) throw new Error("No pudimos cargar las personas y sus roles.");
+    if ([courses, groups, teachers, enrollments, guardians, submissions, attendance].some(result => result.error)) throw new Error("No pudimos cargar los grupos y sus registros. Intenta de nuevo.");
     if (contacts.error) throw new Error("No pudimos cargar las consultas.");
     if (interests.error) throw new Error("No pudimos cargar la disponibilidad.");
     return {
@@ -74,6 +75,18 @@ export const enrollStudent = createServerFn({ method: "POST" })
     if (student.audience && student.audience !== audience) throw new Error(`Este grupo es para ${audience === "kids" ? "niños" : "adultos"}. Actualiza la categoría del perfil antes de matricular.`);
     const { error } = await context.supabase.from("enrollments").upsert({ group_id: data.groupId, student_id: data.studentId });
     if (error) throw new Error("No pudimos completar la matrícula.");
+    return { ok: true };
+  });
+
+export const unenrollStudent = createServerFn({ method: "POST" })
+  .inputValidator((data) => z.object({ groupId: z.string().uuid(), studentId: z.string().uuid() }).parse(data))
+  .middleware([requireActiveSupabaseAuth])
+  .handler(async ({ context, data }) => {
+    const { data: admin, error: roleError } = await context.supabase.rpc("has_role", { _role: "admin", _user_id: context.userId });
+    if (roleError) throw new Error("No pudimos verificar tus permisos.");
+    assertAdminRole(admin);
+    const { data: removed, error } = await context.supabase.from("enrollments").delete().eq("group_id", data.groupId).eq("student_id", data.studentId).select("student_id");
+    if (error || !removed?.length) throw new Error("No pudimos retirar la matrícula. Actualiza la lista.");
     return { ok: true };
   });
 

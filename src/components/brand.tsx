@@ -11,7 +11,7 @@ export function Brand({ compact = false, className }: { compact?: boolean; class
         width={compact ? 881 : 1636}
         height={compact ? 850 : 527}
         alt="Gerardo Leyton · Educación para el Futuro"
-        className={compact ? "size-12 object-contain" : "h-auto w-64 max-w-full object-contain object-left"}
+        className={compact ? "size-16 object-contain" : "h-auto w-80 max-w-full object-contain object-left"}
       />
     </Link>
   );

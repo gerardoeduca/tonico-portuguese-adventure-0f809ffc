@@ -17,6 +17,7 @@ import {
   assignRole,
   assignTeacher,
   createManagedUser,
+  unenrollStudent,
   enrollStudent,
   getAdminData,
   linkGuardian,
@@ -73,7 +74,7 @@ function AdminPage() {
   const [guardianId, setGuardianId] = useState("");
   const [childId, setChildId] = useState("");
   const [createUserResetKey, setCreateUserResetKey] = useState(0);
-  const invalidate = () => { void queryClient.invalidateQueries({ queryKey: ["admin"] }); void queryClient.invalidateQueries({ queryKey: ["portal"] }); };
+  const invalidate = () => { void queryClient.invalidateQueries(); };
   const groupMutation = useMutation({ mutationFn: () => saveGroupFn({ data: { courseId, name: groupName, schedule, meetingUrl } }), onSuccess: () => { setGroupName(""); setSchedule(""); setMeetingUrl(""); invalidate(); } });
   const enrollMutation = useMutation({ mutationFn: () => enrollFn({ data: { groupId, studentId } }), onSuccess: invalidate });
   const teacherMutation = useMutation({ mutationFn: () => teacherFn({ data: { groupId: teacherGroupId, teacherId } }), onSuccess: invalidate });
@@ -110,7 +111,7 @@ function AdminPage() {
         <TabsContent value="offer" className="mt-6 space-y-6"><OfferEditor offer={offer} /><section className="rounded-3xl border bg-card p-6"><h2 className="text-2xl font-bold">Respuestas de disponibilidad</h2><p className="mt-2 text-sm text-muted-foreground">Últimas {data.interests.length} respuestas (máximo 1.000), de la más reciente a la más antigua. Franjas en hora local del país; no son reservas ni pagos.</p><div className="mt-5 grid gap-4 sm:grid-cols-2">{data.interests.map((response) => <article key={response.id} className="rounded-2xl border p-5"><h3 className="font-bold">{response.country === "CO" ? "Colombia" : "Costa Rica"} · {response.audience === "kids" ? "Niños" : "Adultos"}</h3><p className="mt-2 text-sm">{response.days.map((day) => dayLabels[day as keyof typeof dayLabels] ?? day).join(", ")}</p><p className="mt-2 text-sm">{response.time_windows.map((time) => timeLabels[time as keyof typeof timeLabels] ?? time).join(", ")} · hora local</p><p className="mt-3 text-xs text-muted-foreground">{new Date(response.created_at).toLocaleDateString("es")}</p></article>)}</div>{!data.interests.length && <p className="mt-5 text-sm text-muted-foreground">Todavía no hay respuestas.</p>}</section></TabsContent>
         <TabsContent value="groups" className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.15fr]">
           <section className="rounded-3xl border bg-card p-6"><div className="flex items-center gap-3"><span className="rounded-xl bg-secondary p-3 text-primary"><Plus className="size-5" /></span><div><h2 className="font-display text-2xl font-semibold">Crear un grupo</h2><p className="text-sm text-muted-foreground">Una clase para una cohorte concreta.</p></div></div><form className="mt-6 space-y-4" onSubmit={(event: FormEvent) => { event.preventDefault(); groupMutation.mutate(); }}><div className="space-y-2"><Label>Curso</Label><Select value={courseId} onValueChange={setCourseId}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{data.courses.map((course) => <SelectItem key={course.id} value={course.id}>{course.title} · {course.audience === "kids" ? "Niños" : "Adultos"}</SelectItem>)}</SelectContent></Select></div><div className="space-y-2"><Label htmlFor="group-name">Nombre del grupo</Label><Input id="group-name" required minLength={3} value={groupName} onChange={(event) => setGroupName(event.target.value)} placeholder="Ej.: Adultos A · Enero 2027" /></div><div className="space-y-2"><Label htmlFor="schedule">Horario</Label><Input id="schedule" value={schedule} onChange={(event) => setSchedule(event.target.value)} placeholder="Ej.: Lunes y miércoles, 6:00 p. m." /></div><div className="space-y-2"><Label htmlFor="meeting-url">Enlace de Meet o Zoom</Label><Input id="meeting-url" type="url" value={meetingUrl} onChange={(event) => setMeetingUrl(event.target.value)} placeholder="https://…" /></div>{groupMutation.isError && <p role="alert" className="text-sm text-destructive">{groupMutation.error.message}</p>}<Button disabled={groupMutation.isPending || !courseId}>{groupMutation.isPending ? "Guardando…" : "Crear grupo"}</Button></form></section>
-          <section className="rounded-3xl border bg-card p-6"><h2 className="font-display text-2xl font-semibold">Grupos creados</h2>{data.groups.length ? <div className="mt-5 space-y-3">{data.groups.map((group) => { const course = data.courses.find((item) => item.id === group.course_id); const count = data.enrollments.filter((item) => item.group_id === group.id).length; const teacher = data.teachers.find((item) => item.group_id === group.id); return <div key={group.id} className="rounded-2xl border p-5"><div className="flex items-start justify-between gap-3"><div><h3 className="font-bold">{group.name}</h3><p className="mt-1 text-sm text-primary">{course?.title}</p></div><Badge>{count} estudiantes</Badge></div><p className="mt-3 text-sm text-muted-foreground">{group.schedule || "Horario por confirmar"}</p><p className="mt-2 text-xs text-muted-foreground">Profesor: {data.profiles.find((profile) => profile.id === teacher?.teacher_id)?.full_name || "Sin asignar"}</p></div>; })}</div> : <div className="mt-5 rounded-2xl border border-dashed p-10 text-center text-sm text-muted-foreground">Aún no hay grupos. Crea el primero con el formulario.</div>}</section>
+          <section className="rounded-3xl border bg-card p-6"><h2 className="font-display text-2xl font-semibold">Grupos creados</h2>{data.groups.length ? <div className="mt-5 space-y-3">{data.groups.map((group) => { const course = data.courses.find((item) => item.id === group.course_id); const teacher = data.teachers.find((item) => item.group_id === group.id); return <GroupEditor key={`${group.id}-${group.name}-${group.schedule}-${group.meeting_url}`} group={group} courseTitle={course?.title ?? "Curso"} teacherName={data.profiles.find((profile) => profile.id === teacher?.teacher_id)?.full_name ?? "Sin asignar"} students={data.enrollments.filter(row => row.group_id === group.id).map(row => ({ id: row.student_id, name: data.profiles.find(profile => profile.id === row.student_id)?.full_name || "Estudiante" }))} onSaved={invalidate} />; })}</div> : <div className="mt-5 rounded-2xl border border-dashed p-10 text-center text-sm text-muted-foreground">Aún no hay grupos. Crea el primero con el formulario.</div>}</section>
         </TabsContent>
         <TabsContent value="enrollments" className="mt-6 grid gap-6 lg:grid-cols-2">
           <ActionCard title="Matricular estudiante" description="Añade un estudiante a un grupo de su categoría." icon={UserPlus} error={enrollMutation.error?.message} success={enrollMutation.isSuccess}><div className="space-y-4"><PersonSelect label="Grupo" value={groupId} onChange={setGroupId} options={data.groups.map((group) => ({ id: group.id, name: `${group.name} · ${data.courses.find((course) => course.id === group.course_id)?.title}` }))} /><PersonSelect label="Estudiante" value={studentId} onChange={setStudentId} options={students.map((profile) => ({ id: profile.id, name: `${profile.full_name || profile.email} · ${profile.audience === "kids" ? "Niño" : "Adulto"}` }))} /><Button disabled={enrollMutation.isPending || !groupId || !studentId} onClick={() => enrollMutation.mutate()}>Matricular</Button></div></ActionCard>
@@ -231,6 +232,7 @@ function ProfileEditor({
         {!isCurrentUser && <Button variant="outline" disabled={activeMutation.isPending} onClick={toggleActive}>
           {activeMutation.isPending ? "Actualizando…" : profile.active ? "Desactivar" : "Reactivar"}
         </Button>}
+        {!isCurrentUser && !profile.active && !roles.includes("admin") && <span className="max-w-64 text-xs text-muted-foreground"><Button variant="destructive" disabled>Eliminar definitivamente</Button><span className="mt-1 block">Pendiente de protección del historial en Lovable Cloud. Usa Desactivar para conservar los registros.</span></span>}
         <Button variant="ghost" disabled={recoveryMutation.isPending} onClick={sendRecovery}>
           {recoveryMutation.isPending ? "Enviando…" : "Enviar recuperación"}
         </Button>
@@ -242,4 +244,32 @@ function ProfileEditor({
       )}
     </div>
   );
+}
+
+function GroupEditor({ group, courseTitle, teacherName, students, onSaved }: {
+  group: { id: string; course_id: string; name: string; schedule: string; meeting_url: string };
+  courseTitle: string; teacherName: string; students: { id: string; name: string }[]; onSaved: () => void;
+}) {
+  const save = useServerFn(saveGroup);
+  const remove = useServerFn(unenrollStudent);
+  const [editing, setEditing] = useState(false);
+  const [name, setName] = useState(group.name);
+  const [schedule, setSchedule] = useState(group.schedule);
+  const [meetingUrl, setMeetingUrl] = useState(group.meeting_url);
+  const saveMutation = useMutation({ mutationFn: () => save({ data: { id: group.id, courseId: group.course_id, name, schedule, meetingUrl } }), onSuccess: () => { setEditing(false); onSaved(); toast.success("Grupo actualizado."); } });
+  const removeMutation = useMutation({ mutationFn: (studentId: string) => remove({ data: { groupId: group.id, studentId } }), onSuccess: () => { onSaved(); toast.success("Matrícula retirada. Se conservó el historial académico."); } });
+  return <article className="rounded-2xl border p-5" aria-label={group.name}>
+    <div className="flex items-start justify-between gap-3"><div className="min-w-0"><h3 className="break-words font-bold">{group.name}</h3><p className="mt-1 text-sm text-primary">{courseTitle}</p></div><Badge className="shrink-0">{students.length} estudiantes</Badge></div>
+    <p className="mt-3 text-sm text-muted-foreground">{group.schedule || "Horario por confirmar"}</p><p className="mt-2 text-xs text-muted-foreground">Profesor: {teacherName}</p>
+    {group.meeting_url && <a className="mt-2 block break-all text-sm text-primary underline" href={group.meeting_url} target="_blank" rel="noopener noreferrer">Enlace de clase</a>}
+    <Button variant="outline" className="mt-4" onClick={() => { setEditing(!editing); setName(group.name); setSchedule(group.schedule); setMeetingUrl(group.meeting_url); }}> {editing ? "Cancelar edición" : "Editar grupo"}</Button>
+    {editing && <form className="mt-4 space-y-3" onSubmit={event => { event.preventDefault(); saveMutation.mutate(); }}>
+      <div><Label htmlFor={`group-name-${group.id}`}>Nombre del grupo</Label><Input id={`group-name-${group.id}`} required minLength={3} maxLength={120} value={name} onChange={event => setName(event.target.value)} /></div>
+      <div><Label htmlFor={`schedule-${group.id}`}>Horario</Label><Input id={`schedule-${group.id}`} maxLength={300} value={schedule} onChange={event => setSchedule(event.target.value)} /></div>
+      <div><Label htmlFor={`meet-${group.id}`}>Enlace de Meet o Zoom</Label><Input id={`meet-${group.id}`} type="url" value={meetingUrl} onChange={event => setMeetingUrl(event.target.value)} /></div>
+      <Button disabled={saveMutation.isPending}>{saveMutation.isPending ? "Guardando…" : "Guardar cambios"}</Button>
+    </form>}
+    <details className="mt-4"><summary className="cursor-pointer text-sm font-semibold">Estudiantes matriculados ({students.length})</summary><ul className="mt-3 space-y-2">{students.map(student => <li key={student.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-secondary p-3"><span className="text-sm">{student.name}</span><Button variant="outline" size="sm" disabled={removeMutation.isPending} onClick={() => { if (window.confirm(`¿Retirar la matrícula de ${student.name}? Perderá el acceso a este grupo; sus notas, tareas y asistencia se conservan.`)) removeMutation.mutate(student.id); }}>Desmatricular</Button></li>)}</ul>{!students.length && <p className="mt-2 text-sm text-muted-foreground">No hay estudiantes matriculados.</p>}</details>
+    {(saveMutation.isError || removeMutation.isError) && <p role="alert" className="mt-3 text-sm text-destructive">{saveMutation.error?.message || removeMutation.error?.message}</p>}
+  </article>;
 }
