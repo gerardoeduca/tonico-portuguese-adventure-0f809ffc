@@ -32,6 +32,7 @@ export function Brand({ compact = false, className }: { compact?: boolean; class
             className="school-brand-logo"
           />
         </span>
+        <span className="school-brand-tagline">Educación para el Futuro</span>
       </Link>
     );
   }
