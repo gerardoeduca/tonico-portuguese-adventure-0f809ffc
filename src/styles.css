@@ -220,8 +220,8 @@
 /* Campus: compact study workspace, not a sales landing page. */
 .school-layout { min-height: 100vh; display: grid; grid-template-columns: 340px minmax(0, 1fr); }
 .school-sidebar { background: var(--campus); color: var(--campus-foreground); padding: 30px 20px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; }
-.school-brand { width: 100%; background: transparent; }
-.school-brand img { width: 100%; max-width: 100%; height: auto; }
+.school-brand { width: 100%; max-width: 360px; background: transparent; display: block; }
+.school-brand img { width: 100%; max-width: 100%; height: auto; object-fit: contain; display: block; }
 .sidebar-caption { font-size: 10px; letter-spacing: .19em; opacity: .55; margin: 36px 15px 14px; font-weight: 700; }
 .school-nav { display: flex; flex-direction: column; gap: 8px; }
 .school-nav a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 650; color: color-mix(in oklab, var(--campus-foreground) 78%, transparent); }
@@ -316,7 +316,7 @@
 .adults-classroom h1, .adults-classroom h2 { letter-spacing: -.04em; }
 .classroom-footer-buttons { gap: 12px; }
 .classroom-footer-buttons button { min-width: 0; white-space: normal; height: auto; min-height: 44px; }
-@media (max-width: 1190px) { .school-layout { grid-template-columns: 230px minmax(0, 1fr); } .school-content { padding: 28px 24px 18px; } .school-topbar { padding-inline: 24px; } .school-label { display: none; } .school-welcome { grid-template-columns: auto minmax(0,1fr); } .school-welcome > a { grid-column: 2; justify-self: start; } .kids-space, .adults-space { padding: 22px; } .kids-space { grid-template-columns: minmax(0,1fr) 105px; } .tonico-stage img { width: 98px; height: 196px; } }
+@media (max-width: 1190px) { .school-layout { grid-template-columns: 300px minmax(0, 1fr); } .school-content { padding: 28px 24px 18px; } .school-topbar { padding-inline: 24px; } .school-label { display: none; } .school-welcome { grid-template-columns: auto minmax(0,1fr); } .school-welcome > a { grid-column: 2; justify-self: start; } .kids-space, .adults-space { padding: 22px; } .kids-space { grid-template-columns: minmax(0,1fr) 105px; } .tonico-stage img { width: 98px; height: 196px; } }
 @media (max-width: 960px) { .school-layout { display: block; } .school-sidebar { height: auto; position: static; padding: 16px 24px 10px; } .school-brand { width: 360px; max-width: 100%; } .sidebar-caption, .sidebar-bottom { display: none; } .school-nav { flex-direction: row; margin-top: 15px; flex-wrap: wrap; gap: 4px; } .school-nav a { font-size: 12px; min-height: 40px; padding: 9px 12px; } .school-nav a svg:last-child:not(:first-child) { display: none; } .school-content { max-width: 850px; } }
 @media (max-width: 640px) { .school-sidebar { padding: 18px 16px 10px; } .school-brand { width: 360px; max-width: 100%; } .school-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; } .school-nav a { font-size: 12px; } .school-topbar { padding: 12px 16px; min-height: 68px; } .school-topbar a { font-size: 12px; } .school-content { padding: 26px 16px 16px; } .welcome-heading { margin-bottom: 20px; } .welcome-heading h1 { font-size: 29px; } .school-welcome { padding: 18px; gap: 12px; } .welcome-icon { padding: 10px; } .school-welcome h2 { font-size: 16px; } .school-welcome > a { grid-column: 1 / -1; width: 100%; } .section-heading { margin-top: 26px; } .section-heading h2 { font-size: 16px; } .section-heading > span { display: none; } .learning-spaces { grid-template-columns: 1fr; gap: 16px; } .kids-space { grid-template-columns: minmax(0,1fr) 116px; min-height: 305px; padding: 24px 20px; } .adults-space { min-height: 290px; padding: 24px; } .course-copy h2 { font-size: 28px; } .tonico-stage img { width: 105px; height: 210px; } .study-guide { grid-template-columns: 1fr; gap: 16px; padding: 22px 0; } .study-guide p { font-size: 12px; } .study-guide strong { font-size: 13px; } .school-contact { grid-template-columns: 1fr; gap: 24px; padding-top: 26px; } .contact-info > p:not(.eyebrow) { max-width: none; font-size: 13px; } .contact-panel { padding: 20px; } .contact-form input, .contact-form select, .contact-form textarea { font-size: 16px; } .contact-fields { grid-template-columns: 1fr; } .contact-submit { flex-direction: column; align-items: stretch; } .contact-submit p { max-width: none; } .school-footer { flex-direction: column; font-size: 10px; } .kids-classroom .kids-weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -335,9 +335,9 @@
 @media(max-width:640px) { .tonico-widget { --tonico-bottom: 112px; right: 12px; } }
 
 .tonico-launcher { display: flex; align-items: center; gap: 4px; }
-.tonico-launch-button { display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; cursor: pointer; color: var(--primary-foreground); }
-.tonico-launch-button img { width: 72px; height: 136px; object-fit: contain; filter: drop-shadow(0 4px 6px #0003); }
-.tonico-launch-button span { border-radius: 999px; background: var(--primary); padding: 14px 18px; font-size: 14px; font-weight: 700; box-shadow: 0 4px 12px #0002; }
+.tonico-launch-button { display: flex; align-items: center; gap: 10px; padding: 8px 18px 8px 12px; border: 0; border-radius: 999px; background: var(--primary); cursor: pointer; color: var(--primary-foreground); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); }
+.tonico-launch-button img { width: 26px; height: 32px; object-fit: contain; flex-shrink: 0; filter: none; }
+.tonico-launch-button span { padding: 0; background: transparent; box-shadow: none; font-size: 14px; font-weight: 700; color: var(--primary-foreground); }
 .tonico-launch-button:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; border-radius: 16px; }
 .tonico-header-mascot { width: 56px; height: 104px; object-fit: contain; flex-shrink: 0; }
-@media(max-width:640px) { .tonico-chat { width: min(460px, calc(100vw - 24px)); } .tonico-header-mascot { width: 48px; height: 88px; } .tonico-launch-button img { width: 64px; height: 120px; } .tonico-launch-button span { padding: 12px 14px; } }
+@media(max-width:640px) { .tonico-chat { width: min(460px, calc(100vw - 24px)); } .tonico-header-mascot { width: 48px; height: 88px; } .tonico-launch-button span { padding: 0; } }
