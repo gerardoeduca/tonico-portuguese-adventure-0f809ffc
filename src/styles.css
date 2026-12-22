@@ -222,7 +222,7 @@
 .school-sidebar { background: var(--campus); color: var(--campus-foreground); padding: 30px 20px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; }
 .school-brand { width: 100%; max-width: 320px; background: transparent; display: flex; }
 .school-brand-mascot { width: 170px; height: 255px; margin: 0 auto 2px; object-fit: contain; object-position: center bottom; display: block; }
-.school-brand-logo { width: 300px; max-width: 100%; height: auto; object-fit: contain; display: block; }
+.school-brand-logo { width: 320px; max-width: calc(100% + 20px); height: auto; margin: 0 -10px; object-fit: contain; display: block; }
 .sidebar-caption { font-size: 10px; letter-spacing: .19em; opacity: .55; margin: 36px 15px 14px; font-weight: 700; }
 .school-nav { display: flex; flex-direction: column; gap: 8px; }
 .school-nav a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 650; color: color-mix(in oklab, var(--campus-foreground) 78%, transparent); }
