@@ -10,8 +10,9 @@ export function Brand({ compact = false, className }: { compact?: boolean; class
         src={compact ? logoMarkAsset.url : logoAsset.url}
         width={compact ? 881 : 1636}
         height={compact ? 850 : 527}
+        fetchPriority="high"
         alt="Gerardo Leyton · Educación para el Futuro"
-        className={compact ? "size-16 object-contain" : "h-auto w-80 max-w-full object-contain object-left"}
+        className={compact ? "size-16 object-contain" : "h-auto w-96 max-w-full object-contain object-left"}
       />
     </Link>
   );

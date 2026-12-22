@@ -15,7 +15,7 @@ export function LaunchPrices({ offer }: { offer: CourseOffer }) {
       className="mt-7 rounded-3xl border bg-card p-6 sm:p-8"
     >
       <p className="eyebrow">OFERTA DE LANZAMIENTO · PORTUGUÉS INTRODUCTORIO</p>
-      <h2 className="mt-2 text-2xl font-extrabold">Un precio por el curso completo</h2>
+      <h2 className="mt-2 text-2xl font-extrabold">Un precio por nivel</h2>
       <p className="mt-3 text-sm leading-6 text-muted-foreground">
         Estas tarifas aplican a los cursos introductorios de portugués para adultos y niños. Cada
         curso es independiente: 4 semanas, una clase en vivo de 2 horas por semana, 8 horas en
@@ -30,14 +30,14 @@ export function LaunchPrices({ offer }: { offer: CourseOffer }) {
           </p>
           <p className="mt-4 text-xl font-extrabold">{formatPrice(offer.early_cop, "COP")}</p>
           <p className="mt-1 text-xl font-extrabold">{formatPrice(offer.early_crc, "CRC")}</p>
-          <p className="mt-3 text-sm">Total por un curso completo; no por clase.</p>
+          <p className="mt-3 text-sm">Pago por nivel; no por hora ni por todo el programa.</p>
         </article>
         <article className="rounded-2xl border p-5">
           <h3 className="font-bold">Tarifa regular</h3>
           <p className="mt-2 text-sm">Desde el {formatOfferDate(offer.regular_start)}.</p>
           <p className="mt-4 text-xl font-extrabold">{formatPrice(offer.regular_cop, "COP")}</p>
           <p className="mt-1 text-xl font-extrabold">{formatPrice(offer.regular_crc, "CRC")}</p>
-          <p className="mt-3 text-sm">Total por un curso completo; no por clase.</p>
+          <p className="mt-3 text-sm">Pago por nivel; no por hora ni por todo el programa.</p>
         </article>
       </div>
       <div className="mt-5 grid gap-4 text-sm leading-6 sm:grid-cols-2">
@@ -50,11 +50,11 @@ export function LaunchPrices({ offer }: { offer: CourseOffer }) {
         </div>
         <div>
           <h3 className="font-bold">Medios de pago · Costa Rica</h3>
-          <p>SINPE o transferencia.</p>
+          <p>SINPE Móvil: Josué Orlando Díaz Santana · +506 8875 1056. Para transferencia, solicita los datos a la escuela.</p>
         </div>
       </div>
       <p className="mt-4 text-sm leading-6 text-muted-foreground">
-        Para SINPE o transferencia, solicita los datos de pago a la escuela por WhatsApp. La
+        Confirma las instrucciones de pago con la escuela por WhatsApp. La
         continuación es opcional y se paga aparte. Este ciclo es inicial: no equivale a completar A1
         y no otorga certificación oficial ni diploma.
       </p>
@@ -217,7 +217,7 @@ export function OfferEditor({ offer }: { offer: CourseOffer }) {
     <section className="rounded-3xl border bg-card p-6">
       <h2 className="text-2xl font-bold">Oferta y encuesta</h2>
       <p className="mt-2 text-sm text-muted-foreground">
-        Tarifas tentativas por curso completo. Estas fechas corresponden a pagos; no establecen
+        Tarifas tentativas por nivel. Estas fechas corresponden a pagos; no establecen
         fechas de clase.
       </p>
       <form onSubmit={submit} className="mt-5 space-y-5">

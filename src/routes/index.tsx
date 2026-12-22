@@ -141,15 +141,15 @@ function ProgramExplorer({
                       </h3>
                       <p className="mt-1 font-semibold text-primary">{selectedCourse.subtitle}</p>
                     </div>
-                    <span className="text-right text-sm font-semibold text-muted-foreground">
+                    {selectedCourse.status !== "upcoming" && <span className="text-right text-sm font-semibold text-muted-foreground">
                       {selectedCourse.sessions} sesiones
-                    </span>
+                    </span>}
                   </div>
 
                   <p className="mt-4 text-sm leading-6 text-muted-foreground">
                     {selectedCourse.description}
                   </p>
-                  <p className="mt-3 text-sm font-bold">{selectedCourse.hours}</p>
+                  {selectedCourse.status !== "upcoming" && <p className="mt-3 text-sm font-bold">{selectedCourse.hours}</p>}
 
                   <div className="mt-4 flex flex-wrap gap-2">
                     {selectedCourse.highlights.map((highlight) => (
@@ -159,7 +159,7 @@ function ProgramExplorer({
                     ))}
                   </div>
 
-                  <h4 className="mt-6 font-bold">Temario general</h4>
+                  {selectedCourse.status !== "upcoming" && <h4 className="mt-6 font-bold">Temario general</h4>}
                   <ul className="mt-3 space-y-3">
                     {selectedCourse.syllabusOverview.map((item) => (
                       <li key={item.module} className="rounded-xl bg-muted/50 p-3 text-sm">
@@ -169,13 +169,13 @@ function ProgramExplorer({
                     ))}
                   </ul>
 
-                  <p className="mt-4 text-xs leading-5 text-muted-foreground">
+                  {selectedCourse.status !== "upcoming" && <p className="mt-4 text-xs leading-5 text-muted-foreground">
                     <strong className="text-foreground">Dirigido a: </strong>
                     {selectedCourse.targetAudience}
-                  </p>
+                  </p>}
 
                   <div className="mt-5 rounded-2xl border bg-muted/40 p-4">
-                    {selectedCourse.contentKey === "ninos" ||
+                    {selectedCourse.status === "upcoming" ? <p className="text-sm font-semibold">Próximamente · Sin matrícula ni pagos disponibles.</p> : selectedCourse.contentKey === "ninos" ||
                     selectedCourse.contentKey === "adultos" ? (
                       <>
                         <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
@@ -192,10 +192,10 @@ function ProgramExplorer({
                           Ver oferta de Portugués
                         </a>
                       </>
-                    ) : (
+                    ) : selectedCourse.pricing ? (
                       <>
                         <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
-                          Valores de referencia del catálogo
+                          Precio por nivel o módulo
                         </p>
                         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                           <div>
@@ -218,11 +218,10 @@ function ProgramExplorer({
                           </div>
                         </div>
                         <p className="mt-3 text-xs leading-5 text-muted-foreground">
-                          Son valores de referencia; confirma la oferta y condiciones con la escuela
-                          antes de pagar.
+                          Pago por nivel o módulo, no por hora ni por todo el programa. Clases online en vivo en grupos pequeños, no grabadas ni 1 a 1. Confirma disponibilidad antes de pagar.
                         </p>
                       </>
-                    )}
+                    ) : null}
                   </div>
 
                   <div className="mt-5 flex flex-col gap-3 sm:flex-row">
@@ -235,7 +234,7 @@ function ProgramExplorer({
                           ?.scrollIntoView({ behavior: "smooth" });
                       }}
                     >
-                      Solicitar información
+                      {selectedCourse.status === "upcoming" ? "Consultar próxima apertura" : "Solicitar información"}
                       <ArrowRight />
                     </Button>
                     {selectedCourse.classroomRoute && (
@@ -302,17 +301,17 @@ function EnrollmentSection({
               : "Fines de semana";
     const message = [
       "Hola, Gerardo Leyton · Educación para el Futuro.",
-      `Quiero recibir información para inscribirme en: ${selectedCourse.title}.`,
+      selectedCourse.status === "upcoming" ? `Quiero consultar la próxima apertura de: ${selectedCourse.title}.` : `Quiero recibir información para inscribirme en: ${selectedCourse.title}.`,
       `Nombre: ${name.trim()}`,
       `Correo: ${email.trim()}`,
       `WhatsApp: ${phone.trim()}`,
       `País: ${countryLabel}`,
       `Horario preferido (no confirmado): ${scheduleLabel}`,
-      ...(selectedCourse.contentKey === "ninos" || selectedCourse.contentKey === "adultos"
+      ...(selectedCourse.status === "upcoming" ? ["Programa en preparación: sin precio ni matrícula disponible."] : selectedCourse.contentKey === "ninos" || selectedCourse.contentKey === "adultos"
         ? ["Precio: consultar la oferta dinámica de los cursos introductorios de Portugués."]
-        : [
-            `Precio de referencia: COP ${selectedCourse.pricing.cop.toLocaleString("es-CO")} · CRC ${selectedCourse.pricing.crc.toLocaleString("es-CO")} · USD ${selectedCourse.pricing.usd}`,
-          ]),
+        : selectedCourse.pricing ? [
+            `Precio por nivel o módulo: COP ${selectedCourse.pricing.cop.toLocaleString("es-CO")} · CRC ${selectedCourse.pricing.crc.toLocaleString("es-CO")} · USD ${selectedCourse.pricing.usd}`,
+          ] : []),
       "Entiendo que esta solicitud no confirma pago ni reserva de cupo.",
     ].join("\n");
     setFormError("");
@@ -345,14 +344,14 @@ function EnrollmentSection({
               <optgroup label="Idiomas">
                 {ACADEMIC_CATALOG.filter((course) => course.area === "idiomas").map((course) => (
                   <option key={course.slug} value={course.slug}>
-                    {course.title}
+                    {course.title}{course.status === "upcoming" ? " · Próximamente (solo consulta)" : ""}
                   </option>
                 ))}
               </optgroup>
               <optgroup label="Tecnología">
                 {ACADEMIC_CATALOG.filter((course) => course.area === "tecnologia").map((course) => (
                   <option key={course.slug} value={course.slug}>
-                    {course.title}
+                    {course.title}{course.status === "upcoming" ? " · Próximamente (solo consulta)" : ""}
                   </option>
                 ))}
               </optgroup>
@@ -463,11 +462,11 @@ function EnrollmentSection({
               <strong>Internacional · PayPal:</strong> gerardleython@gmail.com
             </li>
             <li>
-              <strong>Costa Rica · SINPE Móvil:</strong> datos acordados por WhatsApp.
+              <strong>Costa Rica · SINPE Móvil:</strong> Josué Orlando Díaz Santana · +506 8875 1056.
             </li>
           </ul>
           <p className="mt-4 text-xs leading-5 text-muted-foreground">
-            No envíes pagos hasta confirmar por WhatsApp el curso, su disponibilidad y las
+            El pago es por nivel o módulo, no por hora ni por todo el programa. No envíes pagos hasta confirmar por WhatsApp el curso, su disponibilidad y las
             instrucciones correspondientes.
           </p>
         </aside>

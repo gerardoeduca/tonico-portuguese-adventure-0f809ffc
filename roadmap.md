@@ -1,6 +1,8 @@
 # Trabajo actual
 
-- [ ] Mejorar lectura del asistente, contactos compactos y tamaño de la marca.
+- [x] Corregir logo y Tónico transparentes y grandes; comprobados a 1280×1800, 550×577 y 390×844.
+- [x] Actualizar catálogo y precios del documento maestro, cobro por nivel y SINPE en portada e instrucciones del asistente. El seminario Lovable se anuncia en el catálogo; no se creó curso ni grupo en Cloud en esta intervención.
+- [x] Verificar 58 pruebas y compilación, y guardar los cambios de esta intervención.
 - [ ] Añadir edición de grupos y retirada de matrículas conservando historial.
 - [ ] Añadir eliminación de cuentas erróneas con protecciones y verificar las acciones.
 
