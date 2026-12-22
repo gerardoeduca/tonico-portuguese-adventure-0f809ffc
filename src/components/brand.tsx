@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import logoAsset from "@/assets/escuela-cabecera.png.asset.json";
+import logoHorizontalAsset from "@/assets/logo_horizontal.png.asset.json";
 import logoMarkAsset from "@/assets/logo-oficial.png.asset.json";
 import tonicoAsset from "@/assets/tonico-pose-1.png.asset.json";
 import { cn } from "@/lib/utils";
@@ -11,7 +12,7 @@ export function Brand({ compact = false, className }: { compact?: boolean; class
     return (
       <Link
         to="/"
-        aria-label="Gerardo Leyton, inicio"
+        aria-label="Gerardo Leyton, Educación para el Futuro, inicio"
         className={cn("school-brand inline-flex min-w-0 flex-col items-center", className)}
       >
         <img
@@ -22,17 +23,12 @@ export function Brand({ compact = false, className }: { compact?: boolean; class
           alt=""
           className="school-brand-mascot"
         />
-        <span className="school-brand-logo-frame" aria-hidden="true">
-          <img
-            src={logoAsset.url}
-            width={1636}
-            height={527}
-            fetchPriority="high"
-            alt=""
-            className="school-brand-logo"
-          />
-        </span>
-        <span className="school-brand-tagline">Educación para el Futuro</span>
+        <img
+          src={logoHorizontalAsset.url}
+          fetchPriority="high"
+          alt="Gerardo Leyton · Educación para el Futuro"
+          className="school-brand-logo"
+        />
       </Link>
     );
   }
