@@ -22,14 +22,16 @@ export function Brand({ compact = false, className }: { compact?: boolean; class
           alt=""
           className="school-brand-mascot"
         />
-        <img
-          src={logoAsset.url}
-          width={1636}
-          height={527}
-          fetchPriority="high"
-          alt="Gerardo Leyton · Educación para el Futuro"
-          className="school-brand-logo"
-        />
+        <span className="school-brand-logo-frame" aria-hidden="true">
+          <img
+            src={logoAsset.url}
+            width={1636}
+            height={527}
+            fetchPriority="high"
+            alt=""
+            className="school-brand-logo"
+          />
+        </span>
       </Link>
     );
   }
