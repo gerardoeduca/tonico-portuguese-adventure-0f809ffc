@@ -221,8 +221,8 @@
 .school-layout { min-height: 100vh; display: grid; grid-template-columns: 340px minmax(0, 1fr); }
 .school-sidebar { background: var(--campus); color: var(--campus-foreground); padding: 30px 20px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; }
 .school-brand { width: 100%; max-width: 360px; background: transparent; display: flex; }
-.school-brand-mascot { width: 118px; height: 176px; margin: 0 auto 2px; object-fit: contain; object-position: center bottom; display: block; }
-.school-brand-logo { width: 100%; max-width: 340px; height: auto; object-fit: contain; display: block; }
+.school-brand-mascot { width: 150px; height: 225px; margin: 0 auto 2px; object-fit: contain; object-position: center bottom; display: block; }
+.school-brand-logo { width: 100%; max-width: 300px; height: auto; object-fit: contain; display: block; }
 .sidebar-caption { font-size: 10px; letter-spacing: .19em; opacity: .55; margin: 36px 15px 14px; font-weight: 700; }
 .school-nav { display: flex; flex-direction: column; gap: 8px; }
 .school-nav a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 12px 14px; border-radius: 12px; font-size: 13px; font-weight: 650; color: color-mix(in oklab, var(--campus-foreground) 78%, transparent); }
@@ -336,8 +336,8 @@
 @media(max-width:640px) { .tonico-widget { --tonico-bottom: 112px; right: 12px; } }
 
 .tonico-launcher { display: flex; align-items: center; gap: 4px; }
-.tonico-launch-button { display: flex; align-items: center; gap: 10px; padding: 8px 18px 8px 12px; border: 0; border-radius: 999px; background: var(--primary); cursor: pointer; color: var(--primary-foreground); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); }
-.tonico-launch-button img { width: 26px; height: 32px; object-fit: contain; flex-shrink: 0; filter: none; }
+.tonico-launch-button { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 6px 18px 6px 10px; border: 0; border-radius: 999px; background: var(--primary); cursor: pointer; color: var(--primary-foreground); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); }
+.tonico-launch-button img { width: 42px; height: 50px; object-fit: contain; flex-shrink: 0; filter: none; }
 .tonico-launch-button span { padding: 0; background: transparent; box-shadow: none; font-size: 14px; font-weight: 700; color: var(--primary-foreground); }
 .tonico-launch-button:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; border-radius: 16px; }
 .tonico-header-mascot { width: 56px; height: 104px; object-fit: contain; flex-shrink: 0; }

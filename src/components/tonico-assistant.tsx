@@ -43,7 +43,7 @@ export function TonicoAssistant() {
     {!open && (
       <div className="tonico-launcher">
         <button type="button" className="tonico-launch-button" onClick={() => setOpen(true)}>
-          <img src={tonico.url} alt="" width={28} height={32} />
+          <img src={tonico.url} alt="" width={42} height={50} />
           <span>Hablar con Tonico</span>
         </button>
         <Button
