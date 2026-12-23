@@ -21,11 +21,11 @@ export const askTonico = createServerFn({ method: "POST" })
         if (event.type === "response.output_text.delta") reply += event.delta;
         if (event.type === "response.incomplete") incomplete = true;
       }
-      if (incomplete) return { reply: "", error: "Tonico no pudo completar la respuesta. Puedes contactar a la escuela por WhatsApp." };
+      if (incomplete) return { reply: "", error: "Caju no pudo completar la respuesta. Puedes contactar a la escuela por WhatsApp." };
       return reply.trim() ? { reply, error: "" } : { reply: "", error: "No llegó una respuesta. Contacta a la escuela por WhatsApp." };
     } catch (error) {
       if (error instanceof GatewayError) console.error("Tonico gateway", error.code, error.ids);
       else console.error("Tonico no pudo responder");
-      return { reply: "", error: "Tonico no está disponible ahora. Tu consulta se conserva; puedes contactar a la escuela por WhatsApp." };
+      return { reply: "", error: "Caju no está disponible ahora. Tu consulta se conserva; puedes contactar a la escuela por WhatsApp." };
     }
   });

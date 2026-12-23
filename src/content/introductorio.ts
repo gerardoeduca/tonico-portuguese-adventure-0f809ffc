@@ -2401,7 +2401,7 @@ export const kidsWeeks: KidsWeek[] = [
     "title": "Oi! Tudo bem?",
     "dates": "Semana 1 · 2 horas en vivo · Fecha por definir",
     "classNote": "Clase de 2 horas con juegos, canciones, historias, movimiento y pausas. Fecha y horario por definir.",
-    "medal": "Amigo do Tonico",
+    "medal": "Amigo do Caju",
     "goals": [
       "Saludar según el momento del día.",
       "Preguntar y responder \"Tudo bem?\".",
@@ -2413,7 +2413,7 @@ export const kidsWeeks: KidsWeek[] = [
       "intro": "Davi llega a Río. En el parque encuentra un lobito naranja de orejas enormes.",
       "lines": [
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "Oi! Tudo bem?"
         },
         {
@@ -2421,8 +2421,8 @@ export const kidsWeeks: KidsWeek[] = [
           "text": "Oi! Tudo bem! E você?"
         },
         {
-          "speaker": "Tonico",
-          "text": "Tudo ótimo! Meu nome é Tonico. Eu sou um lobo-guará! Qual é o seu nome?"
+          "speaker": "Caju",
+          "text": "Tudo ótimo! Meu nome é Caju. Eu sou um lobo-guará! Qual é o seu nome?"
         },
         {
           "speaker": "Davi",
@@ -2449,12 +2449,12 @@ export const kidsWeeks: KidsWeek[] = [
           "text": "(Llega la noche.)"
         },
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "Tchau, Davi! Até amanhã!"
         },
         {
           "speaker": "Davi",
-          "text": "Tchau, Tonico! Boa noite!"
+          "text": "Tchau, Caju! Boa noite!"
         }
       ],
       "questions": {
@@ -2463,7 +2463,7 @@ export const kidsWeeks: KidsWeek[] = [
         "type": "mc",
         "items": [
           {
-            "prompt": "¿Qué animal es Tonico?",
+            "prompt": "¿Qué animal es Caju?",
             "options": [
               "un lobo-guará 🐺",
               "Lia",
@@ -2604,15 +2604,15 @@ export const kidsWeeks: KidsWeek[] = [
       }
     ],
     "song": {
-      "title": "Canción: \"Bom dia, Tonico!\" (melodía de \"Frère Jacques\", dominio público)",
+      "title": "Canción: \"Bom dia, Caju!\" (melodía de \"Frère Jacques\", dominio público)",
       "lyrics": [
-        "Bom dia, Tonico! Bom dia, Tonico!",
+        "Bom dia, Caju! Bom dia, Caju!",
         "Tudo bem? Tudo bem?",
         "Eu estou muito bem, eu estou muito bem!",
         "E você? E você?"
       ],
-      "note": "*(Segunda estrofa al final de la clase: \"Tchau, Tonico! / Até logo! / Até amanhã! Até amanhã! / Boa noite, Tonico! / Tchau, tchau, tchau!\")*",
-      "extra": "(Segunda estrofa al final de la clase: \"Tchau, Tonico! / Até logo! / Até amanhã! Até amanhã! / Boa noite, Tonico! / Tchau, tchau, tchau!\")"
+      "note": "*(Segunda estrofa al final de la clase: \"Tchau, Caju! / Até logo! / Até amanhã! Até amanhã! / Boa noite, Caju! / Tchau, tchau, tchau!\")*",
+      "extra": "(Segunda estrofa al final de la clase: \"Tchau, Caju! / Até logo! / Até amanhã! Até amanhã! / Boa noite, Caju! / Tchau, tchau, tchau!\")"
     },
     "games": [
       {
@@ -3070,10 +3070,10 @@ export const kidsWeeks: KidsWeek[] = [
       },
       {
         "id": "k1-g6",
-        "title": "6 · Habla con Tonico",
-        "instructions": "Tonico pregunta \"Qual é o seu nome?\" y el niño graba: \"Meu nome é ___\".",
+        "title": "6 · Habla con Caju",
+        "instructions": "Caju pregunta \"Qual é o seu nome?\" y el niño graba: \"Meu nome é ___\".",
         "type": "record",
-        "prompt": "Tonico pregunta \"Qual é o seu nome?\" y el niño graba: \"Meu nome é ___\"."
+        "prompt": "Caju pregunta \"Qual é o seu nome?\" y el niño graba: \"Meu nome é ___\"."
       }
     ],
     "mission": {
@@ -3147,7 +3147,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 0
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       },
       {
         "id": "k1-c2",
@@ -3197,7 +3197,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 1
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       },
       {
         "id": "k1-c3",
@@ -3247,7 +3247,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 2
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       },
       {
         "id": "k1-c4",
@@ -3297,7 +3297,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 3
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       },
       {
         "id": "k1-c5",
@@ -3347,7 +3347,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 4
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       },
       {
         "id": "k1-c6",
@@ -3397,7 +3397,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 5
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       },
       {
         "id": "k1-c7",
@@ -3447,7 +3447,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 6
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       },
       {
         "id": "k1-c8",
@@ -3497,7 +3497,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 7
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       },
       {
         "id": "k1-c9",
@@ -3547,22 +3547,22 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 8
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       },
       {
         "id": "k1-c10",
-        "title": "Ordena: [Oi] [Tonico!] → **Oi, Tonico!**",
+        "title": "Ordena: [Oi] [Caju!] → **Oi, Caju!**",
         "type": "order",
         "items": [
           {
             "words": [
               "Oi",
-              "Tonico!"
+              "Caju!"
             ],
-            "answer": "Oi, Tonico!"
+            "answer": "Oi, Caju!"
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       }
     ],
     "teacherPlan": "120 minutos: bienvenida 10; historia y palabras 20; canción y movimiento 15; pausa 10; juegos 25; misión en familia 15; conversación y repaso 20; despedida 5. Adaptar la actividad y acompañar con una persona adulta responsable."
@@ -3591,7 +3591,7 @@ export const kidsWeeks: KidsWeek[] = [
           "text": "Eu tenho oito anos!"
         },
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "Vamos contar as velas! Um, dois, três… oito!"
         },
         {
@@ -3603,7 +3603,7 @@ export const kidsWeeks: KidsWeek[] = [
           "text": "Eu tenho nove anos."
         },
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "E eu tenho… dois anos! Sou um lobinho! 🐺"
         }
       ],
@@ -4335,7 +4335,7 @@ export const kidsWeeks: KidsWeek[] = [
       {
         "id": "k2-g3",
         "title": "3 · Revienta el globo",
-        "instructions": "globos con números; Tonico dice un número y el niño revienta el correcto antes de que suba.",
+        "instructions": "globos con números; Caju dice un número y el niño revienta el correcto antes de que suba.",
         "type": "listen",
         "items": [
           {
@@ -4943,10 +4943,10 @@ export const kidsWeeks: KidsWeek[] = [
       },
       {
         "id": "k2-g6",
-        "title": "6 · Deletrea con Tonico",
-        "instructions": "Tonico deletrea su nombre: T-O-N-I-C-O (\"tê, ó, ene, i, cê, ó\") y luego el niño graba las letras de su nombre.",
+        "title": "6 · Deletrea con Caju",
+        "instructions": "Caju deletrea su nombre: C-A-J-U (\"cê, a, jota, u\") y luego el niño graba las letras de su nombre.",
         "type": "record",
-        "prompt": "Tonico deletrea su nombre: T-O-N-I-C-O (\"tê, ó, ene, i, cê, ó\") y luego el niño graba las letras de su nombre."
+        "prompt": "Caju deletrea su nombre: C-A-J-U (\"cê, a, jota, u\") y luego el niño graba las letras de su nombre."
       }
     ],
     "mission": {
@@ -5528,7 +5528,7 @@ export const kidsWeeks: KidsWeek[] = [
       "Decir de qué color es algo."
     ],
     "story": {
-      "intro": "Primer día de clase en la escuela de Lia. Tonico se metió en la mochila de Davi.",
+      "intro": "Primer día de clase en la escuela de Lia. Caju se metió en la mochila de Davi.",
       "lines": [
         {
           "speaker": "Professora",
@@ -5539,15 +5539,15 @@ export const kidsWeeks: KidsWeek[] = [
           "text": "É… um lápis? Não! É um lobo-guará!"
         },
         {
-          "speaker": "Tonico",
-          "text": "Oi, professora! Eu sou o Tonico!"
+          "speaker": "Caju",
+          "text": "Oi, professora! Eu sou o Caju!"
         },
         {
           "speaker": "Lia",
-          "text": "Que lindo! De que cor você é, Tonico?"
+          "text": "Que lindo! De que cor você é, Caju?"
         },
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "Eu sou laranja, com as patas pretas!"
         },
         {
@@ -5567,16 +5567,16 @@ export const kidsWeeks: KidsWeek[] = [
           {
             "prompt": "¿Qué había en la mochila?",
             "options": [
-              "un lobo-guará (Tonico)",
+              "un lobo-guará (Caju)",
               "naranja, con las patas negras",
               "azul"
             ],
             "answer": 0
           },
           {
-            "prompt": "¿De qué color es Tonico?",
+            "prompt": "¿De qué color es Caju?",
             "options": [
-              "un lobo-guará (Tonico)",
+              "un lobo-guará (Caju)",
               "naranja, con las patas negras",
               "azul"
             ],
@@ -5585,7 +5585,7 @@ export const kidsWeeks: KidsWeek[] = [
           {
             "prompt": "¿De qué color es el cuaderno de Davi?",
             "options": [
-              "un lobo-guará (Tonico)",
+              "un lobo-guará (Caju)",
               "naranja, con las patas negras",
               "azul"
             ],
@@ -5740,12 +5740,12 @@ export const kidsWeeks: KidsWeek[] = [
       }
     ],
     "song": {
-      "title": "Canción original: \"As cores do Tonico\" (ritmo libre, con palmas)",
+      "title": "Canción original: \"As cores do Caju\" (ritmo libre, con palmas)",
       "lyrics": [
         "Vermelho, azul, amarelo também,",
         "verde e laranja, que lindo também!",
         "Rosa, roxo, branco e preto,",
-        "o arco-íris do Tonico é perfeito!",
+        "o arco-íris do Caju é perfeito!",
         "🎶 Que cor é essa? (¡el profe muestra una!) — É ___!"
       ],
       "note": ""
@@ -6065,7 +6065,7 @@ export const kidsWeeks: KidsWeek[] = [
       },
       {
         "id": "k3-g2",
-        "title": "2 · Pinta a Tonico",
+        "title": "2 · Pinta a Caju",
         "instructions": "\"Pinte o corpo de laranja\" · \"Pinte as patas de preto\" · \"Pinte as orelhas de branco por dentro\" · \"Pinte os olhos de marrom\" · \"Pinte a árvore de verde\". Se corrige cada zona.",
         "type": "listen",
         "items": [
@@ -7134,10 +7134,10 @@ export const kidsWeeks: KidsWeek[] = [
       "Decir qué animal me gusta."
     ],
     "story": {
-      "intro": "Tonico lleva a Davi y a Lia a la granja de una amiga y luego a la selva.",
+      "intro": "Caju lleva a Davi y a Lia a la granja de una amiga y luego a la selva.",
       "lines": [
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "Olha! Uma vaca! A vaca faz \"muuu\"."
         },
         {
@@ -7149,7 +7149,7 @@ export const kidsWeeks: KidsWeek[] = [
           "text": "Que bicho é esse?"
         },
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "É um pintinho. O pintinho faz \"piu, piu\"!"
         },
         {
@@ -7161,7 +7161,7 @@ export const kidsWeeks: KidsWeek[] = [
           "text": "Uau! Um macaco! E aquele é um jacaré!"
         },
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "E aquela é a onça! Ela faz \"grrr\"! Mas eu sou um lobo-guará: eu sou tranquilo e como frutas! 🍌"
         },
         {
@@ -7297,11 +7297,11 @@ export const kidsWeeks: KidsWeek[] = [
       },
       {
         "emoji": "🐺",
-        "pt": "o lobo-guará (¡como Tonico! vive en el Cerrado)",
+        "pt": "o lobo-guará (¡como Caju! vive en el Cerrado)",
         "es": ""
       }
     ],
-    "wordsNote": "**Na fazenda (la granja):**\n| | Animal | Sonido en Brasil |\n|---|---|---|\n| 🐶 | o cachorro | au au |\n| 🐱 | o gato | miau |\n| 🐄 | a vaca | muuu |\n| 🐷 | o porco | oinc oinc |\n| 🐔 | a galinha | có-có-ri-có (gallo) / cocó (gallina) |\n| 🐤 | o pintinho | piu piu |\n| 🦆 | o pato | quá quá |\n| 🐴 | o cavalo | iiirrí |\n| 🐑 | a ovelha | mééé |\n| 🐸 | o sapo | croac |\n\n**Na floresta (la selva):** 🐒 o macaco · 🐆 a onça · 🐊 o jacaré · 🦜 a arara · 🦥 a preguiça (perezoso; también significa \"pereza\") · 🐦 o tucano · 🦋 a borboleta · 🐍 a cobra · 🐺 o lobo-guará (¡como Tonico! vive en el Cerrado)\n\n💡 **cachorro** = perro, de cualquier edad (en español \"cachorro\" es solo la cría). **sapo** = sapo, igual que en español.",
+    "wordsNote": "**Na fazenda (la granja):**\n| | Animal | Sonido en Brasil |\n|---|---|---|\n| 🐶 | o cachorro | au au |\n| 🐱 | o gato | miau |\n| 🐄 | a vaca | muuu |\n| 🐷 | o porco | oinc oinc |\n| 🐔 | a galinha | có-có-ri-có (gallo) / cocó (gallina) |\n| 🐤 | o pintinho | piu piu |\n| 🦆 | o pato | quá quá |\n| 🐴 | o cavalo | iiirrí |\n| 🐑 | a ovelha | mééé |\n| 🐸 | o sapo | croac |\n\n**Na floresta (la selva):** 🐒 o macaco · 🐆 a onça · 🐊 o jacaré · 🦜 a arara · 🦥 a preguiça (perezoso; también significa \"pereza\") · 🐦 o tucano · 🦋 a borboleta · 🐍 a cobra · 🐺 o lobo-guará (¡como Caju! vive en el Cerrado)\n\n💡 **cachorro** = perro, de cualquier edad (en español \"cachorro\" es solo la cría). **sapo** = sapo, igual que en español.",
     "phrases": [
       {
         "pt": "Que bicho é esse?",
@@ -7321,13 +7321,13 @@ export const kidsWeeks: KidsWeek[] = [
       }
     ],
     "song": {
-      "title": "Canción original: \"Na fazenda do Tonico\" (melodía de \"Old MacDonald\", tradicional, dominio público)",
+      "title": "Canción original: \"Na fazenda do Caju\" (melodía de \"Old MacDonald\", tradicional, dominio público)",
       "lyrics": [
-        "Na fazenda do Tonico, ia-ia-ô!",
+        "Na fazenda do Caju, ia-ia-ô!",
         "Tem uma vaca, olha só, ia-ia-ô!",
         "Faz muuu aqui, faz muuu ali,",
         "muuu, muuu, muuu por todo lado!",
-        "Na fazenda do Tonico, ia-ia-ô!"
+        "Na fazenda do Caju, ia-ia-ô!"
       ],
       "note": "*(Se repite con gato–miau, porco–oinc, pato–quá, cachorro–au au. En la app, el niño elige el animal y la canción cambia sola.)*"
     },
@@ -8511,7 +8511,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 0
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       },
       {
         "id": "kids-intro-final-2",
@@ -8677,7 +8677,7 @@ export const kidsWeeks: KidsWeek[] = [
       }
     ],
     "finalShow": {
-      "description": "Saluda, di tu nombre y comparte tres palabras aprendidas con Tonico. Cierre del primer contacto de 4 semanas, sin diploma ni nivel certificado.",
+      "description": "Saluda, di tu nombre y comparte tres palabras aprendidas con Caju. Cierre del primer contacto de 4 semanas, sin diploma ni nivel certificado.",
       "rubric": [
         {
           "criterion": "Participación y esfuerzo",

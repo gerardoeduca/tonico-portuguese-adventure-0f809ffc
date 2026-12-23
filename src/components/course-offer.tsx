@@ -127,7 +127,7 @@ export function InterestSurvey({ googleFormsUrl }: { googleFormsUrl: string }) {
                   Elige un curso
                 </option>
                 <option value="adults">Adultos — Primer contacto</option>
-                <option value="kids">Niños — Olá, Brasil! con Tonico</option>
+                <option value="kids">Niños — Olá, Brasil! con Caju</option>
               </select>
             </div>
           </div>

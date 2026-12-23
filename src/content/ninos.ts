@@ -6,7 +6,7 @@ export const kidsWeeks: KidsWeek[] = [
     "title": "Oi! Tudo bem?",
     "dates": "4–8 de enero de 2027",
     "classNote": "En clase: LA p. 1 (cumprimentos) y tu documento *Saudações e despedidas*",
-    "medal": "Amigo do Tonico",
+    "medal": "Amigo do Caju",
     "goals": [
       "Saludar según el momento del día.",
       "Preguntar y responder \"Tudo bem?\".",
@@ -18,7 +18,7 @@ export const kidsWeeks: KidsWeek[] = [
       "intro": "Davi llega a Río. En el parque encuentra un lobito naranja de orejas enormes.",
       "lines": [
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "Oi! Tudo bem?"
         },
         {
@@ -26,8 +26,8 @@ export const kidsWeeks: KidsWeek[] = [
           "text": "Oi! Tudo bem! E você?"
         },
         {
-          "speaker": "Tonico",
-          "text": "Tudo ótimo! Meu nome é Tonico. Eu sou um lobo-guará! Qual é o seu nome?"
+          "speaker": "Caju",
+          "text": "Tudo ótimo! Meu nome é Caju. Eu sou um lobo-guará! Qual é o seu nome?"
         },
         {
           "speaker": "Davi",
@@ -54,12 +54,12 @@ export const kidsWeeks: KidsWeek[] = [
           "text": "(Llega la noche.)"
         },
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "Tchau, Davi! Até amanhã!"
         },
         {
           "speaker": "Davi",
-          "text": "Tchau, Tonico! Boa noite!"
+          "text": "Tchau, Caju! Boa noite!"
         }
       ],
       "questions": {
@@ -68,7 +68,7 @@ export const kidsWeeks: KidsWeek[] = [
         "type": "mc",
         "items": [
           {
-            "prompt": "¿Qué animal es Tonico?",
+            "prompt": "¿Qué animal es Caju?",
             "options": [
               "un lobo-guará 🐺",
               "Lia",
@@ -209,15 +209,15 @@ export const kidsWeeks: KidsWeek[] = [
       }
     ],
     "song": {
-      "title": "Canción: \"Bom dia, Tonico!\" (melodía de \"Frère Jacques\", dominio público)",
+      "title": "Canción: \"Bom dia, Caju!\" (melodía de \"Frère Jacques\", dominio público)",
       "lyrics": [
-        "Bom dia, Tonico! Bom dia, Tonico!",
+        "Bom dia, Caju! Bom dia, Caju!",
         "Tudo bem? Tudo bem?",
         "Eu estou muito bem, eu estou muito bem!",
         "E você? E você?"
       ],
-      "note": "*(Segunda estrofa al final de la clase: \"Tchau, Tonico! / Até logo! / Até amanhã! Até amanhã! / Boa noite, Tonico! / Tchau, tchau, tchau!\")*",
-      "extra": "(Segunda estrofa al final de la clase: \"Tchau, Tonico! / Até logo! / Até amanhã! Até amanhã! / Boa noite, Tonico! / Tchau, tchau, tchau!\")"
+      "note": "*(Segunda estrofa al final de la clase: \"Tchau, Caju! / Até logo! / Até amanhã! Até amanhã! / Boa noite, Caju! / Tchau, tchau, tchau!\")*",
+      "extra": "(Segunda estrofa al final de la clase: \"Tchau, Caju! / Até logo! / Até amanhã! Até amanhã! / Boa noite, Caju! / Tchau, tchau, tchau!\")"
     },
     "games": [
       {
@@ -675,10 +675,10 @@ export const kidsWeeks: KidsWeek[] = [
       },
       {
         "id": "k1-g6",
-        "title": "6 · Habla con Tonico",
-        "instructions": "Tonico pregunta \"Qual é o seu nome?\" y el niño graba: \"Meu nome é ___\".",
+        "title": "6 · Habla con Caju",
+        "instructions": "Caju pregunta \"Qual é o seu nome?\" y el niño graba: \"Meu nome é ___\".",
         "type": "record",
-        "prompt": "Tonico pregunta \"Qual é o seu nome?\" y el niño graba: \"Meu nome é ___\"."
+        "prompt": "Caju pregunta \"Qual é o seu nome?\" y el niño graba: \"Meu nome é ___\"."
       }
     ],
     "mission": {
@@ -752,7 +752,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 0
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       },
       {
         "id": "k1-c2",
@@ -802,7 +802,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 1
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       },
       {
         "id": "k1-c3",
@@ -852,7 +852,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 2
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       },
       {
         "id": "k1-c4",
@@ -902,7 +902,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 3
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       },
       {
         "id": "k1-c5",
@@ -952,7 +952,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 4
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       },
       {
         "id": "k1-c6",
@@ -1002,7 +1002,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 5
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       },
       {
         "id": "k1-c7",
@@ -1052,7 +1052,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 6
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       },
       {
         "id": "k1-c8",
@@ -1102,7 +1102,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 7
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       },
       {
         "id": "k1-c9",
@@ -1152,25 +1152,25 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 8
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       },
       {
         "id": "k1-c10",
-        "title": "Ordena: [Oi] [Tonico!] → **Oi, Tonico!**",
+        "title": "Ordena: [Oi] [Caju!] → **Oi, Caju!**",
         "type": "order",
         "items": [
           {
             "words": [
               "Oi",
-              "Tonico!"
+              "Caju!"
             ],
-            "answer": "Oi, Tonico!"
+            "answer": "Oi, Caju!"
           }
         ],
-        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Tonico!] → **Oi, Tonico!**\n*Dos intentos; cuenta el mejor.*"
+        "instructions": "1. 🔊 \"Bom dia\" → toca ☀️ · 2. 🔊 \"Boa noite\" → toca 🌙 · 3. \"Tudo bem?\" → **Tudo bem!** · 4. Niña recibe regalo → **Obrigada** · 5. \"Qual é o seu nome?\" → **Meu nome é…** · 6. 🔊 \"Tchau\" → toca 👋 · 7. \"Até amanhã\" = **hasta mañana** (😀) · 8. \"Menina\" = **niña** · 9. \"Muito prazer!\" → **Igualmente!** · 10. Ordena: [Oi] [Caju!] → **Oi, Caju!**\n*Dos intentos; cuenta el mejor.*"
       }
     ],
-    "teacherPlan": "| Tiempo | Actividad |\n|---|---|\n| 10′ | Bienvenida con la canción \"Bom dia, Tonico!\" (gestos: sol, luna, mano que saluda). |\n| 30′ | Palabras con tarjetas grandes y LA p. 1. Juego \"¿sol o luna?\": el profe dice un saludo y los niños muestran la tarjeta. |\n| 30′ | Juego \"Ronda de nombres\": en círculo, se pasan un muñeco de Tonico: \"Oi! Meu nome é… Qual é o seu nome?\" |\n| 10′ | Pausa. |\n| 20′ | Mapa de Brasil: dónde está Río, qué es el lobo-guará y dónde vive (el Cerrado). Palabras que ya conocen (futebol, praia, samba). |\n| 15′ | Ficha: colorear a Tonico y escribir \"Meu nome é ___\". |\n| 5′ | Despedida con la segunda estrofa y explicación de la Missão em família. |"
+    "teacherPlan": "| Tiempo | Actividad |\n|---|---|\n| 10′ | Bienvenida con la canción \"Bom dia, Caju!\" (gestos: sol, luna, mano que saluda). |\n| 30′ | Palabras con tarjetas grandes y LA p. 1. Juego \"¿sol o luna?\": el profe dice un saludo y los niños muestran la tarjeta. |\n| 30′ | Juego \"Ronda de nombres\": en círculo, se pasan un muñeco de Caju: \"Oi! Meu nome é… Qual é o seu nome?\" |\n| 10′ | Pausa. |\n| 20′ | Mapa de Brasil: dónde está Río, qué es el lobo-guará y dónde vive (el Cerrado). Palabras que ya conocen (futebol, praia, samba). |\n| 15′ | Ficha: colorear a Caju y escribir \"Meu nome é ___\". |\n| 5′ | Despedida con la segunda estrofa y explicación de la Missão em família. |"
   },
   {
     "n": 2,
@@ -1196,7 +1196,7 @@ export const kidsWeeks: KidsWeek[] = [
           "text": "Eu tenho oito anos!"
         },
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "Vamos contar as velas! Um, dois, três… oito!"
         },
         {
@@ -1208,7 +1208,7 @@ export const kidsWeeks: KidsWeek[] = [
           "text": "Eu tenho nove anos."
         },
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "E eu tenho… dois anos! Sou um lobinho! 🐺"
         }
       ],
@@ -1940,7 +1940,7 @@ export const kidsWeeks: KidsWeek[] = [
       {
         "id": "k2-g3",
         "title": "3 · Revienta el globo",
-        "instructions": "globos con números; Tonico dice un número y el niño revienta el correcto antes de que suba.",
+        "instructions": "globos con números; Caju dice un número y el niño revienta el correcto antes de que suba.",
         "type": "listen",
         "items": [
           {
@@ -2548,10 +2548,10 @@ export const kidsWeeks: KidsWeek[] = [
       },
       {
         "id": "k2-g6",
-        "title": "6 · Deletrea con Tonico",
-        "instructions": "Tonico deletrea su nombre: T-O-N-I-C-O (\"tê, ó, ene, i, cê, ó\") y luego el niño graba las letras de su nombre.",
+        "title": "6 · Deletrea con Caju",
+        "instructions": "Caju deletrea su nombre: C-A-J-U (\"cê, a, jota, u\") y luego el niño graba las letras de su nombre.",
         "type": "record",
-        "prompt": "Tonico deletrea su nombre: T-O-N-I-C-O (\"tê, ó, ene, i, cê, ó\") y luego el niño graba las letras de su nombre."
+        "prompt": "Caju deletrea su nombre: C-A-J-U (\"cê, a, jota, u\") y luego el niño graba las letras de su nombre."
       }
     ],
     "mission": {
@@ -3118,7 +3118,7 @@ export const kidsWeeks: KidsWeek[] = [
         "instructions": "1. 🔊 cinco → **5** · 2. 🔊 nove → **9** · 3. 🔊 treze → **13** · 4. 🔊 vinte → **20** · 5. 🐝 \"abelha\" tiene el sonido → **lh** · 6. 🖐️ \"mão\" tiene el sonido → **ão** · 7. \"Quantos anos você tem?\" → **Eu tenho oito anos.** · 8. En un cumpleaños se dice → **Parabéns!** · 9. ⭐×12 → **doze** · 10. ¿Qué número va después de \"quinze\"? → **dezesseis**"
       }
     ],
-    "teacherPlan": "10′ canción \"Bom dia, Tonico!\" · 30′ alfabeto cantado (LA p. 1) y números con dedos · 30′ juego \"Bingo de números\" (0–20) con cartones · 10′ pausa · 20′ rima \"Um, dois, feijão com arroz\" con palmas y en parejas · 15′ ficha: \"Mi tarjeta de cumpleaños\": nombre, edad en letras y dibujo del pastel · 5′ despedida."
+    "teacherPlan": "10′ canción \"Bom dia, Caju!\" · 30′ alfabeto cantado (LA p. 1) y números con dedos · 30′ juego \"Bingo de números\" (0–20) con cartones · 10′ pausa · 20′ rima \"Um, dois, feijão com arroz\" con palmas y en parejas · 15′ ficha: \"Mi tarjeta de cumpleaños\": nombre, edad en letras y dibujo del pastel · 5′ despedida."
   },
   {
     "n": 3,
@@ -3133,7 +3133,7 @@ export const kidsWeeks: KidsWeek[] = [
       "Decir de qué color es algo."
     ],
     "story": {
-      "intro": "Primer día de clase en la escuela de Lia. Tonico se metió en la mochila de Davi.",
+      "intro": "Primer día de clase en la escuela de Lia. Caju se metió en la mochila de Davi.",
       "lines": [
         {
           "speaker": "Professora",
@@ -3144,15 +3144,15 @@ export const kidsWeeks: KidsWeek[] = [
           "text": "É… um lápis? Não! É um lobo-guará!"
         },
         {
-          "speaker": "Tonico",
-          "text": "Oi, professora! Eu sou o Tonico!"
+          "speaker": "Caju",
+          "text": "Oi, professora! Eu sou o Caju!"
         },
         {
           "speaker": "Lia",
-          "text": "Que lindo! De que cor você é, Tonico?"
+          "text": "Que lindo! De que cor você é, Caju?"
         },
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "Eu sou laranja, com as patas pretas!"
         },
         {
@@ -3172,16 +3172,16 @@ export const kidsWeeks: KidsWeek[] = [
           {
             "prompt": "¿Qué había en la mochila?",
             "options": [
-              "un lobo-guará (Tonico)",
+              "un lobo-guará (Caju)",
               "naranja, con las patas negras",
               "azul"
             ],
             "answer": 0
           },
           {
-            "prompt": "¿De qué color es Tonico?",
+            "prompt": "¿De qué color es Caju?",
             "options": [
-              "un lobo-guará (Tonico)",
+              "un lobo-guará (Caju)",
               "naranja, con las patas negras",
               "azul"
             ],
@@ -3190,7 +3190,7 @@ export const kidsWeeks: KidsWeek[] = [
           {
             "prompt": "¿De qué color es el cuaderno de Davi?",
             "options": [
-              "un lobo-guará (Tonico)",
+              "un lobo-guará (Caju)",
               "naranja, con las patas negras",
               "azul"
             ],
@@ -3345,12 +3345,12 @@ export const kidsWeeks: KidsWeek[] = [
       }
     ],
     "song": {
-      "title": "Canción original: \"As cores do Tonico\" (ritmo libre, con palmas)",
+      "title": "Canción original: \"As cores do Caju\" (ritmo libre, con palmas)",
       "lyrics": [
         "Vermelho, azul, amarelo também,",
         "verde e laranja, que lindo também!",
         "Rosa, roxo, branco e preto,",
-        "o arco-íris do Tonico é perfeito!",
+        "o arco-íris do Caju é perfeito!",
         "🎶 Que cor é essa? (¡el profe muestra una!) — É ___!"
       ],
       "note": ""
@@ -3670,7 +3670,7 @@ export const kidsWeeks: KidsWeek[] = [
       },
       {
         "id": "k3-g2",
-        "title": "2 · Pinta a Tonico",
+        "title": "2 · Pinta a Caju",
         "instructions": "\"Pinte o corpo de laranja\" · \"Pinte as patas de preto\" · \"Pinte as orelhas de branco por dentro\" · \"Pinte os olhos de marrom\" · \"Pinte a árvore de verde\". Se corrige cada zona.",
         "type": "listen",
         "items": [
@@ -4724,7 +4724,7 @@ export const kidsWeeks: KidsWeek[] = [
         "instructions": "1. 🔊 verde → 🟢 · 2. 🔊 vermelho → 🔴 · 3. 🔊 roxo → 🟣 · 4. \"borracha\" es → **🧽 goma de borrar** · 5. \"O que é isso?\" ✂️ → **É uma tesoura.** · 6. \"É ___ livro\" → **um** · 7. \"É ___ mochila\" → **uma** · 8. La bandera de Brasil tiene verde 😀 · 9. \"Preto\" = **negro** · 10. \"De que cor é?\" 🍌 → **É amarelo.**"
       }
     ],
-    "teacherPlan": "10′ canción de bienvenida · 30′ colores con LA p. 6 y objetos con LA p. 2 (objetos reales del salón) · 30′ juego \"Bolsa misteriosa\": sacan un objeto con los ojos cerrados: \"O que é isso?\" / \"É um…\" · 10′ pausa · 20′ canción \"As cores do Tonico\" y juego \"Toca algo ___\" (\"Toca algo azul!\") · 15′ ficha: colorear la bandera de Brasil · 5′ despedida."
+    "teacherPlan": "10′ canción de bienvenida · 30′ colores con LA p. 6 y objetos con LA p. 2 (objetos reales del salón) · 30′ juego \"Bolsa misteriosa\": sacan un objeto con los ojos cerrados: \"O que é isso?\" / \"É um…\" · 10′ pausa · 20′ canción \"As cores do Caju\" y juego \"Toca algo ___\" (\"Toca algo azul!\") · 15′ ficha: colorear la bandera de Brasil · 5′ despedida."
   },
   {
     "n": 4,
@@ -4739,10 +4739,10 @@ export const kidsWeeks: KidsWeek[] = [
       "Decir qué animal me gusta."
     ],
     "story": {
-      "intro": "Tonico lleva a Davi y a Lia a la granja de una amiga y luego a la selva.",
+      "intro": "Caju lleva a Davi y a Lia a la granja de una amiga y luego a la selva.",
       "lines": [
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "Olha! Uma vaca! A vaca faz \"muuu\"."
         },
         {
@@ -4754,7 +4754,7 @@ export const kidsWeeks: KidsWeek[] = [
           "text": "Que bicho é esse?"
         },
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "É um pintinho. O pintinho faz \"piu, piu\"!"
         },
         {
@@ -4766,7 +4766,7 @@ export const kidsWeeks: KidsWeek[] = [
           "text": "Uau! Um macaco! E aquele é um jacaré!"
         },
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "E aquela é a onça! Ela faz \"grrr\"! Mas eu sou um lobo-guará: eu sou tranquilo e como frutas! 🍌"
         },
         {
@@ -4902,11 +4902,11 @@ export const kidsWeeks: KidsWeek[] = [
       },
       {
         "emoji": "🐺",
-        "pt": "o lobo-guará (¡como Tonico! vive en el Cerrado)",
+        "pt": "o lobo-guará (¡como Caju! vive en el Cerrado)",
         "es": ""
       }
     ],
-    "wordsNote": "**Na fazenda (la granja):**\n| | Animal | Sonido en Brasil |\n|---|---|---|\n| 🐶 | o cachorro | au au |\n| 🐱 | o gato | miau |\n| 🐄 | a vaca | muuu |\n| 🐷 | o porco | oinc oinc |\n| 🐔 | a galinha | có-có-ri-có (gallo) / cocó (gallina) |\n| 🐤 | o pintinho | piu piu |\n| 🦆 | o pato | quá quá |\n| 🐴 | o cavalo | iiirrí |\n| 🐑 | a ovelha | mééé |\n| 🐸 | o sapo | croac |\n\n**Na floresta (la selva):** 🐒 o macaco · 🐆 a onça · 🐊 o jacaré · 🦜 a arara · 🦥 a preguiça (perezoso; también significa \"pereza\") · 🐦 o tucano · 🦋 a borboleta · 🐍 a cobra · 🐺 o lobo-guará (¡como Tonico! vive en el Cerrado)\n\n💡 **cachorro** = perro, de cualquier edad (en español \"cachorro\" es solo la cría). **sapo** = sapo, igual que en español.",
+    "wordsNote": "**Na fazenda (la granja):**\n| | Animal | Sonido en Brasil |\n|---|---|---|\n| 🐶 | o cachorro | au au |\n| 🐱 | o gato | miau |\n| 🐄 | a vaca | muuu |\n| 🐷 | o porco | oinc oinc |\n| 🐔 | a galinha | có-có-ri-có (gallo) / cocó (gallina) |\n| 🐤 | o pintinho | piu piu |\n| 🦆 | o pato | quá quá |\n| 🐴 | o cavalo | iiirrí |\n| 🐑 | a ovelha | mééé |\n| 🐸 | o sapo | croac |\n\n**Na floresta (la selva):** 🐒 o macaco · 🐆 a onça · 🐊 o jacaré · 🦜 a arara · 🦥 a preguiça (perezoso; también significa \"pereza\") · 🐦 o tucano · 🦋 a borboleta · 🐍 a cobra · 🐺 o lobo-guará (¡como Caju! vive en el Cerrado)\n\n💡 **cachorro** = perro, de cualquier edad (en español \"cachorro\" es solo la cría). **sapo** = sapo, igual que en español.",
     "phrases": [
       {
         "pt": "Que bicho é esse?",
@@ -4926,13 +4926,13 @@ export const kidsWeeks: KidsWeek[] = [
       }
     ],
     "song": {
-      "title": "Canción original: \"Na fazenda do Tonico\" (melodía de \"Old MacDonald\", tradicional, dominio público)",
+      "title": "Canción original: \"Na fazenda do Caju\" (melodía de \"Old MacDonald\", tradicional, dominio público)",
       "lyrics": [
-        "Na fazenda do Tonico, ia-ia-ô!",
+        "Na fazenda do Caju, ia-ia-ô!",
         "Tem uma vaca, olha só, ia-ia-ô!",
         "Faz muuu aqui, faz muuu ali,",
         "muuu, muuu, muuu por todo lado!",
-        "Na fazenda do Tonico, ia-ia-ô!"
+        "Na fazenda do Caju, ia-ia-ô!"
       ],
       "note": "*(Se repite con gato–miau, porco–oinc, pato–quá, cachorro–au au. En la app, el niño elige el animal y la canción cambia sola.)*"
     },
@@ -6066,7 +6066,7 @@ export const kidsWeeks: KidsWeek[] = [
         "instructions": "1. 🔊 au au → 🐶 · 2. 🔊 quá quá → 🦆 · 3. \"cachorro\" = **perro** · 4. 🐄 → **vaca** · 5. 🐒 → **macaco** · 6. La onça vive en la **floresta** · 7. \"O porco faz ___\" → **oinc** · 8. 🦥 → **preguiça** · 9. \"Eu gosto ___ gato\" → **do** · 10. 🔊 \"Que bicho é esse?\" 🐴 → **É um cavalo.**"
       }
     ],
-    "teacherPlan": "10′ bienvenida · 30′ animales de la granja con tu video *Los animales de la granja* y *Que som esse bicho faz* · 30′ juego \"Adivina el bicho\": un niño imita un animal y los demás preguntan \"É um gato?\" · 10′ pausa · 20′ animales de la selva con *Animais da Floresta*; cantar *Pintinho Amarelinho* y \"Na fazenda do Tonico\" · 15′ ficha: máscara de su animal favorito · 5′ despedida."
+    "teacherPlan": "10′ bienvenida · 30′ animales de la granja con tu video *Los animales de la granja* y *Que som esse bicho faz* · 30′ juego \"Adivina el bicho\": un niño imita un animal y los demás preguntan \"É um gato?\" · 10′ pausa · 20′ animales de la selva con *Animais da Floresta*; cantar *Pintinho Amarelinho* y \"Na fazenda do Caju\" · 15′ ficha: máscara de su animal favorito · 5′ despedida."
   },
   {
     "n": 5,
@@ -6112,7 +6112,7 @@ export const kidsWeeks: KidsWeek[] = [
           "text": "Sim! Eu tenho uma irmã. O nome dela é Sofia."
         },
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "E eu tenho dez primos lobinhos! 🐺🐺🐺"
         }
       ],
@@ -6237,7 +6237,7 @@ export const kidsWeeks: KidsWeek[] = [
       }
     ],
     "song": {
-      "title": "Canción original: \"Família do Tonico\" (melodía de \"Frère Jacques\", como la canción de la semana 1)",
+      "title": "Canción original: \"Família do Caju\" (melodía de \"Frère Jacques\", como la canción de la semana 1)",
       "lyrics": [
         "Este é o pai, esta é a mãe,",
         "o irmão, a irmã,",
@@ -7469,7 +7469,7 @@ export const kidsWeeks: KidsWeek[] = [
         "instructions": "1. 🔊 mãe → 👩 · 2. 🔊 avô → 👴 · 3. 🔊 avó → 👵 · 4. \"irmã\" = **hermana** · 5. \"___ é o meu pai\" → **Este** · 6. \"___ é a minha tia\" → **Esta** · 7. \"Eu te amo\" = **te quiero** · 8. 👶 → **bebê** · 9. \"Eu tenho ___ irmã\" → **uma** · 10. ¿Cuántos años tiene Léo? (historia) → **cinco**"
       }
     ],
-    "teacherPlan": "10′ bienvenida · 30′ familia con LA p. 5 y fotos de la familia de Tonico · 30′ juego \"Familia de tarjetas\": cada niño recibe un rol (pai, mãe…) y debe encontrar a su familia preguntando \"Você é o pai?\" · 10′ pausa · 20′ canción \"Família do Tonico\" con dedos · 15′ ficha: dibujar el árbol familiar · 5′ despedida."
+    "teacherPlan": "10′ bienvenida · 30′ familia con LA p. 5 y fotos de la familia de Caju · 30′ juego \"Familia de tarjetas\": cada niño recibe un rol (pai, mãe…) y debe encontrar a su familia preguntando \"Você é o pai?\" · 10′ pausa · 20′ canción \"Família do Caju\" con dedos · 15′ ficha: dibujar el árbol familiar · 5′ despedida."
   },
   {
     "n": 6,
@@ -7499,7 +7499,7 @@ export const kidsWeeks: KidsWeek[] = [
           "text": "É uma festa na rua, com música e fantasias!"
         },
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "Eu tenho uma fantasia de super-herói! 🦸"
         },
         {
@@ -7648,13 +7648,13 @@ export const kidsWeeks: KidsWeek[] = [
     "song": {
       "title": "Música",
       "lyrics": [
-        "Olha o bloco do Tonico passando,",
+        "Olha o bloco do Caju passando,",
         "todo mundo cantando e dançando!",
         "Uma máscara azul, outra amarela,",
         "confete e serpentina na janela!",
         "Viva, viva, viva o Carnaval! 🥁"
       ],
-      "note": "- **En clase (tradicional, dominio público):** *Ó abre alas* (Chiquinha Gonzaga, 1899), la primera marchinha de Carnaval. Se canta el estribillo con pandeiro o palmas.\n- **En la app, canción original \"Bloco do Tonico\"** *(ritmo de marchinha, con palmas)*:"
+      "note": "- **En clase (tradicional, dominio público):** *Ó abre alas* (Chiquinha Gonzaga, 1899), la primera marchinha de Carnaval. Se canta el estribillo con pandeiro o palmas.\n- **En la app, canción original \"Bloco do Caju\"** *(ritmo de marchinha, con palmas)*:"
     },
     "games": [
       {
@@ -8146,7 +8146,7 @@ export const kidsWeeks: KidsWeek[] = [
       {
         "id": "k6-g4",
         "title": "4 · Ritmo del bloco",
-        "instructions": "suena el tambor; en cada golpe aparece un globo con una palabra y el niño revienta la que dice Tonico.",
+        "instructions": "suena el tambor; en cada golpe aparece un globo con una palabra y el niño revienta la que dice Caju.",
         "type": "listen",
         "items": [
           {
@@ -8641,7 +8641,7 @@ export const kidsWeeks: KidsWeek[] = [
       },
       {
         "id": "k6-g6",
-        "title": "6 · Viste a Tonico",
+        "title": "6 · Viste a Caju",
         "instructions": "el audio dice qué ponerle: \"a máscara azul\", \"a fantasia de pirata\", \"o chapéu dourado\", \"o pandeiro\".",
         "type": "classify",
         "categories": [
@@ -9174,14 +9174,14 @@ export const kidsWeeks: KidsWeek[] = [
       "Pedir algo con \"Eu quero ___, por favor\"."
     ],
     "story": {
-      "intro": "Davi, Lia y Tonico van a la feria (mercado al aire libre).",
+      "intro": "Davi, Lia y Caju van a la feria (mercado al aire libre).",
       "lines": [
         {
           "speaker": "Feirante",
           "text": "Olha a fruta fresquinha! Banana, manga, abacaxi!"
         },
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "Eu adoro fruta-do-lobo! E abacaxi também! Hmmm, que delícia!"
         },
         {
@@ -9201,7 +9201,7 @@ export const kidsWeeks: KidsWeek[] = [
           "text": "Eu gosto de pão de queijo! Mas eu não gosto de… cebola! 😝"
         },
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "Estou com fome! Vamos comer brigadeiro?"
         },
         {
@@ -9215,7 +9215,7 @@ export const kidsWeeks: KidsWeek[] = [
         "type": "mc",
         "items": [
           {
-            "prompt": "¿Qué frutas adora Tonico?",
+            "prompt": "¿Qué frutas adora Caju?",
             "options": [
               "la fruta-do-lobo y la piña (abacaxi)",
               "una sandía (melancia)",
@@ -9361,7 +9361,7 @@ export const kidsWeeks: KidsWeek[] = [
         "es": ""
       }
     ],
-    "wordsNote": "**As frutas:** 🍌 a banana · 🍎 a maçã · 🍊 a laranja · 🍉 a melancia (sandía) · 🍍 o abacaxi (piña) · 🥭 a manga · 🍇 a uva · 🍓 o morango (fresa) · 🍋 o limão · 🥥 o coco · 🫐 o açaí\n\n💡 Tonico ama la **fruta-do-lobo** (*lobeira*), una fruta verde y redonda del Cerrado que comen los lobos-guará.\n\n**Comidas:** 🍞 o pão · 🧀 o queijo · 🥛 o leite · 🧃 o suco · 💧 a água · 🍚 o arroz · 🫘 o feijão · 🥚 o ovo · 🍫 o brigadeiro · 🧀🍞 o pão de queijo · 🍰 o bolo · 🍦 o sorvete (helado)\n\n💡 **morango** = fresa · **sorvete** = helado · **abacaxi** = piña · **melancia** = sandía. ¡Palabras muy distintas al español!",
+    "wordsNote": "**As frutas:** 🍌 a banana · 🍎 a maçã · 🍊 a laranja · 🍉 a melancia (sandía) · 🍍 o abacaxi (piña) · 🥭 a manga · 🍇 a uva · 🍓 o morango (fresa) · 🍋 o limão · 🥥 o coco · 🫐 o açaí\n\n💡 Caju ama la **fruta-do-lobo** (*lobeira*), una fruta verde y redonda del Cerrado que comen los lobos-guará.\n\n**Comidas:** 🍞 o pão · 🧀 o queijo · 🥛 o leite · 🧃 o suco · 💧 a água · 🍚 o arroz · 🫘 o feijão · 🥚 o ovo · 🍫 o brigadeiro · 🧀🍞 o pão de queijo · 🍰 o bolo · 🍦 o sorvete (helado)\n\n💡 **morango** = fresa · **sorvete** = helado · **abacaxi** = piña · **melancia** = sandía. ¡Palabras muy distintas al español!",
     "phrases": [
       {
         "pt": "Eu gosto de banana.",
@@ -9389,7 +9389,7 @@ export const kidsWeeks: KidsWeek[] = [
       }
     ],
     "song": {
-      "title": "Canción original: \"Salada de frutas do Tonico\" (melodía de \"Twinkle, Twinkle\", como el alfabeto)",
+      "title": "Canción original: \"Salada de frutas do Caju\" (melodía de \"Twinkle, Twinkle\", como el alfabeto)",
       "lyrics": [
         "Banana, maçã e manga,",
         "uva, morango e laranja,",
@@ -9756,7 +9756,7 @@ export const kidsWeeks: KidsWeek[] = [
       {
         "id": "k7-g3",
         "title": "3 · Mi plato",
-        "instructions": "Tonico pide \"Eu quero arroz, feijão, ovo e suco de laranja\" y el niño arrastra esos 4 al plato. Después arma su plato favorito libremente y lo graba: \"Eu gosto de ___\".",
+        "instructions": "Caju pide \"Eu quero arroz, feijão, ovo e suco de laranja\" y el niño arrastra esos 4 al plato. Después arma su plato favorito libremente y lo graba: \"Eu gosto de ___\".",
         "type": "classify",
         "categories": [
           "plato"
@@ -9920,7 +9920,7 @@ export const kidsWeeks: KidsWeek[] = [
       },
       {
         "id": "k7-g5",
-        "title": "5 · La feria de Tonico (simulador `ordenar_frase`, 4)",
+        "title": "5 · La feria de Caju (simulador `ordenar_frase`, 4)",
         "instructions": "el niño \"compra\" armando la frase: [quero] [Eu] [uma banana,] [por favor.] → **Eu quero uma banana, por favor.** · [com fome!] [Estou] → **Estou com fome!** · [delícia!] [Que] → **Que delícia!** · [gosto de] [Eu] [morango.] → **Eu gosto de morango.**",
         "type": "order",
         "items": [
@@ -10544,7 +10544,7 @@ export const kidsWeeks: KidsWeek[] = [
         "instructions": "1. 🔊 morango → 🍓 · 2. 🔊 abacaxi → 🍍 · 3. \"sorvete\" = **helado** · 4. 🍉 → **melancia** · 5. \"Estou com fome\" = **tengo hambre** · 6. \"Eu ___ um suco, por favor\" → **quero** · 7. 😝 cebola → **Eu não gosto de cebola.** · 8. 🧀🍞 → **pão de queijo** · 9. \"Que delícia!\" = **¡qué rico!** · 10. ¿Qué pidió Lia en la feria? → **melancia**"
       }
     ],
-    "teacherPlan": "10′ bienvenida · 30′ frutas y comidas con LA pp. 8, 9 y 16, frutas reales o de juguete · 30′ juego \"A feira\": la mitad del grupo vende, la otra compra con billetes de juguete (\"Eu quero ___, por favor.\" / \"Aqui está!\" / \"Obrigado!\") · 10′ pausa · 20′ canción \"Salada de frutas do Tonico\" y degustación (si es posible: banana, mango, pan de queso) · 15′ ficha: \"Mi plato favorito\" (dibujar y escribir 3 palabras) · 5′ despedida."
+    "teacherPlan": "10′ bienvenida · 30′ frutas y comidas con LA pp. 8, 9 y 16, frutas reales o de juguete · 30′ juego \"A feira\": la mitad del grupo vende, la otra compra con billetes de juguete (\"Eu quero ___, por favor.\" / \"Aqui está!\" / \"Obrigado!\") · 10′ pausa · 20′ canción \"Salada de frutas do Caju\" y degustación (si es posible: banana, mango, pan de queso) · 15′ ficha: \"Mi plato favorito\" (dibujar y escribir 3 palabras) · 5′ despedida."
   },
   {
     "n": 8,
@@ -10570,12 +10570,12 @@ export const kidsWeeks: KidsWeek[] = [
           "text": "Sim! Um, dois, três… pulo!"
         },
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "Agora vamos brincar de estátua! Quando a música para… estátua! 🗿"
         },
         {
           "speaker": "Davi",
-          "text": "Ha ha! Você mexeu, Tonico!"
+          "text": "Ha ha! Você mexeu, Caju!"
         },
         {
           "speaker": "Lia",
@@ -10590,7 +10590,7 @@ export const kidsWeeks: KidsWeek[] = [
           "text": "Vou sentir saudade! 😢"
         },
         {
-          "speaker": "Tonico",
+          "speaker": "Caju",
           "text": "Saudade é quando a gente sente falta de um amigo. Mas a gente se vê no Nível 1!"
         },
         {
@@ -10758,7 +10758,7 @@ export const kidsWeeks: KidsWeek[] = [
       }
     ],
     "song": {
-      "title": "Canción original: \"A semana do Tonico\" (melodía de \"Frère Jacques\")",
+      "title": "Canción original: \"A semana do Caju\" (melodía de \"Frère Jacques\")",
       "lyrics": [
         "Domingo, segunda,",
         "terça, quarta,",
@@ -11441,7 +11441,7 @@ export const kidsWeeks: KidsWeek[] = [
       {
         "id": "k8-g4",
         "title": "4 · Estátua",
-        "instructions": "suena música; cuando para, Tonico dice una palabra y el niño debe tocarla de inmediato.",
+        "instructions": "suena música; cuando para, Caju dice una palabra y el niño debe tocarla de inmediato.",
         "type": "listen",
         "items": [
           {
@@ -12578,7 +12578,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 0
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       },
       {
         "id": "k8-final2",
@@ -12628,7 +12628,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 1
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       },
       {
         "id": "k8-final3",
@@ -12678,7 +12678,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 2
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       },
       {
         "id": "k8-final4",
@@ -12732,7 +12732,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 0
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       },
       {
         "id": "k8-final5",
@@ -12786,7 +12786,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 1
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       },
       {
         "id": "k8-final6",
@@ -12840,7 +12840,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 2
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       },
       {
         "id": "k8-final7",
@@ -12894,7 +12894,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 0
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       },
       {
         "id": "k8-final8",
@@ -12948,7 +12948,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 1
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       },
       {
         "id": "k8-final9",
@@ -13002,7 +13002,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 2
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       },
       {
         "id": "k8-final10",
@@ -13056,7 +13056,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 0
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       },
       {
         "id": "k8-final11",
@@ -13110,7 +13110,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 1
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       },
       {
         "id": "k8-final12",
@@ -13164,7 +13164,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 2
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       },
       {
         "id": "k8-final13",
@@ -13218,7 +13218,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 0
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       },
       {
         "id": "k8-final14",
@@ -13272,7 +13272,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 1
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       },
       {
         "id": "k8-final15",
@@ -13322,7 +13322,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 0
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       },
       {
         "id": "k8-final16",
@@ -13372,7 +13372,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 1
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       },
       {
         "id": "k8-final17",
@@ -13422,7 +13422,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 0
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       },
       {
         "id": "k8-final18",
@@ -13472,7 +13472,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 1
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       },
       {
         "id": "k8-final19",
@@ -13526,7 +13526,7 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 0
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       },
       {
         "id": "k8-final20",
@@ -13580,18 +13580,18 @@ export const kidsWeeks: KidsWeek[] = [
             "answer": 1
           }
         ],
-        "instructions": "Un \"camino de Tonico\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Tonico celebra y se desbloquea el diploma."
+        "instructions": "Un \"camino de Caju\" por todo Brasil (Río → Amazonia → Salvador → São Paulo), con 20 paradas que repasan las 8 semanas: 3 de saludos, 3 de números, 3 de colores y escuela, 3 de animales, 2 de familia, 2 de Carnaval, 2 de comida y 2 de juegos y días. Preguntas al azar del banco de los 8 desafíos semanales (80 preguntas). Un intento con calma, sin tiempo límite. Al final, Caju celebra y se desbloquea el diploma."
       }
     ]
   }
 ];
 
 export const kidsAnnex: { evaluation: string; medals: { week: number; name: string; description: string }[]; diploma: string; appGuide: string } = {
-  "evaluation": "# Anexo A · Evaluación del curso infantil (propuesta para aprobar)\n\n### Nota final sugerida (0–10)\n| Componente | Peso |\n|---|---|\n| Missões em família (promedio de 8) | 30 % |\n| Desafíos semanales en la app (promedio de 8) | 20 % |\n| Asistencia y participación en clase | 20 % |\n| Gran juego final | 10 % |\n| Show final \"Eu e o Brasil\" | 20 % |\n\nPesos editables por el profesor. Las semanas sin conexión (por ejemplo, un niño sin dispositivo) se pueden calificar con la ficha en papel o el audio por WhatsApp; el profesor registra la nota a mano.\n\n### Cómo lo ve cada persona\n| Quién | Qué ve |\n|---|---|\n| **Niño** | **Nunca ve números.** Ve estrellas ⭐, medallas 🏅 y frases de ánimo: 9–10 = ⭐⭐⭐ \"Incrível!\" · 7–8,9 = ⭐⭐ \"Muito bem!\" · 6–6,9 = ⭐ \"Bom trabalho!\" · menos de 6 = 🌱 \"Vamos praticar juntos!\" |\n| **Acudiente** | La nota 0–10 de cada missão y desafío, la asistencia, los comentarios del profesor, las medallas del niño y un **boletín final** descargable. |\n| **Profesor** | Todo lo anterior por niño y por grupo, más los audios y videos para calificar con la rúbrica (la nota se calcula sola). |\n\n### Diploma\n- **Diploma \"Olá, Brasil!\"** para quien asista a **6 de 8 clases (75 %)** y presente el show final (en vivo o en video). Indica la nota en estrellas, no en número.\n- Si no alcanza la asistencia: **constancia de participación**, para que ningún niño se vaya sin reconocimiento.\n\n### Las 8 medallas\n| Sem. | Medalla | Se gana al… |\n|---|---|---|\n| 1 | Amigo do Tonico 🐺 | completar los juegos de la semana 1 |\n| 2 | Contador Campeão 🔢 | … semana 2 |\n| 3 | Arco-íris 🌈 | … semana 3 |\n| 4 | Amigo dos Bichos 🐒 | … semana 4 |\n| 5 | Coração de Família ❤️ | … semana 5 |\n| 6 | Rei / Rainha do Carnaval 👑 | … semana 6 |\n| 7 | Chef Brasileiro 👨‍🍳 | … semana 7 |\n| 8 | Campeão do Olá, Brasil! 🏆 | terminar el gran juego final |\n\nMedallas extra opcionales: **Ouvido de Ouro** 👂 (10 juegos de escucha perfectos), **Voz do Brasil** 🎙️ (8 grabaciones), **Racha de 5 días** 🔥.\n\n---\n\n",
+  "evaluation": "# Anexo A · Evaluación del curso infantil (propuesta para aprobar)\n\n### Nota final sugerida (0–10)\n| Componente | Peso |\n|---|---|\n| Missões em família (promedio de 8) | 30 % |\n| Desafíos semanales en la app (promedio de 8) | 20 % |\n| Asistencia y participación en clase | 20 % |\n| Gran juego final | 10 % |\n| Show final \"Eu e o Brasil\" | 20 % |\n\nPesos editables por el profesor. Las semanas sin conexión (por ejemplo, un niño sin dispositivo) se pueden calificar con la ficha en papel o el audio por WhatsApp; el profesor registra la nota a mano.\n\n### Cómo lo ve cada persona\n| Quién | Qué ve |\n|---|---|\n| **Niño** | **Nunca ve números.** Ve estrellas ⭐, medallas 🏅 y frases de ánimo: 9–10 = ⭐⭐⭐ \"Incrível!\" · 7–8,9 = ⭐⭐ \"Muito bem!\" · 6–6,9 = ⭐ \"Bom trabalho!\" · menos de 6 = 🌱 \"Vamos praticar juntos!\" |\n| **Acudiente** | La nota 0–10 de cada missão y desafío, la asistencia, los comentarios del profesor, las medallas del niño y un **boletín final** descargable. |\n| **Profesor** | Todo lo anterior por niño y por grupo, más los audios y videos para calificar con la rúbrica (la nota se calcula sola). |\n\n### Diploma\n- **Diploma \"Olá, Brasil!\"** para quien asista a **6 de 8 clases (75 %)** y presente el show final (en vivo o en video). Indica la nota en estrellas, no en número.\n- Si no alcanza la asistencia: **constancia de participación**, para que ningún niño se vaya sin reconocimiento.\n\n### Las 8 medallas\n| Sem. | Medalla | Se gana al… |\n|---|---|---|\n| 1 | Amigo do Caju 🐺 | completar los juegos de la semana 1 |\n| 2 | Contador Campeão 🔢 | … semana 2 |\n| 3 | Arco-íris 🌈 | … semana 3 |\n| 4 | Amigo dos Bichos 🐒 | … semana 4 |\n| 5 | Coração de Família ❤️ | … semana 5 |\n| 6 | Rei / Rainha do Carnaval 👑 | … semana 6 |\n| 7 | Chef Brasileiro 👨‍🍳 | … semana 7 |\n| 8 | Campeão do Olá, Brasil! 🏆 | terminar el gran juego final |\n\nMedallas extra opcionales: **Ouvido de Ouro** 👂 (10 juegos de escucha perfectos), **Voz do Brasil** 🎙️ (8 grabaciones), **Racha de 5 días** 🔥.\n\n---\n\n",
   "medals": [
     {
       "week": 1,
-      "name": "Amigo do Tonico 🐺",
+      "name": "Amigo do Caju 🐺",
       "description": "completar los juegos de la semana 1"
     },
     {
@@ -13631,5 +13631,5 @@ export const kidsAnnex: { evaluation: string; medals: { week: number; name: stri
     }
   ],
   "diploma": "- **Diploma \"Olá, Brasil!\"** para quien asista a **6 de 8 clases (75 %)** y presente el show final (en vivo o en video). Indica la nota en estrellas, no en número.\n- Si no alcanza la asistencia: **constancia de participación**, para que ningún niño se vaya sin reconocimiento.",
-  "appGuide": "# Anexo B · Cómo debe verse y funcionar la app (portal infantil)\n\n**Misma base que el portal de adultos** (inspirada en la English Guide: módulos por semana y progreso guardado), pero con la **paleta infantil alterna** de la marca:\n- Se mantiene el **logo horizontal Gerardo Leyton** arriba, pequeño, y el azul noche como color de base para que se reconozca la escuela.\n- Acentos alegres: **amarillo sol, verde Brasil, turquesa y coral**, con fondos claros, esquinas muy redondeadas y letra grande y redonda.\n- **Tonico** aparece en todas las pantallas: da instrucciones en voz alta, celebra los aciertos y anima en los errores.\n\n**Pantalla de inicio del niño:** un **mapa de aventura** con 8 islas o paradas (una por semana) unidas por un camino. Las semanas completadas muestran su medalla; la siguiente brilla. Arriba: avatar del niño, total de estrellas ⭐ y \"Minhas medalhas\".\n\n**Dentro de cada semana:** botones grandes con íconos en lugar de pestañas de texto: 📖 Historia · 🖼️ Palabras · 🎵 Canción · 🎮 Juegos · 🏠 Missão · ⭐ Desafío.\n\n**Interactividad (sin costo adicional de servicios):**\n- 🔊 **Todo se escucha**: palabras, frases, historias e instrucciones (voz pt-BR del navegador). La historia resalta cada palabra mientras se lee, como karaoke.\n- 🎙️ **Grabar mi voz** para \"Habla con Tonico\" y para las missões.\n- Cartas de **memoria**, **arrastrar y soltar**, **colorear tocando**, **reventar globos** y **amarelinha digital**.\n- Botones grandes (mínimo 48 px), pensados para tableta y celular; casi sin escribir.\n- Sonidos de celebración y confeti al acertar, que se pueden apagar.\n- **Avance guardado** en la cuenta (no solo en el navegador), visible para el profesor y el acudiente.\n\n**Seguridad de menores:**\n- El niño entra con su cuenta creada por el administrador y vinculada a su acudiente.\n- Los videos y fotos de las missões los sube **el acudiente** y solo los ven el acudiente, el profesor y el administrador.\n- Sin chat abierto, sin enlaces externos y sin publicidad dentro del portal infantil.\n- Se recomienda una autorización firmada del acudiente para el uso de audio y video (revisión legal pendiente, como quedó en el plan v1.1).\n\n**Panel del acudiente:** avance del niño por semana, missões pendientes con botón **\"Subir video / audio / foto\"**, notas, asistencia, comentarios del profesor, medallas y boletín final.\n"
+  "appGuide": "# Anexo B · Cómo debe verse y funcionar la app (portal infantil)\n\n**Misma base que el portal de adultos** (inspirada en la English Guide: módulos por semana y progreso guardado), pero con la **paleta infantil alterna** de la marca:\n- Se mantiene el **logo horizontal Gerardo Leyton** arriba, pequeño, y el azul noche como color de base para que se reconozca la escuela.\n- Acentos alegres: **amarillo sol, verde Brasil, turquesa y coral**, con fondos claros, esquinas muy redondeadas y letra grande y redonda.\n- **Caju** aparece en todas las pantallas: da instrucciones en voz alta, celebra los aciertos y anima en los errores.\n\n**Pantalla de inicio del niño:** un **mapa de aventura** con 8 islas o paradas (una por semana) unidas por un camino. Las semanas completadas muestran su medalla; la siguiente brilla. Arriba: avatar del niño, total de estrellas ⭐ y \"Minhas medalhas\".\n\n**Dentro de cada semana:** botones grandes con íconos en lugar de pestañas de texto: 📖 Historia · 🖼️ Palabras · 🎵 Canción · 🎮 Juegos · 🏠 Missão · ⭐ Desafío.\n\n**Interactividad (sin costo adicional de servicios):**\n- 🔊 **Todo se escucha**: palabras, frases, historias e instrucciones (voz pt-BR del navegador). La historia resalta cada palabra mientras se lee, como karaoke.\n- 🎙️ **Grabar mi voz** para \"Habla con Caju\" y para las missões.\n- Cartas de **memoria**, **arrastrar y soltar**, **colorear tocando**, **reventar globos** y **amarelinha digital**.\n- Botones grandes (mínimo 48 px), pensados para tableta y celular; casi sin escribir.\n- Sonidos de celebración y confeti al acertar, que se pueden apagar.\n- **Avance guardado** en la cuenta (no solo en el navegador), visible para el profesor y el acudiente.\n\n**Seguridad de menores:**\n- El niño entra con su cuenta creada por el administrador y vinculada a su acudiente.\n- Los videos y fotos de las missões los sube **el acudiente** y solo los ven el acudiente, el profesor y el administrador.\n- Sin chat abierto, sin enlaces externos y sin publicidad dentro del portal infantil.\n- Se recomienda una autorización firmada del acudiente para el uso de audio y video (revisión legal pendiente, como quedó en el plan v1.1).\n\n**Panel del acudiente:** avance del niño por semana, missões pendientes con botón **\"Subir video / audio / foto\"**, notas, asistencia, comentarios del profesor, medallas y boletín final.\n"
 };

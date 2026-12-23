@@ -23,13 +23,13 @@ export const ACADEMIC_CATALOG: CourseCatalogItem[] = [
     slug: "portugues-ninos",
     contentKey: "ninos",
     area: "idiomas",
-    title: "Olá, Brasil! con Tonico",
+    title: "Olá, Brasil! con Caju",
     subtitle: "Primer contacto con el portugués para niños",
     hours: "4 semanas · 8 horas en vivo",
     sessions: 4,
     badge: "Niños",
     description:
-      "Historias, canciones, juegos y misiones en familia para descubrir el portugués de Brasil con Tonico.",
+      "Historias, canciones, juegos y misiones en familia para descubrir el portugués de Brasil con Caju.",
     highlights: ["Canto y movimiento", "Juegos interactivos", "Misiones familiares"],
     syllabusOverview: [
       { module: "Semana 1", summary: "Saludos, nombres y primera conversación." },

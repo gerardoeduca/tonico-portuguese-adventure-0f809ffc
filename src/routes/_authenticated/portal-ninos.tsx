@@ -32,7 +32,7 @@ export const Route = createFileRoute("/_authenticated/portal-ninos")({
   loader: ({ context }) => context.queryClient.ensureQueryData(classroomQuery),
   errorComponent: RouteError,
   notFoundComponent: () => <p className="p-10 text-center">No encontramos el portal de niños.</p>,
-  head: () => ({ meta: [{ title: "Olá, Brasil! · Portal de niños" }, { name: "description", content: "Historias, canciones y juegos con Tonico para aprender portugués." }, { property: "og:title", content: "Olá, Brasil! · Portal de niños" }, { property: "og:description", content: "Historias, canciones y juegos con Tonico para aprender portugués." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Olá, Brasil! · Portal de niños" }, { name: "description", content: "Historias, canciones y juegos con Caju para aprender portugués." }, { property: "og:title", content: "Olá, Brasil! · Portal de niños" }, { property: "og:description", content: "Historias, canciones y juegos con Caju para aprender portugués." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: KidsPortalPage,
 });
 
@@ -96,7 +96,7 @@ function KidsPortalPage() {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/25 px-4 py-2 text-xs font-extrabold uppercase tracking-widest text-sun"><Sparkles className="size-4" />Portal de niños</span>
             <h1 className="mt-4 font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">{data.course.title}</h1>
-            <p className="mt-4 max-w-xl leading-7 text-primary-foreground/75">4 semanas · 8 horas en vivo · Inicio y horario por definir. Aprende con Tonico: historias, canciones, juegos y misiones en familia. Toca cualquier palabra para escucharla.</p>
+            <p className="mt-4 max-w-xl leading-7 text-primary-foreground/75">4 semanas · 8 horas en vivo · Inicio y horario por definir. Aprende con Caju: historias, canciones, juegos y misiones en familia. Toca cualquier palabra para escucharla.</p>
             <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
               <span className="flex items-center gap-2 text-sm"><Trophy className="size-5 text-sun" /><strong className="text-lg">{medals}</strong> de {weeks.length} medallas</span>
               <span className="flex items-center gap-2 text-sm"><Check className="size-5 text-sun" /><strong className="text-lg">{doneActivities}</strong> de {totalActivities} actividades</span>
@@ -105,7 +105,7 @@ function KidsPortalPage() {
             <Progress value={totalActivities ? (doneActivities / totalActivities) * 100 : 0} className="mt-6 max-w-md bg-primary-foreground/20" />
           </div>
           <div className="relative mx-auto flex w-full justify-center">
-            <img src={tonicoFor(week.n)} alt="Tonico, el lobo-guará que acompaña el curso" width={288} height={576} fetchPriority="high" className="relative h-56 w-auto max-w-full object-contain" />
+            <img src={tonicoFor(week.n)} alt="Caju, el lobo-guará que acompaña el curso" width={288} height={576} fetchPriority="high" className="relative h-56 w-auto max-w-full object-contain" />
           </div>
         </div>
       </section>
@@ -118,7 +118,7 @@ function KidsPortalPage() {
       )}
 
       <div className="mt-8">
-        <p className="mb-3 text-xs font-extrabold uppercase tracking-widest text-muted-foreground">La trilha de Tonico</p>
+        <p className="mb-3 text-xs font-extrabold uppercase tracking-widest text-muted-foreground">La trilha de Caju</p>
         <div className="kids-weeks gap-3 pb-3">
           {weeks.map((item) => {
             const total = weekActivities(item).length;
@@ -181,7 +181,7 @@ function KidsPortalPage() {
               <div className="mt-6 space-y-4">
                 {week.story.lines.map((line, index) => (
                   <div key={index} className={cn("flex items-end gap-3", index % 2 === 1 && "flex-row-reverse")}>
-                    {line.speaker === "Tonico"
+                    {line.speaker === "Caju"
                       ? <img src={tonicoFor(week.n)} alt="" width={288} height={576} loading="lazy" className="h-16 w-8 shrink-0 object-contain " />
                       : <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-secondary font-display text-xl font-bold text-secondary-foreground">{line.speaker.charAt(0)}</span>}
                     <div className={cn("max-w-lg rounded-3xl px-5 py-4", index % 2 === 1 ? "rounded-br-lg bg-secondary" : "rounded-bl-lg bg-muted")}>
@@ -248,7 +248,7 @@ function KidsPortalPage() {
           </TabsContent>
 
           <TabsContent value="juegos" className="mt-6 space-y-5">
-            <p className="rounded-2xl bg-secondary/60 p-4 text-sm leading-6 text-secondary-foreground">Juega con Tonico. Cada juego guarda tu mejor resultado y te da estrellas.</p>
+            <p className="rounded-2xl bg-secondary/60 p-4 text-sm leading-6 text-secondary-foreground">Juega con Caju. Cada juego guarda tu mejor resultado y te da estrellas.</p>
             {week.games.map((game) => <ExerciseRunner key={game.id} exercise={game} contentKey="ninos" saved={savedFor(game.id)} canSubmit={data.canSubmit} kids />)}
           </TabsContent>
 
@@ -268,7 +268,7 @@ function KidsPortalPage() {
 
           {hasFinalGame && week.finalGame && (
             <TabsContent value="gran-juego" className="mt-6 space-y-5">
-              <p className="rounded-2xl bg-sun/30 p-4 text-sm leading-6 text-sun-foreground">El gran juego final: todo lo que aprendiste con Tonico en una sola aventura.</p>
+              <p className="rounded-2xl bg-sun/30 p-4 text-sm leading-6 text-sun-foreground">El gran juego final: todo lo que aprendiste con Caju en una sola aventura.</p>
               {week.finalGame.map((exercise) => <ExerciseRunner key={exercise.id} exercise={exercise} contentKey="ninos" saved={savedFor(exercise.id)} canSubmit={data.canSubmit} kids />)}
             </TabsContent>
           )}
