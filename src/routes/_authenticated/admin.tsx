@@ -17,10 +17,12 @@ import {
   assignRole,
   assignTeacher,
   createManagedUser,
+  deleteGroup,
   unenrollStudent,
   enrollStudent,
   getAdminData,
   linkGuardian,
+  unlinkGuardian,
   saveGroup,
   sendManagedPasswordRecovery,
   setManagedUserActive,
@@ -58,6 +60,7 @@ function AdminPage() {
   const teacherFn = useServerFn(assignTeacher);
   const roleFn = useServerFn(assignRole);
   const guardianFn = useServerFn(linkGuardian);
+  const unlinkGuardianFn = useServerFn(unlinkGuardian);
   const createUserFn = useServerFn(createManagedUser);
   const setUserActiveFn = useServerFn(setManagedUserActive);
   const passwordRecoveryFn = useServerFn(sendManagedPasswordRecovery);
@@ -80,6 +83,14 @@ function AdminPage() {
   const teacherMutation = useMutation({ mutationFn: () => teacherFn({ data: { groupId: teacherGroupId, teacherId } }), onSuccess: invalidate });
   const roleMutation = useMutation({ mutationFn: () => roleFn({ data: { userId: roleUserId, role } }), onSuccess: invalidate });
   const guardianMutation = useMutation({ mutationFn: () => guardianFn({ data: { guardianId, studentId: childId } }), onSuccess: invalidate });
+  const unlinkGuardianMutation = useMutation({
+    mutationFn: ({ guardianId: linkedGuardianId, studentId }: { guardianId: string; studentId: string }) =>
+      unlinkGuardianFn({ data: { guardianId: linkedGuardianId, studentId } }),
+    onSuccess: () => {
+      invalidate();
+      toast.success("Acudiente desvinculado.");
+    },
+  });
   const createUserMutation = useMutation({
     mutationFn: (userData: CreateManagedUserInput) => createUserFn({ data: userData }),
     onSuccess: () => {
@@ -118,6 +129,38 @@ function AdminPage() {
           <ActionCard title="Asignar profesor" description="El profesor solo verá los grupos que le asignes." icon={Users} error={teacherMutation.error?.message} success={teacherMutation.isSuccess}><div className="space-y-4"><PersonSelect label="Grupo" value={teacherGroupId} onChange={setTeacherGroupId} options={data.groups.map((group) => ({ id: group.id, name: group.name }))} /><PersonSelect label="Profesor" value={teacherId} onChange={setTeacherId} options={teachers.map((profile) => ({ id: profile.id, name: profile.full_name || profile.email }))} /><Button disabled={teacherMutation.isPending || !teacherGroupId || !teacherId} onClick={() => teacherMutation.mutate()}>Asignar profesor</Button></div></ActionCard>
           <ActionCard title="Vincular acudiente" description="Permite al acudiente ver el avance y entregar misiones familiares." icon={Link2} error={guardianMutation.error?.message} success={guardianMutation.isSuccess}><div className="space-y-4"><PersonSelect label="Acudiente" value={guardianId} onChange={setGuardianId} options={guardians.map((profile) => ({ id: profile.id, name: profile.full_name || profile.email }))} /><PersonSelect label="Niño o niña" value={childId} onChange={setChildId} options={children.map((profile) => ({ id: profile.id, name: profile.full_name || profile.email }))} /><Button disabled={guardianMutation.isPending || !guardianId || !childId} onClick={() => guardianMutation.mutate()}>Crear vínculo</Button></div></ActionCard>
           <ActionCard title="Asignar un rol" description="Una misma persona puede tener más de un rol." icon={ShieldCheck} error={roleMutation.error?.message} success={roleMutation.isSuccess}><div className="space-y-4"><PersonSelect label="Persona" value={roleUserId} onChange={setRoleUserId} options={data.profiles.map((profile) => ({ id: profile.id, name: profile.full_name || profile.email }))} /><div className="space-y-2"><Label>Rol</Label><Select value={role} onValueChange={(value) => setRole(value as typeof role)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{Object.entries(roleNames).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}</SelectContent></Select></div><Button disabled={roleMutation.isPending || !roleUserId} onClick={() => roleMutation.mutate()}>Asignar rol</Button></div></ActionCard>
+          <section className="rounded-3xl border bg-card p-6 lg:col-span-2">
+            <h2 className="font-display text-xl font-semibold">Acudientes vinculados</h2>
+            <p className="mt-1 text-sm text-muted-foreground">Revisa y retira los vínculos entre acudientes y estudiantes.</p>
+            {unlinkGuardianMutation.isError && <p role="alert" className="mt-3 text-sm text-destructive">{unlinkGuardianMutation.error.message}</p>}
+            {data.guardians.length ? (
+              <ul className="mt-4 divide-y">
+                {data.guardians.map((link) => {
+                  const guardian = data.profiles.find((profile) => profile.id === link.guardian_id);
+                  const student = data.profiles.find((profile) => profile.id === link.student_id);
+                  const guardianName = guardian?.full_name || guardian?.email || "Acudiente";
+                  const studentName = student?.full_name || student?.email || "Estudiante";
+                  return (
+                    <li key={`${link.guardian_id}-${link.student_id}`} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                      <p className="text-sm"><strong>{guardianName}</strong><span className="text-muted-foreground"> es acudiente de </span><strong>{studentName}</strong></p>
+                      <Button
+                        variant="destructive"
+                        size="sm"
+                        disabled={unlinkGuardianMutation.isPending}
+                        onClick={() => {
+                          if (window.confirm(`¿Desvincular a ${guardianName} de ${studentName}?`)) {
+                            unlinkGuardianMutation.mutate({ guardianId: link.guardian_id, studentId: link.student_id });
+                          }
+                        }}
+                      >
+                        Desvincular
+                      </Button>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : <p className="mt-4 text-sm text-muted-foreground">No hay vínculos de acudientes registrados.</p>}
+          </section>
         </TabsContent>
         <TabsContent value="people" className="mt-6 space-y-6">
           <CreateManagedUserCard
@@ -252,17 +295,35 @@ function GroupEditor({ group, courseTitle, teacherName, students, onSaved }: {
 }) {
   const save = useServerFn(saveGroup);
   const remove = useServerFn(unenrollStudent);
+  const removeGroup = useServerFn(deleteGroup);
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(group.name);
   const [schedule, setSchedule] = useState(group.schedule);
   const [meetingUrl, setMeetingUrl] = useState(group.meeting_url);
   const saveMutation = useMutation({ mutationFn: () => save({ data: { id: group.id, courseId: group.course_id, name, schedule, meetingUrl } }), onSuccess: () => { setEditing(false); onSaved(); toast.success("Grupo actualizado."); } });
   const removeMutation = useMutation({ mutationFn: (studentId: string) => remove({ data: { groupId: group.id, studentId } }), onSuccess: () => { onSaved(); toast.success("Matrícula retirada. Se conservó el historial académico."); } });
+  const deleteMutation = useMutation({ mutationFn: () => removeGroup({ data: { groupId: group.id } }), onSuccess: () => { onSaved(); toast.success("Grupo eliminado."); } });
   return <article className="rounded-2xl border p-5" aria-label={group.name}>
     <div className="flex items-start justify-between gap-3"><div className="min-w-0"><h3 className="break-words font-bold">{group.name}</h3><p className="mt-1 text-sm text-primary">{courseTitle}</p></div><Badge className="shrink-0">{students.length} estudiantes</Badge></div>
     <p className="mt-3 text-sm text-muted-foreground">{group.schedule || "Horario por confirmar"}</p><p className="mt-2 text-xs text-muted-foreground">Profesor: {teacherName}</p>
     {group.meeting_url && <a className="mt-2 block break-all text-sm text-primary underline" href={group.meeting_url} target="_blank" rel="noopener noreferrer">Enlace de clase</a>}
-    <Button variant="outline" className="mt-4" onClick={() => { setEditing(!editing); setName(group.name); setSchedule(group.schedule); setMeetingUrl(group.meeting_url); }}> {editing ? "Cancelar edición" : "Editar grupo"}</Button>
+    <div className="mt-4 flex flex-wrap gap-2">
+      <Button variant="outline" onClick={() => { setEditing(!editing); setName(group.name); setSchedule(group.schedule); setMeetingUrl(group.meeting_url); }}> {editing ? "Cancelar edición" : "Editar grupo"}</Button>
+      <Button
+        type="button"
+        variant="destructive"
+        size="sm"
+        disabled={students.length > 0 || deleteMutation.isPending}
+        onClick={() => {
+          if (window.confirm("¿Seguro que deseas eliminar este grupo? Solo es posible si no tiene estudiantes.")) {
+            deleteMutation.mutate();
+          }
+        }}
+      >
+        {deleteMutation.isPending ? "Eliminando…" : "Eliminar grupo"}
+      </Button>
+    </div>
+    {students.length > 0 && <p className="mt-2 text-xs text-muted-foreground">Desmatricula a los estudiantes antes de eliminar este grupo.</p>}
     {editing && <form className="mt-4 space-y-3" onSubmit={event => { event.preventDefault(); saveMutation.mutate(); }}>
       <div><Label htmlFor={`group-name-${group.id}`}>Nombre del grupo</Label><Input id={`group-name-${group.id}`} required minLength={3} maxLength={120} value={name} onChange={event => setName(event.target.value)} /></div>
       <div><Label htmlFor={`schedule-${group.id}`}>Horario</Label><Input id={`schedule-${group.id}`} maxLength={300} value={schedule} onChange={event => setSchedule(event.target.value)} /></div>
@@ -270,6 +331,6 @@ function GroupEditor({ group, courseTitle, teacherName, students, onSaved }: {
       <Button disabled={saveMutation.isPending}>{saveMutation.isPending ? "Guardando…" : "Guardar cambios"}</Button>
     </form>}
     <details className="mt-4"><summary className="cursor-pointer text-sm font-semibold">Estudiantes matriculados ({students.length})</summary><ul className="mt-3 space-y-2">{students.map(student => <li key={student.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-secondary p-3"><span className="text-sm">{student.name}</span><Button variant="outline" size="sm" disabled={removeMutation.isPending} onClick={() => { if (window.confirm(`¿Retirar la matrícula de ${student.name}? Perderá el acceso a este grupo; sus notas, tareas y asistencia se conservan.`)) removeMutation.mutate(student.id); }}>Desmatricular</Button></li>)}</ul>{!students.length && <p className="mt-2 text-sm text-muted-foreground">No hay estudiantes matriculados.</p>}</details>
-    {(saveMutation.isError || removeMutation.isError) && <p role="alert" className="mt-3 text-sm text-destructive">{saveMutation.error?.message || removeMutation.error?.message}</p>}
+    {(saveMutation.isError || removeMutation.isError || deleteMutation.isError) && <p role="alert" className="mt-3 text-sm text-destructive">{saveMutation.error?.message || removeMutation.error?.message || deleteMutation.error?.message}</p>}
   </article>;
 }

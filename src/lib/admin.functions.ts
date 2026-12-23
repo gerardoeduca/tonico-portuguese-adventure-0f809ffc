@@ -60,6 +60,36 @@ export const saveGroup = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+export const deleteGroup = createServerFn({ method: "POST" })
+  .inputValidator((data) => z.object({ groupId: z.string().uuid() }).parse(data))
+  .middleware([requireActiveSupabaseAuth])
+  .handler(async ({ context, data }) => {
+    const { data: admin, error: roleError } = await context.supabase.rpc("has_role", { _role: "admin", _user_id: context.userId });
+    if (roleError) throw new Error("No pudimos verificar tus permisos.");
+    if (!admin) throw new Error("Solo el administrador puede eliminar grupos.");
+
+    const [{ count: enrollmentCount, error: enrollmentError }, { count: attendanceCount, error: attendanceError }, { count: announcementCount, error: announcementError }] = await Promise.all([
+      context.supabase.from("enrollments").select("student_id", { count: "exact", head: true }).eq("group_id", data.groupId),
+      context.supabase.from("attendance").select("group_id", { count: "exact", head: true }).eq("group_id", data.groupId),
+      context.supabase.from("announcements").select("id", { count: "exact", head: true }).eq("group_id", data.groupId),
+    ]);
+    if (enrollmentError || attendanceError || announcementError) {
+      throw new Error("No pudimos verificar los registros del grupo.");
+    }
+    if ((enrollmentCount ?? 0) > 0) {
+      throw new Error("No puedes eliminar un grupo que tiene estudiantes matriculados. Desmatricúlalos primero.");
+    }
+    if ((attendanceCount ?? 0) > 0 || (announcementCount ?? 0) > 0) {
+      throw new Error("No puedes eliminar un grupo que conserva asistencias o anuncios.");
+    }
+
+    const { error: teacherError } = await context.supabase.from("group_teachers").delete().eq("group_id", data.groupId);
+    if (teacherError) throw new Error("No pudimos retirar la asignación del profesor.");
+    const { data: deleted, error } = await context.supabase.from("groups").delete().eq("id", data.groupId).select("id");
+    if (error || !deleted?.length) throw new Error("No pudimos eliminar el grupo.");
+    return { ok: true };
+  });
+
 export const enrollStudent = createServerFn({ method: "POST" })
   .inputValidator((data) => z.object({ groupId: z.string().uuid(), studentId: z.string().uuid() }).parse(data))
   .middleware([requireActiveSupabaseAuth])
@@ -336,6 +366,23 @@ export const linkGuardian = createServerFn({ method: "POST" })
     if (data.guardianId === data.studentId) throw new Error("El acudiente y el estudiante deben ser cuentas distintas.");
     const { error } = await context.supabase.from("guardian_links").upsert({ guardian_id: data.guardianId, student_id: data.studentId });
     if (error) throw new Error("No pudimos crear el vínculo.");
+    return { ok: true };
+  });
+
+export const unlinkGuardian = createServerFn({ method: "POST" })
+  .inputValidator((data) => z.object({ guardianId: z.string().uuid(), studentId: z.string().uuid() }).parse(data))
+  .middleware([requireActiveSupabaseAuth])
+  .handler(async ({ context, data }) => {
+    const { data: admin, error: roleError } = await context.supabase.rpc("has_role", { _role: "admin", _user_id: context.userId });
+    if (roleError) throw new Error("No pudimos verificar tus permisos.");
+    if (!admin) throw new Error("Solo el administrador puede desvincular acudientes.");
+    const { data: removed, error } = await context.supabase
+      .from("guardian_links")
+      .delete()
+      .eq("guardian_id", data.guardianId)
+      .eq("student_id", data.studentId)
+      .select("guardian_id");
+    if (error || !removed?.length) throw new Error("No pudimos retirar el vínculo del acudiente.");
     return { ok: true };
   });
 
