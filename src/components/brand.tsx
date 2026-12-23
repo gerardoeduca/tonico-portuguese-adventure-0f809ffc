@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import logoAsset from "@/assets/escuela-cabecera.png.asset.json";
-import logoHorizontalAsset from "@/assets/logo_horizontal.png.asset.json";
 import logoMarkAsset from "@/assets/logo-oficial.png.asset.json";
 import tonicoAsset from "@/assets/tonico-pose-1.png.asset.json";
 import { cn } from "@/lib/utils";
@@ -24,7 +23,9 @@ export function Brand({ compact = false, className }: { compact?: boolean; class
           className="school-brand-mascot"
         />
         <img
-          src={logoHorizontalAsset.url}
+          src="/branding/gerardo-leyton-horizontal.png"
+          width={1287}
+          height={369}
           fetchPriority="high"
           alt="Gerardo Leyton · Educación para el Futuro"
           className="school-brand-logo"
