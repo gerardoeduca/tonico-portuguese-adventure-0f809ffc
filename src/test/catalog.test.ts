@@ -2,15 +2,15 @@ import { describe, expect, it } from "vitest";
 import { ACADEMIC_CATALOG } from "@/content/catalog";
 
 describe("Academic catalog", () => {
-  it("contains ten courses across languages and technology", () => {
-    expect(ACADEMIC_CATALOG).toHaveLength(10);
+  it("contains twelve courses across languages and technology", () => {
+    expect(ACADEMIC_CATALOG).toHaveLength(12);
     expect(ACADEMIC_CATALOG.filter((course) => course.area === "idiomas")).toHaveLength(5);
-    expect(ACADEMIC_CATALOG.filter((course) => course.area === "tecnologia")).toHaveLength(5);
+    expect(ACADEMIC_CATALOG.filter((course) => course.area === "tecnologia")).toHaveLength(7);
   });
 
   it("uses unique slugs and content keys", () => {
-    expect(new Set(ACADEMIC_CATALOG.map((course) => course.slug)).size).toBe(10);
-    expect(new Set(ACADEMIC_CATALOG.map((course) => course.contentKey)).size).toBe(10);
+    expect(new Set(ACADEMIC_CATALOG.map((course) => course.slug)).size).toBe(12);
+    expect(new Set(ACADEMIC_CATALOG.map((course) => course.contentKey)).size).toBe(12);
   });
 
   it("includes all catalog prices and classroom routes where available", () => {
@@ -33,6 +33,8 @@ describe("Academic catalog", () => {
     ["python", 10, 190000, 32000, 45],
     ["ia-auto", 8, 220000, 36000, 50],
     ["apps-lovable", 6, 180000, 28000, 40],
+    ["git-github-1", 4, 120000, 20000, 30],
+    ["git-github-2", 4, 130000, 22000, 32],
   ])("keeps the approved level or module price and sessions for %s", (key, sessions, cop, crc, usd) => {
     const course = ACADEMIC_CATALOG.find(item => item.contentKey === key);
     expect(course).toBeDefined();

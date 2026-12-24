@@ -1,3 +1,28 @@
+# Estado de implementación — 2026-12-23
+
+## Completado en el repositorio
+
+- [x] Cambiar el nombre visible de la mascota a Caju; commit `25d508f`.
+- [x] Reemplazar sus imágenes por las versiones con logotipo y usarlas en la app; commit `a3e24af`.
+- [x] Agregar acciones administrativas para grupos vacíos y vínculos de acudientes; commit `50ade95`.
+- [x] Cambiar la etiqueta visible del curso a «Excel», conservando `id`, `slug` y `contentKey`.
+- [x] Agregar al catálogo los seminarios Git y GitHub Práctico · Nivel 1 y Nivel 2.
+- [x] Actualizar la descripción del manifiesto móvil.
+- [x] Retirar los archivos `.asset.json` obsoletos sin referencias en `src/`; conservar `logo-oficial.png.asset.json`.
+
+## Pendiente en `/admin` y Lovable Cloud
+
+- [ ] Actualizar la oferta: inicio `2026-12-22`, fin `2027-01-06` y tarifa regular desde `2027-01-07`.
+- [ ] Eliminar «Grupo temporal de verificación» en Python si sigue vacío (0 alumnos).
+- [ ] Asignar horarios y docentes reales cuando estén confirmados.
+- [ ] Invitar estudiantes, docentes y acudientes reales; crear `alumno.demo@example.com` desde Lovable Cloud como alumno de demostración autorizado, y matricularlo solo después de elegir el curso.
+- [ ] Crear en la base de datos programas, cursos y grupos para `apps-lovable`, `git-github-1` y `git-github-2`.
+- [ ] Pausar/desactivar `dev-ia` y retirar su grupo inicial.
+- [ ] Actualizar en la base de datos los títulos antiguos de Excel, Python e IA y Automatización.
+- [ ] Reconciliar el historial de migraciones administrado antes de aplicar el bloqueo RLS de cuentas inactivas y las políticas de archivos privados de `submissions`; no modificar ni ejecutar migraciones desde VS Code.
+- [ ] Probar envío y apertura reales de invitaciones y recuperación de contraseña.
+- [ ] Publicar la aplicación y comprobar su instalación en un teléfono.
+
 # Trabajo actual
 
 - [x] Corregir logo y Tónico transparentes y grandes; comprobados a 1280×1800, 550×577 y 390×844.
@@ -33,4 +58,3 @@
 
 ## Fuera de esta intervención
 - Descargas de boletines y ejercicios: revisar alcance antes de ampliarlo.
-- Imágenes originales transparentes: pendientes de recibir si todavía se necesitan.
