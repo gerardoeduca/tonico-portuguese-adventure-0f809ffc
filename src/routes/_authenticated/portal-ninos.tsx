@@ -2,13 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, Check, Gift, ListChecks, Music2, Sparkles, Trophy, Volume2 } from "lucide-react";
 import { useMemo, useState } from "react";
-import tonico1 from "@/assets/tonico-pose-1.png.asset.json";
-import tonico2 from "@/assets/tonico-pose-2.png.asset.json";
-import tonico3 from "@/assets/tonico-pose-3.png.asset.json";
-import tonico4 from "@/assets/tonico-pose-4.png.asset.json";
-import tonico5 from "@/assets/tonico-pose-5.png.asset.json";
-import tonico6 from "@/assets/tonico-pose-6.png.asset.json";
-import tonicoCarnaval from "@/assets/tonico-fiesta.png.asset.json";
 import type { Exercise, KidsWeek } from "@/content/types";
 import { ExerciseRunner } from "@/components/exercise-runner";
 import { HomeworkForm } from "@/components/homework-form";
@@ -23,8 +16,14 @@ import { speakPortuguese, type ProgressRecord } from "@/lib/course";
 import { starsFromScore } from "@/lib/grades";
 import { cn } from "@/lib/utils";
 
-const tonicoImages = [tonico1, tonico2, tonico3, tonicoCarnaval];
-const tonicoFor = (weekNumber: number) => (tonicoImages[weekNumber - 1] ?? tonico1).url;
+const cajuFallback = { src: "/mascot/caju-pose-1.png", width: 301, height: 530 };
+const tonicoImages = [
+  cajuFallback,
+  { src: "/mascot/caju-pose-2.png", width: 251, height: 531 },
+  { src: "/mascot/caju-pose-3.png", width: 302, height: 527 },
+  { src: "/mascot/caju-pose-5.png", width: 336, height: 513 },
+];
+const tonicoFor = (weekNumber: number) => tonicoImages[weekNumber - 1] ?? cajuFallback;
 
 const classroomQuery = queryOptions({ queryKey: ["classroom", "ninos"], queryFn: () => getClassroom({ data: "ninos" }) });
 
@@ -83,6 +82,7 @@ function KidsPortalPage() {
   }
   if (!week) return null;
 
+  const weekMascot = tonicoFor(week.n);
   const weekTotal = weekActivities(week).length;
   const weekDone = completedScores(week).length;
   const hasFinalGame = Boolean(week.finalGame?.length);
@@ -105,7 +105,7 @@ function KidsPortalPage() {
             <Progress value={totalActivities ? (doneActivities / totalActivities) * 100 : 0} className="mt-6 max-w-md bg-primary-foreground/20" />
           </div>
           <div className="relative mx-auto flex w-full justify-center">
-            <img src={tonicoFor(week.n)} alt="Caju, el lobo-guará que acompaña el curso" width={288} height={576} fetchPriority="high" className="relative h-56 w-auto max-w-full object-contain" />
+            <img src={weekMascot.src} alt="Caju, el lobo-guará que acompaña el curso" width={weekMascot.width} height={weekMascot.height} fetchPriority="high" className="relative h-56 w-auto max-w-full object-contain" />
           </div>
         </div>
       </section>
@@ -182,7 +182,7 @@ function KidsPortalPage() {
                 {week.story.lines.map((line, index) => (
                   <div key={index} className={cn("flex items-end gap-3", index % 2 === 1 && "flex-row-reverse")}>
                     {line.speaker === "Caju"
-                      ? <img src={tonicoFor(week.n)} alt="" width={288} height={576} loading="lazy" className="h-16 w-8 shrink-0 object-contain " />
+                      ? <img src={weekMascot.src} alt="" width={weekMascot.width} height={weekMascot.height} loading="lazy" className="h-16 w-8 shrink-0 object-contain " />
                       : <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-secondary font-display text-xl font-bold text-secondary-foreground">{line.speaker.charAt(0)}</span>}
                     <div className={cn("max-w-lg rounded-3xl px-5 py-4", index % 2 === 1 ? "rounded-br-lg bg-secondary" : "rounded-bl-lg bg-muted")}>
                       <p className="text-xs font-extrabold uppercase tracking-wider text-primary">{line.speaker}</p>

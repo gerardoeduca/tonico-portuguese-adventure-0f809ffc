@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import logoMarkAsset from "@/assets/logo-oficial.png.asset.json";
-import tonicoAsset from "@/assets/tonico-pose-1.png.asset.json";
 import { cn } from "@/lib/utils";
 
 export function Brand({ compact = false, className }: { compact?: boolean; className?: string }) {
@@ -14,7 +13,7 @@ export function Brand({ compact = false, className }: { compact?: boolean; class
         className={cn("school-brand inline-flex min-w-0 flex-col items-center", className)}
       >
         <img
-          src={tonicoAsset.url}
+          src="/mascot/caju-principal.png"
           width={273}
           height={511}
           fetchPriority="high"
